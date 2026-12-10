@@ -1,0 +1,1277 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>فصل العماد الأونلاين</title>
+<style>
+:root {
+    --cls-font: "KMR Melange Grotesk", "Noto Sans Arabic", "Segoe UI", Tahoma, "SamsungOneArabic", system-ui, sans-serif;
+    --cls-display: "Aime", "Noto Kufi Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+    --ds-font-text: "KMR Melange Grotesk", "Noto Sans Arabic", "Segoe UI", Tahoma, "SamsungOneArabic", system-ui, sans-serif;
+    --ds-font-display: "Aime", "Noto Kufi Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+}
+
+html, body, #root { margin: 0; min-height: 100%; }
+body { background: var(--ds-page); font-family: var(--cls-font); }
+
+/* ---------- palette ---------- */
+.cls-app, .cls-mini, .cls-closegrid, .cls-toolgrid, .cls-card {
+    --c-lav: #7c5cf0;
+    --c-lav-d: #5b3fd0;
+    --c-lav-l: #efe9ff;
+    --c-lav-2: #f8f4ff;
+    --c-line: #e4daff;
+    --c-ink: #2c2140;
+    --c-ink2: #6a5d86;
+    --c-red: #e8443f;
+}
+
+/* ---------- the classroom ---------- */
+.cls-app {
+    margin-inline: -12px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "rail main" "panel panel";
+    gap: 7px;
+    padding: 7px;
+    border: 1px solid var(--c-line);
+    border-radius: 18px;
+    background: linear-gradient(165deg, #f9f5ff 0%, #f3ecff 58%, #efe5ff 100%);
+    color: var(--c-ink);
+    font-family: var(--cls-font);
+    line-height: 1.5;
+}
+
+.cls-ic { display: block; flex: none; }
+
+/* rail */
+.cls-rail {
+    grid-area: rail;
+    width: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 3px;
+    background: #fff;
+    border-radius: 13px;
+    box-shadow: 0 1px 3px rgb(76 53 120 / 0.07);
+}
+.cls-logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(150deg, var(--c-lav-d), #9d7cf8);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+.cls-rail__items { display: flex; flex-direction: column; gap: 2px; width: 100%; }
+.cls-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 5px 1px;
+    border-radius: 9px;
+    color: #8b7fa6;
+    font-size: 8px;
+    line-height: 1.2;
+    text-align: center;
+}
+.cls-nav span { display: block; }
+.cls-nav.is-on { background: var(--c-lav-l); color: var(--c-lav-d); font-weight: 600; }
+.cls-me {
+    margin-block-start: auto;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #f6c8dd;
+    color: #8a3f68;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* main column */
+.cls-main { grid-area: main; display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+
+.cls-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 8px;
+    padding: 7px 9px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgb(76 53 120 / 0.07);
+}
+.cls-top__title { min-width: 0; flex: 1 1 auto; }
+.cls-h { margin: 0; font-size: 12.5px; font-weight: 600; letter-spacing: -0.01em; }
+.cls-sub { margin: 0; font-size: 9.5px; color: var(--c-lav-d); font-weight: 500; }
+.cls-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.cls-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px 7px;
+    border-radius: 999px;
+    background: var(--c-lav-2);
+    color: #5c4b80;
+    font-size: 9.5px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+.cls-chip--timer { background: #eef7f3; color: #3d6b5c; }
+.cls-chip--rec { background: #fdecea; color: #a8352f; }
+
+/* tiles */
+.cls-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.cls-tile {
+    position: relative;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 13px;
+    aspect-ratio: 4 / 3;
+    background: linear-gradient(160deg, #f1eaff, #e2d3ff);
+}
+.cls-tile--teacher {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 9;
+    background: radial-gradient(120% 90% at 78% 8%, rgb(255 255 255 / 0.16), transparent 60%), linear-gradient(155deg, #5d3fce 0%, #7b5ceb 55%, #9a7bf4 100%);
+    color: #fff;
+}
+.cls-tile.is-camoff { background: linear-gradient(155deg, #3f2d8c, #5b45ab); }
+.cls-ava {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #fff;
+    color: var(--c-lav-d);
+    font-size: 16px;
+    font-weight: 600;
+}
+.cls-ava--lg { width: 62px; height: 62px; font-size: 24px; background: rgb(255 255 255 / 0.92); color: #5b3fd0; }
+.cls-tile--teacher .cls-ava { box-shadow: 0 6px 18px rgb(30 12 80 / 0.22); }
+.cls-badge {
+    position: absolute;
+    inset-block-start: 7px;
+    inset-inline-start: 7px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.92);
+    color: #5b3fd0;
+    font-size: 8.5px;
+    font-weight: 600;
+}
+.cls-name {
+    position: absolute;
+    inset-block-end: 6px;
+    inset-inline-start: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    max-width: calc(100% - 12px);
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.92);
+    color: #3c2e5c;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.cls-name span { overflow: hidden; text-overflow: ellipsis; }
+.cls-tile--teacher .cls-name { background: rgb(38 18 92 / 0.42); color: #fff; }
+.cls-name.is-muted { color: #8b7fa6; }
+.cls-tile--teacher .cls-name.is-muted { color: rgb(255 255 255 / 0.72); }
+.cls-camoff {
+    position: absolute;
+    inset-block-end: 34px;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
+    text-align: center;
+    font-size: 9.5px;
+    color: rgb(255 255 255 / 0.8);
+}
+.cls-wave { position: absolute; inset-block-start: 8px; inset-inline-end: 8px; display: flex; align-items: flex-end; gap: 2px; height: 12px; }
+.cls-wave i { display: block; width: 2.5px; border-radius: 2px; background: rgb(255 255 255 / 0.85); }
+.cls-wave i:nth-child(1) { height: 5px; }
+.cls-wave i:nth-child(2) { height: 12px; }
+.cls-wave i:nth-child(3) { height: 8px; }
+
+/* toolbar */
+.cls-barwrap { position: relative; }
+.cls-bar {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    padding: 6px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgb(76 53 120 / 0.07);
+}
+.cls-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 5px 1px 4px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: #4a3b6b;
+    font-family: inherit;
+    font-size: 8.5px;
+    line-height: 1.2;
+    cursor: default;
+}
+button.cls-btn { cursor: pointer; }
+.cls-btn.is-on { background: var(--c-lav-l); color: var(--c-lav-d); }
+.cls-btn.is-off { background: #fdecea; color: #a8352f; }
+.cls-btn--leave { grid-column: span 2; background: #fdecea; color: #c0392f; font-weight: 600; flex-direction: row; gap: 5px; justify-content: center; padding: 8px 6px; }
+
+.cls-pop {
+    position: absolute;
+    inset-block-end: calc(100% + 6px);
+    inset-inline-start: 0;
+    z-index: 3;
+    padding: 9px 10px;
+    background: #fff;
+    border: 1px solid var(--c-line);
+    border-radius: 12px;
+    box-shadow: 0 10px 24px rgb(60 40 110 / 0.16);
+}
+.cls-pop__t { margin: 0 0 6px; font-size: 10px; font-weight: 600; color: var(--c-lav-d); }
+.cls-pop__chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.cls-pop__chip {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--c-lav-2);
+    border: 1px solid var(--c-line);
+    color: #4a3b6b;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+/* side panel */
+.cls-panel {
+    grid-area: panel;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 7px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgb(76 53 120 / 0.07);
+}
+.cls-tabs { display: flex; gap: 2px; border-block-end: 1px solid #f0eaff; }
+.cls-tabs button {
+    flex: 1 1 auto;
+    padding: 5px 2px 6px;
+    border: 0;
+    border-radius: 7px 7px 0 0;
+    background: transparent;
+    color: #8b7fa6;
+    font-family: inherit;
+    font-size: 9.5px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.cls-tabs button.is-on { color: var(--c-lav-d); font-weight: 600; box-shadow: inset 0 -2px 0 var(--c-lav); }
+.cls-body { display: flex; flex-direction: column; gap: 5px; }
+.cls-msg { display: flex; flex-direction: column; gap: 1px; align-items: flex-start; }
+.cls-msg.is-mine { align-items: flex-end; }
+.cls-msg__who { font-size: 8.5px; color: #8b7fa6; padding-inline: 4px; }
+.cls-msg__text {
+    padding: 5px 8px;
+    border-radius: 9px;
+    background: #f6f2ff;
+    color: #3c2e5c;
+    font-size: 10.5px;
+    line-height: 1.45;
+    max-width: 92%;
+}
+.cls-msg.is-mine .cls-msg__text { background: #e7dcff; }
+.cls-compose {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-block-start: 3px;
+    padding: 5px 8px;
+    border: 1px solid #ece5ff;
+    border-radius: 999px;
+    color: #a99cc4;
+}
+.cls-compose__ph { flex: 1 1 auto; font-size: 10px; }
+.cls-send { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--c-lav); color: #fff; }
+
+.cls-person { display: flex; align-items: center; gap: 6px; font-size: 10.5px; color: #3c2e5c; }
+.cls-ava--sm { width: 22px; height: 22px; font-size: 10px; background: #f1eaff; }
+.cls-person__n { flex: 1 1 auto; }
+.cls-person__tag { font-size: 8.5px; color: var(--c-lav-d); background: var(--c-lav-l); padding: 1px 6px; border-radius: 999px; }
+
+.cls-poll__q { margin: 0 0 2px; font-size: 10.5px; font-weight: 600; color: #3c2e5c; }
+.cls-opt { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 6px; font-size: 10px; color: #4a3b6b; }
+.cls-opt__t { white-space: nowrap; }
+.cls-opt__bar { height: 6px; border-radius: 999px; background: #f1eaff; overflow: hidden; }
+.cls-opt__bar i { display: block; height: 100%; border-radius: 999px; background: var(--c-lav); }
+.cls-opt__n { font-weight: 600; font-size: 9.5px; }
+
+/* ---------- many participants ---------- */
+.cls-mini {
+    padding: 8px;
+    border: 1px solid var(--c-line);
+    border-radius: 14px;
+    background: linear-gradient(165deg, #f9f5ff, #f0e8ff);
+    font-family: var(--cls-font);
+}
+.cls-mini__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-block-end: 6px; }
+.cls-mini__h { font-size: 10.5px; font-weight: 600; color: var(--c-ink); }
+.cls-mini__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.cls-mini__tile {
+    aspect-ratio: 4 / 3;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: linear-gradient(160deg, #f1eaff, #e0d0ff);
+}
+.cls-mini__ava { width: 26px; height: 26px; border-radius: 50%; background: #fff; color: var(--c-lav-d); display: grid; place-items: center; font-size: 11px; font-weight: 600; }
+.cls-mini__tile--more { background: #fff; border: 1px dashed #bda6f7; color: var(--c-lav-d); font-size: 9.5px; font-weight: 600; text-align: center; padding: 4px; }
+
+/* ---------- close-ups ---------- */
+.cls-closegrid { display: grid; gap: 8px; }
+.cls-close {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 11px;
+    border: 1px solid var(--c-line);
+    border-radius: 14px;
+    background: #fff;
+    font-family: var(--cls-font);
+}
+.cls-close__t { margin: 0; font-size: 11.5px; font-weight: 600; color: var(--c-lav-d); }
+.cls-close__n { margin: 0; font-size: 11px; line-height: 1.6; color: var(--c-ink2); }
+
+.cls-board { border-radius: 10px; background: #fbf8ff; border: 1px solid #ece4ff; padding: 6px; }
+.cls-board__ink { display: block; width: 100%; height: auto; color: #4b3a72; }
+.cls-tools { display: flex; flex-wrap: wrap; gap: 5px; }
+.cls-tool { padding: 3px 9px; border-radius: 999px; background: #f6f2ff; color: #6a5d86; font-size: 9.5px; }
+.cls-tool.is-on { background: var(--c-lav); color: #fff; font-weight: 600; }
+
+.cls-ring { position: relative; width: 92px; height: 92px; align-self: center; }
+.cls-ring svg { display: block; width: 100%; height: 100%; }
+.cls-ring__v { position: absolute; inset: 0; display: grid; place-items: center; font-size: 15px; font-weight: 600; color: var(--c-ink); letter-spacing: 0.01em; }
+
+.cls-snd { display: flex; flex-wrap: wrap; gap: 5px; }
+.cls-snd__chip { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px; background: #f6f2ff; border: 1px solid var(--c-line); color: #4a3b6b; font-size: 10.5px; font-weight: 500; }
+
+.cls-rec { display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border-radius: 999px; background: #fdecea; align-self: flex-start; }
+.cls-rec__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c-red); }
+.cls-rec__t { font-size: 10.5px; font-weight: 600; color: #a8352f; }
+
+/* ---------- wider screens ---------- */
+@media (min-width: 560px) {
+    .cls-closegrid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 720px) {
+    .cls-app { margin-inline: 0; gap: 10px; padding: 10px; border-radius: 20px; }
+    .cls-rail { width: 66px; padding: 9px 5px; gap: 8px; }
+    .cls-logo { width: 42px; height: 42px; font-size: 19px; }
+    .cls-nav { font-size: 9px; padding: 6px 1px; }
+    .cls-main { gap: 9px; }
+    .cls-top { padding: 9px 12px; }
+    .cls-h { font-size: 14px; }
+    .cls-sub { font-size: 10.5px; }
+    .cls-chip { font-size: 10.5px; }
+    .cls-tiles { gap: 8px; }
+    .cls-name { font-size: 11px; }
+    .cls-bar { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    .cls-btn { font-size: 9.5px; padding: 6px 2px 5px; }
+    .cls-btn--leave { grid-column: span 1; flex-direction: column; padding: 6px 2px 5px; }
+    .cls-ava--lg { width: 74px; height: 74px; font-size: 28px; }
+    .cls-msg__text { font-size: 11.5px; }
+    .cls-tabs button { font-size: 10.5px; }
+    .cls-person, .cls-poll__q { font-size: 11.5px; }
+    .cls-opt { font-size: 10.5px; }
+}
+
+@media (min-width: 900px) {
+    .cls-app { grid-template-columns: auto minmax(0, 1fr) 252px; grid-template-areas: "rail main panel"; }
+    .cls-panel { align-self: stretch; }
+    .cls-tiles { grid-template-columns: 1.4fr 1fr; grid-template-rows: 1fr 1fr; height: 320px; }
+    .cls-tile--teacher { grid-column: 1; grid-row: 1 / 3; aspect-ratio: auto; }
+    .cls-tile { aspect-ratio: auto; height: 100%; }
+    .cls-mini__grid { grid-template-columns: repeat(4, 1fr); }
+    .cls-closegrid { gap: 10px; }
+}
+
+/* ---------- working tools ---------- */
+.cls-toolgrid { display: grid; gap: 8px; }
+.cls-card {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 12px;
+    border: 1px solid var(--c-line);
+    border-radius: 14px;
+    background: #fff;
+}
+.cls-card__t { margin: 0; font-family: var(--cls-display); font-size: 12.5px; font-weight: 700; color: var(--c-ink); }
+.cls-card__n { margin: 0; font-size: 10.5px; line-height: 1.7; color: var(--c-ink2); }
+.cls-card__err { margin: 0; padding: 7px 9px; border-radius: 9px; background: #fdecea; color: #a8322e; font-size: 10.5px; line-height: 1.7; }
+.cls-card__tech { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 8.5px; line-height: 1.5; color: #8a7fa6; direction: ltr; text-align: left; word-break: break-word; }
+
+.cls-pad { overflow: hidden; border: 1px solid var(--c-line); border-radius: 11px; background: #fff; }
+.cls-pad--sm { border-radius: 9px; }
+.cls-canvas { display: block; width: 100%; background: #fff; touch-action: none; cursor: crosshair; }
+.cls-canvas--board { height: 270px; }
+.cls-canvas--student { height: 170px; }
+.cls-canvas.is-readonly { cursor: default; }
+
+.cls-palette { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.cls-sw { width: 22px; height: 22px; padding: 0; border: 2px solid #fff; border-radius: 999px; box-shadow: 0 0 0 1px var(--c-line); cursor: pointer; }
+.cls-sw.is-on { box-shadow: 0 0 0 2px var(--c-ink); }
+
+.cls-tbtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 10px;
+    border: 1px solid var(--c-line);
+    border-radius: 999px;
+    background: #f8f4ff;
+    color: #4a3b6b;
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+}
+.cls-tbtn:disabled { opacity: 0.45; cursor: default; }
+.cls-tbtn.is-on { background: var(--c-lav); border-color: var(--c-lav); color: #fff; }
+.cls-tbtn--go { background: var(--c-lav); border-color: var(--c-lav); color: #fff; font-weight: 600; }
+.cls-tbtn--stop { background: #fdecea; border-color: #f3c9c6; color: #a8322e; font-weight: 600; }
+.cls-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+.cls-saved { display: flex; flex-direction: column; gap: 6px; padding-top: 8px; border-top: 1px dashed var(--c-line); }
+.cls-saved__t { margin: 0; font-size: 10px; line-height: 1.6; color: var(--c-ink2); }
+.cls-saved__img { display: block; width: 100%; border: 1px solid var(--c-line); border-radius: 9px; }
+
+.cls-ring.is-out .cls-ring__v { color: #a8322e; }
+.cls-rec__live, .cls-rec__file { display: block; width: 100%; border-radius: 11px; background: #1b1330; }
+.cls-rec__live { max-height: 190px; object-fit: cover; }
+
+.cls-codebox { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.cls-codebox__l { margin: 0 0 4px; font-size: 10px; color: var(--c-ink2); }
+.cls-code { margin: 0; font-family: var(--cls-display); font-size: 25px; font-weight: 700; letter-spacing: 0.12em; color: var(--c-lav-d); direction: ltr; }
+.cls-codebox__try { display: flex; flex-direction: column; }
+.cls-input { width: 118px; padding: 7px 10px; border: 1px solid var(--c-line); border-radius: 999px; background: #fbf8ff; color: var(--c-ink); font-family: inherit; font-size: 12px; letter-spacing: 0.1em; text-align: center; }
+.cls-input.is-bad { border-color: #e8443f; background: #fdecea; }
+.cls-student { display: flex; flex-direction: column; gap: 7px; }
+.cls-student__top { display: flex; align-items: center; gap: 6px; }
+.cls-student__n { font-size: 12px; font-weight: 600; color: var(--c-ink); }
+.cls-student__h { margin: 0; font-size: 11px; font-weight: 600; color: var(--c-lav-d); }
+.cls-student__s { margin: 0; font-size: 10px; line-height: 1.65; color: var(--c-ink2); }
+
+.cls-bar__note { margin: 6px 0 0; font-size: 9.5px; line-height: 1.6; text-align: center; color: #a8322e; }
+.cls-tile__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cls-chip--timer.is-out { background: #fdecea; border-color: #f3c9c6; color: #a8322e; }
+.cls-btn.is-rec { background: #fdecea; border-color: #f3c9c6; color: #a8322e; }
+button.cls-pop__chip { font-family: inherit; cursor: pointer; }
+
+@media (min-width: 720px) {
+    .cls-toolgrid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .cls-card--wide { grid-column: 1 / -1; }
+    .cls-canvas--board { height: 360px; }
+    .cls-canvas--student { height: 240px; }
+}
+/* ---------- page shell (replaces the File wrapper) ---------- */
+:root {
+    --ds-page: #f6f2ec;
+    --cls-font: "Noto Sans Arabic", "Geeza Pro", "SF Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+    --cls-display: "Noto Kufi Arabic", "Geeza Pro", "SF Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+    --ds-font-text: var(--cls-font);
+    --ds-font-display: var(--cls-display);
+}
+html { -webkit-text-size-adjust: 100%; }
+body {
+    margin: 0;
+    padding: 10px 8px 28px;
+    background: var(--ds-page);
+    color: #2c2140;
+    font-family: var(--cls-font);
+    line-height: 1.5;
+}
+[hidden] { display: none !important; }
+.pg {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 18px 12px 30px;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 1px 4px rgb(76 53 120 / 0.06);
+}
+.pg-title { margin: 0 0 5px; font-family: var(--cls-display); font-size: clamp(24px, 7.4vw, 33px); font-weight: 700; letter-spacing: -0.01em; }
+.pg-fact { margin: 0 0 16px; font-size: 12px; color: #8b7fa6; }
+.pg-intro { margin: 0 0 18px; font-size: 14px; line-height: 1.9; text-align: justify; }
+.pg-callout { margin: 0 0 6px; padding-inline-start: 12px; border-inline-start: 3px solid #d9c9ff; }
+.pg-callout__t { margin: 0 0 6px; font-size: 13.5px; font-weight: 700; }
+.pg-callout__b { margin: 0; font-size: 13px; line-height: 1.9; color: #4a3b6b; text-align: justify; }
+.pg-group { margin: 28px 0 10px; font-family: var(--cls-display); font-size: 20px; font-weight: 700; }
+.pg-cap { margin: 11px 2px 0; font-size: 11.5px; line-height: 1.75; color: #8b7fa6; text-align: center; }
+.pg-p { margin: 0; font-size: 13.5px; line-height: 1.95; text-align: justify; }
+.pg-end { margin: 30px 0 0; font-size: 12px; line-height: 1.85; color: #8b7fa6; text-align: center; }
+.cls-stack { display: flex; flex-direction: column; gap: 9px; }
+@media (min-width: 720px) {
+    body { padding: 18px 16px 40px; }
+    .pg { padding: 26px 24px 40px; }
+}
+
+#joinEntry { display: flex; flex-direction: column; gap: 9px; }
+</style>
+</head>
+<body>
+<main class="pg">
+
+    <h1 class="pg-title">فصل العماد الأونلاين</h1>
+    <p class="pg-fact">نسخة تجريبية بتشتغل</p>
+    <p class="pg-intro">دي نسخة بتشتغل فعلاً من غير ما يتغير شكل الفصل اللي عجبك. المؤقت والسبورة والأصوات شغالين دلوقتي، والتسجيل بيفتح الكاميرا والمايك من المتصفح لما تسمحي بالصلاحية.</p>
+
+    <div class="pg-callout">
+        <p class="pg-callout__t">اللي بيشتغل واللي لسه ناقص</p>
+        <p class="pg-callout__b">المؤقت بـ 45 دقيقة شغال، والسبورة بترسم بإيدك وبتتحفظ صورة، والأصوات بتطلع فعلاً، وكود دخول الطالبات شغال. التسجيل بيطلب المايك والكاميرا من المتصفح، فأول مرة هيطلع سؤال صلاحية لازم توافقي عليه. الرسم المشترك بين جهازين، والفيديو المباشر، محتاجين سيرفر — دول مش هنا.</p>
+    </div>
+
+    <h2 class="pg-group">الشاشة</h2>
+    <div class="cls-app">
+        <aside class="cls-rail" aria-label="قائمة الفصل">
+            <div class="cls-logo">ع</div>
+            <div class="cls-rail__items">
+                <span class="cls-nav is-on" data-icon="home" data-size="17"><span>الرئيسية</span></span>
+                <span class="cls-nav" data-icon="calendar" data-size="17"><span>الحصص</span></span>
+                <span class="cls-nav" data-icon="people" data-size="17"><span>الطالبات</span></span>
+                <span class="cls-nav" data-icon="folder" data-size="17"><span>الملفات</span></span>
+                <span class="cls-nav" data-icon="board" data-size="17"><span>السبورة</span></span>
+                <span class="cls-nav" data-icon="sliders" data-size="17"><span>الإعدادات</span></span>
+            </div>
+            <div class="cls-me">م</div>
+        </aside>
+
+        <div class="cls-main">
+            <div class="cls-top">
+                <div class="cls-top__title">
+                    <p class="cls-h">حصة الرياضيات · أولى سابع</p>
+                    <p class="cls-sub">العماد × الرياضيات</p>
+                </div>
+                <div class="cls-chips">
+                    <span class="cls-chip" data-icon="people" data-size="13">3 موجودين</span>
+                    <span class="cls-chip cls-chip--timer" id="chipTimer" data-icon="timer" data-size="13"><span id="chipTime">45:00</span></span>
+                    <span class="cls-chip cls-chip--rec" id="chipRec" data-icon="rec" data-size="11" hidden>بيتسجل</span>
+                </div>
+            </div>
+
+            <div class="cls-tiles">
+                <div class="cls-tile cls-tile--teacher">
+                    <span class="cls-badge">المعلمة</span>
+                    <video id="teacherVideo" class="cls-tile__video" autoplay muted playsinline hidden></video>
+                    <div class="cls-ava cls-ava--lg" id="teacherAva">م</div>
+                    <span class="cls-camoff" id="camOff">الكاميرا مقفولة</span>
+                    <span class="cls-name is-muted" id="teacherName" data-icon="micOff" data-size="12"><span>ميس منة الله عماد</span></span>
+                    <span class="cls-wave" id="wave" hidden><i></i><i></i><i></i></span>
+                </div>
+                <div class="cls-tile">
+                    <div class="cls-ava">س</div>
+                    <span class="cls-name is-muted" data-icon="micOff" data-size="12"><span>سلمى</span></span>
+                </div>
+                <div class="cls-tile">
+                    <div class="cls-ava">ن</div>
+                    <span class="cls-name" data-icon="mic" data-size="12"><span>نور</span></span>
+                </div>
+            </div>
+
+            <div class="cls-barwrap">
+                <div class="cls-pop" id="soundsPop" hidden>
+                    <p class="cls-pop__t">ابعتي تشجيع</p>
+                    <div class="cls-pop__chips">
+                        <button type="button" class="cls-pop__chip" data-sound="تصفيق">تصفيق</button>
+                        <button type="button" class="cls-pop__chip" data-sound="برافو">برافو</button>
+                        <button type="button" class="cls-pop__chip" data-sound="أحسنت">أحسنت</button>
+                        <button type="button" class="cls-pop__chip" data-sound="يلا بينا">يلا بينا</button>
+                    </div>
+                </div>
+                <div class="cls-bar">
+                    <button type="button" class="cls-btn is-off" id="btnMic" data-icon="micOff" data-size="19"><span>الميك</span></button>
+                    <button type="button" class="cls-btn is-off" id="btnCam" data-icon="camOff" data-size="19"><span>الكاميرا</span></button>
+                    <span class="cls-btn" data-icon="share" data-size="19" title="مشاركة الشاشة لسه مش متوصلة"><span>مشاركة</span></span>
+                    <button type="button" class="cls-btn" id="btnBoard" data-icon="board" data-size="19"><span>سبورة</span></button>
+                    <button type="button" class="cls-btn" id="btnSounds" data-icon="sounds" data-size="19"><span>أصوات</span></button>
+                    <button type="button" class="cls-btn" id="btnRec" data-icon="rec" data-size="15"><span>تسجيل</span></button>
+                    <span class="cls-btn cls-btn--leave" data-icon="leave" data-size="19"><span>خروج</span></span>
+                </div>
+                <p class="cls-bar__note" id="mediaNote" hidden></p>
+            </div>
+        </div>
+
+        <aside class="cls-panel">
+            <div class="cls-tabs" role="tablist">
+                <button type="button" role="tab" class="is-on" data-tab="chat" aria-selected="true">المحادثة</button>
+                <button type="button" role="tab" data-tab="people" aria-selected="false">المشاركات 3</button>
+                <button type="button" role="tab" data-tab="poll" aria-selected="false">التصويت</button>
+            </div>
+
+            <div class="cls-body" data-panel="chat">
+                <div class="cls-msg is-mine"><span class="cls-msg__who">ميس منة الله</span><span class="cls-msg__text">السلام عليكم، النهارده هنكمل على مساحة المثلث.</span></div>
+                <div class="cls-msg"><span class="cls-msg__who">سلمى</span><span class="cls-msg__text">حاضرة يا ميس</span></div>
+                <div class="cls-msg"><span class="cls-msg__who">نور</span><span class="cls-msg__text">ممكن تعيدي الجزء الأخير؟</span></div>
+                <div class="cls-msg is-mine"><span class="cls-msg__who">ميس منة الله</span><span class="cls-msg__text">أكيد، هكتبه على السبورة.</span></div>
+                <div class="cls-compose">
+                    <span data-icon="clip" data-size="16"></span>
+                    <span class="cls-compose__ph">اكتبي رسالة…</span>
+                    <span class="cls-send" data-icon="send" data-size="15"></span>
+                </div>
+            </div>
+
+            <div class="cls-body" data-panel="people" hidden>
+                <div class="cls-person"><span class="cls-ava cls-ava--sm">م</span><span class="cls-person__n">ميس منة الله</span><span class="cls-person__tag">المعلمة</span><span data-icon="micOff" data-size="13"></span></div>
+                <div class="cls-person"><span class="cls-ava cls-ava--sm">س</span><span class="cls-person__n">سلمى</span><span data-icon="micOff" data-size="13"></span></div>
+                <div class="cls-person"><span class="cls-ava cls-ava--sm">ن</span><span class="cls-person__n">نور</span><span data-icon="mic" data-size="13"></span></div>
+            </div>
+
+            <div class="cls-body" data-panel="poll" hidden>
+                <p class="cls-poll__q">نكمل تمرين ولا نعيد الشرح؟</p>
+                <div class="cls-opt"><span class="cls-opt__t">نكمل التمرين</span><span class="cls-opt__bar"><i style="width:67%"></i></span><span class="cls-opt__n">2</span></div>
+                <div class="cls-opt"><span class="cls-opt__t">نعيد الشرح</span><span class="cls-opt__bar"><i style="width:33%"></i></span><span class="cls-opt__n">1</span></div>
+            </div>
+        </aside>
+    </div>
+    <p class="pg-cap">جرّبيها: المؤقت في الشريط فوق بيتحرك، والسبورة تحت، والأصوات بتشتغل، وزرار التسجيل بيفتح الكارت. الطالبتين أمثلة مش أسماء حقيقية.</p>
+
+    <h2 class="pg-group">الأدوات</h2>
+    <div class="cls-toolgrid">
+
+        <div class="cls-card cls-card--wide" id="tool-board">
+            <p class="cls-card__t">السبورة</p>
+            <div class="cls-pad"><canvas id="board" class="cls-canvas cls-canvas--board"></canvas></div>
+            <div class="cls-palette">
+                <button type="button" class="cls-sw is-on" data-color="#7c5cf0" style="background:#7c5cf0" aria-label="لون بنفسجي"></button>
+                <button type="button" class="cls-sw" data-color="#e8443f" style="background:#e8443f" aria-label="لون أحمر"></button>
+                <button type="button" class="cls-sw" data-color="#2f9e7a" style="background:#2f9e7a" aria-label="لون أخضر"></button>
+                <button type="button" class="cls-sw" data-color="#2c2140" style="background:#2c2140" aria-label="لون أسود"></button>
+                <button type="button" class="cls-tbtn" id="btnErase" data-icon="board" data-size="13">ممحاة</button>
+                <button type="button" class="cls-tbtn" id="btnSize">قلم تخين</button>
+                <button type="button" class="cls-tbtn" id="btnUndo" data-icon="undo" data-size="13">تراجع</button>
+                <button type="button" class="cls-tbtn" id="btnClear">مسح الكل</button>
+                <button type="button" class="cls-tbtn cls-tbtn--go" id="btnSave" data-icon="save" data-size="13">حفظ صورة</button>
+            </div>
+            <p class="cls-card__n">اكملي الرسمة بإيدك أو بقلم التابلت. الرسم بيشتغل على التاتش والماوس.</p>
+            <div class="cls-saved" id="savedBox" hidden>
+                <p class="cls-saved__t">الصورة جاهزة. على الموبايل اضغطي عليها مطولاً واحفظيها في الصور، أو حمّليها من اللينك.</p>
+                <img class="cls-saved__img" id="savedImg" alt="رسمة السبورة">
+                <a class="cls-tbtn" id="savedLink" download="saboora.png">تحميل الصورة</a>
+            </div>
+        </div>
+
+        <div class="cls-card" id="tool-timer">
+            <p class="cls-card__t">مؤقت الحصة</p>
+            <div class="cls-ring" id="ringTimer">
+                <svg viewBox="0 0 80 80" aria-hidden="true">
+                    <circle cx="40" cy="40" r="34" fill="none" stroke="#e6dcff" stroke-width="7"></circle>
+                    <circle id="ringArc" cx="40" cy="40" r="34" fill="none" stroke="#7c5cf0" stroke-width="7" stroke-linecap="round" transform="rotate(-90 40 40)"></circle>
+                </svg>
+                <span class="cls-ring__v" id="ringTime">45:00</span>
+            </div>
+            <div class="cls-row">
+                <button type="button" class="cls-tbtn cls-tbtn--go" id="timerGo" data-icon="play" data-size="13"><span id="timerGoLabel">ابدئي</span></button>
+                <button type="button" class="cls-tbtn" id="timerReset" data-icon="reset" data-size="13">صفري</button>
+            </div>
+            <p class="cls-card__n" id="timerNote">المؤقت واقف. اضغطي ابدئي.</p>
+        </div>
+
+        <div class="cls-card">
+            <p class="cls-card__t">أصوات التشجيع</p>
+            <div class="cls-snd">
+                <button type="button" class="cls-snd__chip" data-sound="تصفيق" data-icon="sounds" data-size="13">تصفيق</button>
+                <button type="button" class="cls-snd__chip" data-sound="برافو" data-icon="sounds" data-size="13">برافو</button>
+                <button type="button" class="cls-snd__chip" data-sound="أحسنت" data-icon="sounds" data-size="13">أحسنت</button>
+                <button type="button" class="cls-snd__chip" data-sound="يلا بينا" data-icon="sounds" data-size="13">يلا بينا</button>
+            </div>
+            <p class="cls-card__n" id="sndNote">دوسي على أي صوت تسمعيه. الصوت بيطلع من المتصفح نفسه، مفيش ملفات بتتحمل.</p>
+        </div>
+
+        <div class="cls-card cls-card--wide" id="tool-record">
+            <p class="cls-card__t">تسجيل الحصة</p>
+            <div class="cls-stack" id="recIdle">
+                <p class="cls-card__n">التسجيل بياخد الكاميرا والصوت من الجهاز، وبيتصفّى صوت الفصل تلقائي (تقليل الصدى والدوشة). الملف بيتحفظ على جهازك انتي بس.</p>
+                <div><button type="button" class="cls-tbtn cls-tbtn--go" id="recStart">ابدئي التسجيل</button></div>
+            </div>
+            <div class="cls-stack" id="recLive" hidden>
+                <div class="cls-rec"><span class="cls-rec__dot"></span><span class="cls-rec__t" id="recClock">بيتسجل 00:00</span></div>
+                <video class="cls-rec__live" id="recPreview" autoplay muted playsinline></video>
+                <div><button type="button" class="cls-tbtn cls-tbtn--stop" id="recStop">قفلي واحفظي</button></div>
+            </div>
+            <div class="cls-stack" id="recErr" hidden>
+                <p class="cls-card__err" id="recErrText"></p>
+                <p class="cls-card__tech" id="recErrTech"></p>
+                <div><button type="button" class="cls-tbtn" id="recRetry">جربي تاني</button></div>
+            </div>
+            <div class="cls-stack" id="recDone" hidden>
+                <video class="cls-rec__file" id="recFile" controls playsinline></video>
+                <div class="cls-row">
+                    <a class="cls-tbtn cls-tbtn--go" id="recDownload" download="hesa.webm" data-icon="save" data-size="13">حمّلي الفيديو</a>
+                    <button type="button" class="cls-tbtn" id="recNew">تسجيل جديد</button>
+                </div>
+                <p class="cls-card__n">لو التحميل مفتحش من هنا، اضغطي على الفيديو مطولاً واحفظيه.</p>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="pg-group">دخول الطالبات</h2>
+    <div class="cls-card cls-card--wide" id="joinCard">
+        <div id="joinEntry">
+            <p class="cls-card__t">كود دخول الطالبات</p>
+            <div class="cls-codebox">
+                <div>
+                    <p class="cls-codebox__l">الكود اللي بتديه للطالبة</p>
+                    <p class="cls-code">ALMD-42</p>
+                </div>
+                <div class="cls-codebox__try">
+                    <label class="cls-codebox__l" for="codeInput">جرّيها زي الطالبة</label>
+                    <div class="cls-row">
+                        <input id="codeInput" class="cls-input" placeholder="ALMD-42" autocomplete="off" dir="ltr" inputmode="text">
+                        <button type="button" class="cls-tbtn cls-tbtn--go" id="codeGo" data-icon="key" data-size="13">دخول</button>
+                    </div>
+                    <p class="cls-card__err" id="codeErr" hidden>الكود مش صح. جرّبي تاني.</p>
+                </div>
+            </div>
+            <p class="cls-card__n">الطالبة بتكتب الكود وتدخل. هنا الكود شغال على نفس الجهاز؛ الطالبة من موبايل تاني محتاجة سيرفر، وده اللي جاي بعد كده.</p>
+        </div>
+        <div class="cls-stack" id="studentView" hidden>
+            <p class="cls-card__t">شاشة الطالبة · سلمى دخلت</p>
+            <div class="cls-student">
+                <div class="cls-student__top">
+                    <span class="cls-ava cls-ava--sm">س</span>
+                    <span class="cls-student__n">سلمى</span>
+                    <span class="cls-person__tag">طالبة</span>
+                </div>
+                <p class="cls-student__h">حصة الرياضيات · أولى سابع</p>
+                <p class="cls-student__s">السبورة اللي بترسمي عليها دلوقتي باينة هنا. الرسم بيتشارك على نفس الجهاز.</p>
+                <div class="cls-pad cls-pad--sm"><canvas id="studentBoard" class="cls-canvas cls-canvas--student is-readonly"></canvas></div>
+                <div class="cls-row">
+                    <button type="button" class="cls-tbtn cls-tbtn--go" id="raiseHand" data-icon="sounds" data-size="13">ارفعي إيدك</button>
+                    <button type="button" class="cls-tbtn" id="studentOut">خروج</button>
+                </div>
+                <p class="cls-card__n">دي شاشة الطالبة على نفس الجهاز. دخول طالبة من موبايل تاني محتاج سيرفر صغير، وده اللي بعد كده.</p>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="pg-group">لما العدد يزيد</h2>
+    <div class="cls-mini">
+        <div class="cls-mini__bar"><span class="cls-mini__h">حصة الرياضيات · أولى سابع</span><span class="cls-chip" data-icon="people" data-size="12">8 موجودين</span></div>
+        <div class="cls-mini__grid">
+            <div class="cls-mini__tile"><span class="cls-mini__ava">س</span></div>
+            <div class="cls-mini__tile"><span class="cls-mini__ava">ن</span></div>
+            <div class="cls-mini__tile"><span class="cls-mini__ava">م</span></div>
+            <div class="cls-mini__tile cls-mini__tile--more"><span>وكمان 5 طالبات</span></div>
+        </div>
+    </div>
+    <p class="pg-cap">لو دخل 8، الشاشة بتفضل مرتبة: 3 تايلات، والتايلة الرابعة بتلم الباقي. تدوسي عليها تتفتح.</p>
+
+    <h2 class="pg-group">اللي لسه ناقص</h2>
+    <p class="pg-p">الفيديو المباشر بين جهازك وجهاز الطالبة، والرسم المشترك في نفس اللحظة بين جهازين، والتسجيل اللي بيتحفظ لوحده على السيرفر — دول محتاجين حاجة بتوصل الأجهزة ببعض (سيرفر صغير). الصفحة دي بتوريك الشكل واللي بيشتغل على جهاز واحد.</p>
+
+    <p class="pg-end">نسخة تجريبية: المؤقت والسبورة والأصوات شغالين. التسجيل بيفتح المايك والكاميرا من المتصفح بعد ما توافقي على الصلاحية.</p>
+</main>
+<script>
+(function () {
+    'use strict';
+
+    var $ = function (s, r) { return (r || document).querySelector(s); };
+    var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+    /* ---------- icons ---------- */
+    var P = {
+        home: '<path d="M4 11.2 12 4.4l8 6.8"/><path d="M6.7 9.9v9.4h10.6V9.9"/>',
+        calendar: '<rect x="4.4" y="6.4" width="15.2" height="13.2" rx="2"/><path d="M8.2 4.2v3.4M15.8 4.2v3.4M4.4 10.6h15.2"/>',
+        people: '<circle cx="9" cy="9.4" r="2.7"/><path d="M4.4 18.6c0-2.7 2-4.4 4.6-4.4s4.6 1.7 4.6 4.4"/><circle cx="16.8" cy="10.2" r="2.1"/><path d="M15.6 14.4c2.2 0 4 1.5 4 3.9"/>',
+        folder: '<path d="M3.8 7.4h5.1l1.7 2.1h9.6v9.1H3.8z"/>',
+        board: '<rect x="3.8" y="4.6" width="16.4" height="11.4" rx="1.8"/><path d="M8.6 19.8 10.4 16M15.4 19.8 13.6 16"/><path d="M7.6 8.6h8.8M7.6 11.8h5"/>',
+        sliders: '<path d="M4.4 8.4h15.2M4.4 15.6h15.2"/><circle cx="9.4" cy="8.4" r="1.9"/><circle cx="15" cy="15.6" r="1.9"/>',
+        mic: '<rect x="9.4" y="3.6" width="5.2" height="9.2" rx="2.6"/><path d="M6.9 11.4a5.1 5.1 0 0 0 10.2 0"/><path d="M12 16.6v3.6M9.2 20.2h5.6"/>',
+        micOff: '<rect x="9.4" y="3.6" width="5.2" height="9.2" rx="2.6"/><path d="M6.9 11.4a5.1 5.1 0 0 0 7.4 4.5"/><path d="M12 16.6v3.6M9.2 20.2h5.6"/><path d="M4.8 4.4 19.2 19.6"/>',
+        cam: '<rect x="3.8" y="7.6" width="10.4" height="8.8" rx="2.2"/><path d="M14.2 11.4 20.2 8.6v6.8l-6-2.8z"/>',
+        camOff: '<rect x="3.8" y="7.6" width="10.4" height="8.8" rx="2.2"/><path d="M14.2 11.4 20.2 8.6v6.8l-6-2.8z"/><path d="M4.8 4.4 19.2 19.6"/>',
+        share: '<rect x="4.2" y="5.4" width="15.6" height="10.6" rx="2"/><path d="M12 12.8V8.2"/><path d="M9.6 10.6 12 8.2l2.4 2.4"/>',
+        sounds: '<path d="M4.4 10.2h3.2l4.2-3.4v10.4l-4.2-3.4H4.4z"/><path d="M15.2 9.4a4.2 4.2 0 0 1 0 5.2"/><path d="M17.8 7.2a7.4 7.4 0 0 1 0 9.6"/>',
+        leave: '<path d="M13.6 5.4H6.2v13.2h7.4"/><path d="M16.4 8.6 19.6 12l-3.2 3.4"/><path d="M19.4 12h-8.6"/>',
+        timer: '<circle cx="12" cy="12.8" r="7.6"/><path d="M12 9.2v3.9l2.6 1.6"/><path d="M10 3.4h4"/>',
+        rec: '<circle cx="12" cy="12" r="4.4" fill="currentColor" stroke="none"/>',
+        send: '<path d="M19.6 12H6.2"/><path d="M11.2 7.4 6.2 12l5 4.6"/>',
+        clip: '<path d="M9.4 12.6V8.9a2.6 2.6 0 0 1 5.2 0v7a4.1 4.1 0 0 1-8.2 0V8.2"/>',
+        play: '<path d="M8.4 5.6 18 12l-9.6 6.4z"/>',
+        pause: '<path d="M9.2 5.8v12.4M14.8 5.8v12.4"/>',
+        reset: '<path d="M4.8 12a7.2 7.2 0 1 0 2.4-5.4"/><path d="M4.4 5.2v4.2h4.2"/>',
+        undo: '<path d="M7.6 8.4 4.4 11.6l3.2 3.2"/><path d="M4.4 11.6h9.4a5.4 5.4 0 0 1 0 10.8"/>',
+        save: '<path d="M12 4.4v10.2"/><path d="M8.2 11 12 14.8l3.8-3.8"/><path d="M4.6 18.6h14.8"/>',
+        key: '<circle cx="8.4" cy="12" r="3.4"/><path d="M11.8 12h7.6"/><path d="M16.2 12v3.2M18.6 12v2.4"/>'
+    };
+    function svg(name, size) {
+        return '<svg class="cls-ic" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[name] || '') + '</svg>';
+    }
+    function hydrate(root) {
+        $$('[data-icon]', root || document).forEach(function (el) {
+            var old = el.querySelector('svg.cls-ic');
+            if (old) old.parentNode.removeChild(old);
+            el.insertAdjacentHTML('afterbegin', svg(el.dataset.icon, Number(el.dataset.size) || 18));
+        });
+    }
+    function setIcon(el, name, size) {
+        el.dataset.icon = name;
+        var old = el.querySelector('svg.cls-ic');
+        if (old) old.parentNode.removeChild(old);
+        el.insertAdjacentHTML('afterbegin', svg(name, size || Number(el.dataset.size) || 18));
+    }
+    hydrate();
+
+    var mmss = function (t) {
+        t = Math.max(0, Math.round(t));
+        return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
+    };
+
+    /* ---------- sound, all made in the browser ---------- */
+    var audio = null;
+    function ctx() {
+        try {
+            var C = window.AudioContext || window.webkitAudioContext;
+            if (!C) return null;
+            if (!audio) audio = new C();
+            if (audio.state === 'suspended') audio.resume();
+            return audio;
+        } catch (e) { return null; }
+    }
+    function tones(freqs, step, dur, type, gain) {
+        var c = ctx(); if (!c) return;
+        step = step || 0.14; dur = dur || 0.4; type = type || 'sine'; gain = gain || 0.2;
+        var t0 = c.currentTime + 0.02;
+        freqs.forEach(function (f, i) {
+            var o = c.createOscillator(), g = c.createGain();
+            o.type = type; o.frequency.value = f;
+            var s = t0 + i * step;
+            g.gain.setValueAtTime(0.0001, s);
+            g.gain.linearRampToValueAtTime(gain, s + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0001, s + dur);
+            o.connect(g); g.connect(c.destination);
+            o.start(s); o.stop(s + dur + 0.05);
+        });
+    }
+    function applause() {
+        var c = ctx(); if (!c) return;
+        var dur = 1.7, n = Math.floor(c.sampleRate * dur);
+        var buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
+        for (var i = 0; i < n; i++) {
+            var t = i / n;
+            var env = Math.min(1, t * 14) * Math.pow(1 - t, 2.1);
+            var clap = Math.sin(t * Math.PI * 26) > 0.15 ? 1 : 0.18;
+            d[i] = (Math.random() * 2 - 1) * env * clap * 0.55;
+        }
+        var src = c.createBufferSource(); src.buffer = buf;
+        var f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1500; f.Q.value = 0.6;
+        var g = c.createGain(); g.gain.value = 0.5;
+        src.connect(f); f.connect(g); g.connect(c.destination); src.start();
+    }
+    function playSound(name) {
+        if (name === 'تصفيق') applause();
+        else if (name === 'برافو') tones([784, 1046.5], 0.12, 0.42);
+        else if (name === 'أحسنت') tones([659.3, 784, 987.8], 0.11, 0.36);
+        else tones([523.3, 523.3, 659.3], 0.1, 0.22, 'triangle', 0.16);
+    }
+    function chime() { tones([880, 1174.7, 1568], 0.19, 0.75, 'sine', 0.22); }
+
+    /* ---------- timer ---------- */
+    var LESSON = 45 * 60, CIRC = 2 * Math.PI * 34;
+    var left = LESSON, running = false, rang = false, tickId = null;
+    var chipTime = $('#chipTime'), ringTime = $('#ringTime'), ringArc = $('#ringArc'),
+        chipTimer = $('#chipTimer'), ringTimer = $('#ringTimer'), timerGo = $('#timerGo'),
+        timerLabel = $('#timerGoLabel'), timerNote = $('#timerNote');
+
+    function paintTimer() {
+        chipTime.textContent = mmss(left);
+        ringTime.textContent = mmss(left);
+        ringArc.setAttribute('stroke-dasharray', (CIRC * (left / LESSON)) + ' ' + CIRC);
+        chipTimer.classList.toggle('is-out', left === 0);
+        ringTimer.classList.toggle('is-out', left === 0);
+        setIcon(timerGo, running ? 'pause' : 'play', 13);
+        timerLabel.textContent = running ? 'وقفي' : (left === 0 ? 'من الأول' : 'ابدئي');
+        timerNote.textContent = left === 0
+            ? 'الوقت خلص، وطلع صوت. اضغطي «من الأول» تبدأي من 45 تاني.'
+            : running ? 'المؤقت ماشي، وهتسمعي صوت لما يخلص.' : 'المؤقت واقف. اضغطي ابدئي.';
+    }
+    function startTicker() { if (tickId) return; tickId = setInterval(function () { if (left > 0) { left--; if (left === 0) { running = false; stopTicker(); if (!rang) { rang = true; chime(); } } paintTimer(); } }, 1000); }
+    function stopTicker() { if (tickId) { clearInterval(tickId); tickId = null; } }
+    timerGo.addEventListener('click', function () {
+        if (running) { running = false; stopTicker(); }
+        else { if (left === 0) { left = LESSON; rang = false; } running = true; startTicker(); }
+        paintTimer();
+    });
+    $('#timerReset').addEventListener('click', function () { running = false; stopTicker(); left = LESSON; rang = false; paintTimer(); });
+    paintTimer();
+
+    /* ---------- whiteboard ---------- */
+    var strokes = [];
+    var pen = { color: '#7c5cf0', size: 3.5, erase: false };
+    var boards = [];
+
+    function makeBoard(canvas, readOnly) {
+        var state = { w: 0, h: 0, dpr: 1 };
+        var drawing = null;
+
+        function fit() {
+            var r = canvas.getBoundingClientRect();
+            if (!r.width) return false;
+            var dpr = Math.min(window.devicePixelRatio || 1, 2);
+            if (state.w === r.width && state.h === r.height && canvas.width === Math.round(r.width * dpr)) return false;
+            canvas.width = Math.round(r.width * dpr);
+            canvas.height = Math.round(r.height * dpr);
+            state.w = r.width; state.h = r.height; state.dpr = dpr;
+            return true;
+        }
+        function paint() {
+            var c = canvas.getContext('2d'); if (!c) return;
+            c.setTransform(1, 0, 0, 1, 0, 0);
+            c.clearRect(0, 0, canvas.width, canvas.height);
+            c.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
+            c.lineCap = 'round'; c.lineJoin = 'round';
+            strokes.forEach(function (s) {
+                c.globalCompositeOperation = s.erase ? 'destination-out' : 'source-over';
+                c.strokeStyle = s.color; c.fillStyle = s.color; c.lineWidth = s.size;
+                if (s.points.length === 1) {
+                    var p = s.points[0];
+                    c.beginPath(); c.arc(p.x, p.y, s.size / 2, 0, Math.PI * 2); c.fill();
+                    return;
+                }
+                c.beginPath(); c.moveTo(s.points[0].x, s.points[0].y);
+                for (var i = 1; i < s.points.length; i++) c.lineTo(s.points[i].x, s.points[i].y);
+                c.stroke();
+            });
+            c.globalCompositeOperation = 'source-over';
+        }
+        function point(e) {
+            var r = canvas.getBoundingClientRect();
+            return { x: e.clientX - r.left, y: e.clientY - r.top };
+        }
+        if (!readOnly) {
+            canvas.addEventListener('pointerdown', function (e) {
+                var c = canvas.getContext('2d'); if (!c) return;
+                fit();
+                try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* synthetic pointers */ }
+                var p = point(e);
+                drawing = { color: pen.color, size: pen.erase ? 22 : pen.size, erase: pen.erase, points: [p] };
+                c.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
+                c.globalCompositeOperation = drawing.erase ? 'destination-out' : 'source-over';
+                c.strokeStyle = drawing.color; c.fillStyle = drawing.color; c.lineWidth = drawing.size;
+                c.lineCap = 'round';
+                c.beginPath(); c.arc(p.x, p.y, drawing.size / 2, 0, Math.PI * 2); c.fill();
+            });
+            canvas.addEventListener('pointermove', function (e) {
+                if (!drawing) return;
+                var c = canvas.getContext('2d'); if (!c) return;
+                var p = point(e), prev = drawing.points[drawing.points.length - 1];
+                drawing.points.push(p);
+                c.globalCompositeOperation = drawing.erase ? 'destination-out' : 'source-over';
+                c.strokeStyle = drawing.color; c.lineWidth = drawing.size; c.lineCap = 'round';
+                c.beginPath(); c.moveTo(prev.x, prev.y); c.lineTo(p.x, p.y); c.stroke();
+            });
+            var end = function () {
+                if (!drawing) return;
+                strokes.push(drawing);
+                drawing = null;
+                paintAll();
+                syncBoardButtons();
+            };
+            canvas.addEventListener('pointerup', end);
+            canvas.addEventListener('pointercancel', end);
+            canvas.addEventListener('pointerleave', function (e) { if (drawing && e.buttons === 0) end(); });
+        }
+        var api = { canvas: canvas, fit: fit, paint: paint };
+        boards.push(api);
+        return api;
+    }
+    function paintAll() { boards.forEach(function (b) { b.fit(); b.paint(); }); }
+
+    var board = makeBoard($('#board'), false);
+    var studentBoard = makeBoard($('#studentBoard'), true);
+    paintAll();
+    window.addEventListener('resize', paintAll);
+    window.addEventListener('orientationchange', function () { setTimeout(paintAll, 250); });
+
+    var btnUndo = $('#btnUndo'), btnClear = $('#btnClear');
+    function syncBoardButtons() {
+        btnUndo.disabled = strokes.length === 0;
+        btnClear.disabled = strokes.length === 0;
+    }
+    syncBoardButtons();
+
+    $$('.cls-sw').forEach(function (sw) {
+        sw.addEventListener('click', function () {
+            pen.color = sw.dataset.color;
+            pen.erase = false;
+            $$('.cls-sw').forEach(function (s) { s.classList.toggle('is-on', s === sw); });
+            $('#btnErase').classList.remove('is-on');
+        });
+    });
+    $('#btnErase').addEventListener('click', function () {
+        pen.erase = !pen.erase;
+        this.classList.toggle('is-on', pen.erase);
+    });
+    $('#btnSize').addEventListener('click', function () {
+        pen.size = pen.size > 5 ? 3.5 : 6.5;
+        this.textContent = pen.size > 5 ? 'قلم رفيع' : 'قلم تخين';
+    });
+    btnUndo.addEventListener('click', function () { strokes.pop(); paintAll(); syncBoardButtons(); });
+    btnClear.addEventListener('click', function () { strokes.length = 0; paintAll(); syncBoardButtons(); });
+    $('#btnSave').addEventListener('click', function () {
+        var src = $('#board');
+        var out = document.createElement('canvas');
+        out.width = src.width; out.height = src.height;
+        var c = out.getContext('2d');
+        if (!c) return;
+        c.fillStyle = '#ffffff';
+        c.fillRect(0, 0, out.width, out.height);
+        c.drawImage(src, 0, 0);
+        try {
+            var url = out.toDataURL('image/png');
+            $('#savedImg').src = url;
+            $('#savedLink').href = url;
+            $('#savedBox').hidden = false;
+        } catch (err) {
+            $('#savedBox').hidden = true;
+        }
+    });
+
+    /* ---------- sounds ---------- */
+    function wireSounds(selector, note) {
+        $$(selector).forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                playSound(btn.dataset.sound);
+                if (note) note.textContent = 'اتشغل «' + btn.dataset.sound + '». الصوت بيطلع من المتصفح نفسه، مفيش ملفات بتتحمل.';
+            });
+        });
+    }
+    wireSounds('.cls-snd__chip', $('#sndNote'));
+    wireSounds('.cls-pop__chip', null);
+
+    var soundsPop = $('#soundsPop'), btnSounds = $('#btnSounds');
+    btnSounds.addEventListener('click', function () {
+        soundsPop.hidden = !soundsPop.hidden;
+        btnSounds.classList.toggle('is-on', !soundsPop.hidden);
+    });
+
+    /* ---------- mic + camera ---------- */
+    var micStream = null, camStream = null;
+    var btnMic = $('#btnMic'), btnCam = $('#btnCam'), mediaNote = $('#mediaNote'),
+        teacherName = $('#teacherName'), wave = $('#wave'), camOff = $('#camOff'),
+        teacherAva = $('#teacherAva'), teacherVideo = $('#teacherVideo');
+
+    function mediaReason(err) {
+        var name = (err && err.name) || '';
+        if (name === 'NotAllowedError') return 'المتصفح سأل وانت مش مسموح، أو الصلاحية اتقفلت.';
+        if (name === 'SecurityError') return 'الصفحة دي مش مسموح لها تطلب مايك أو كاميرا.';
+        if (name === 'NotFoundError' || name === 'DevicesNotFoundError') return 'مفيش مايك أو كاميرا متاحة للجهاز ده.';
+        if (name === 'NotReadableError') return 'المايك أو الكاميرا مشغولة في برنامج تاني.';
+        return 'حصلت مشكلة وأنا بجيب الصلاحية.';
+    }
+    function setMicUi() {
+        var on = !!micStream;
+        btnMic.classList.toggle('is-on', on);
+        btnMic.classList.toggle('is-off', !on);
+        setIcon(btnMic, on ? 'mic' : 'micOff', 19);
+        setIcon(teacherName, on ? 'mic' : 'micOff', 12);
+        teacherName.classList.toggle('is-muted', !on);
+        wave.hidden = !on;
+    }
+    function setCamUi() {
+        var on = !!camStream;
+        btnCam.classList.toggle('is-on', on);
+        btnCam.classList.toggle('is-off', !on);
+        setIcon(btnCam, on ? 'cam' : 'camOff', 19);
+        camOff.hidden = on;
+        teacherAva.hidden = on;
+        teacherVideo.hidden = !on;
+    }
+    btnMic.addEventListener('click', function () {
+        if (micStream) { micStream.getTracks().forEach(function (t) { t.stop(); }); micStream = null; setMicUi(); mediaNote.hidden = true; return; }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { mediaNote.textContent = 'المايك مش متاح في المتصفح ده.'; mediaNote.hidden = false; return; }
+        navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } })
+            .then(function (s) { micStream = s; setMicUi(); mediaNote.hidden = true; })
+            .catch(function (err) { mediaNote.textContent = 'المايك مش راضي يفتح هنا: ' + mediaReason(err) + (err && err.name ? ' (' + err.name + ')' : ''); mediaNote.hidden = false; });
+    });
+    btnCam.addEventListener('click', function () {
+        if (camStream) { camStream.getTracks().forEach(function (t) { t.stop(); }); camStream = null; teacherVideo.srcObject = null; setCamUi(); mediaNote.hidden = true; return; }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { mediaNote.textContent = 'الكاميرا مش متاحة في المتصفح ده.'; mediaNote.hidden = false; return; }
+        navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } } })
+            .then(function (s) {
+                camStream = s;
+                teacherVideo.srcObject = s;
+                var played = teacherVideo.play();
+                if (played && played.catch) played.catch(function () {});
+                setCamUi();
+                mediaNote.hidden = true;
+            })
+            .catch(function (err) { mediaNote.textContent = 'الكاميرا مش راضية تفتح هنا: ' + mediaReason(err) + (err && err.name ? ' (' + err.name + ')' : ''); mediaNote.hidden = false; });
+    });
+    setMicUi();
+    setCamUi();
+
+    /* ---------- recorder ---------- */
+    var recState = 'idle', recStream = null, recorder = null, chunks = [], recSec = 0, recTimer = null, recUrl = '';
+    var recIdle = $('#recIdle'), recLive = $('#recLive'), recErr = $('#recErr'), recDone = $('#recDone'),
+        recErrText = $('#recErrText'), recErrTech = $('#recErrTech'), recClock = $('#recClock'),
+        recPreview = $('#recPreview'), recFile = $('#recFile'), recDownload = $('#recDownload'),
+        chipRec = $('#chipRec'), btnRec = $('#btnRec'), recBtnLabel = btnRec.querySelector('span');
+
+    function recView() {
+        recIdle.hidden = recState !== 'idle' && recState !== 'asking';
+        recLive.hidden = recState !== 'recording';
+        recErr.hidden = recState !== 'error';
+        recDone.hidden = recState !== 'done';
+        chipRec.hidden = recState !== 'recording';
+        btnRec.classList.toggle('is-rec', recState === 'recording');
+        recBtnLabel.textContent = recState === 'recording' ? 'قفلي التسجيل' : 'تسجيل';
+        var busy = recState === 'asking';
+        var startBtn = $('#recStart');
+        if (startBtn) { startBtn.disabled = busy; startBtn.textContent = busy ? 'بستأذن في الكاميرا…' : 'ابدئي التسجيل'; }
+    }
+    function stopRecTimer() { if (recTimer) { clearInterval(recTimer); recTimer = null; } }
+
+    function startRec() {
+        if (recState === 'recording' || recState === 'asking') return;
+        recState = 'asking'; recErrText.textContent = ''; recErrTech.textContent = ''; recView();
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            recState = 'error';
+            recErrText.textContent = 'المتصفح ده مش بيسمح للصفحة تطلب مايك أو كاميرا.';
+            recErrTech.textContent = 'navigator.mediaDevices غير متاح';
+            recView(); return;
+        }
+        if (typeof window.MediaRecorder === 'undefined') {
+            recState = 'error';
+            recErrText.textContent = 'المتصفح ده مش بيدعم التسجيل من الصفحة.';
+            recErrTech.textContent = 'MediaRecorder غير متاح';
+            recView(); return;
+        }
+        var audioC = { echoCancellation: true, noiseSuppression: true, autoGainControl: true };
+        navigator.mediaDevices.getUserMedia({ audio: audioC, video: { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: 'user' } })
+            .catch(function (first) {
+                return navigator.mediaDevices.getUserMedia({ audio: audioC }).catch(function (second) { throw second; });
+            })
+            .then(function (stream) {
+                recStream = stream;
+                recPreview.srcObject = stream;
+                var played = recPreview.play();
+                if (played && played.catch) played.catch(function () {});
+                var wanted = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4'];
+                var mime = '';
+                for (var i = 0; i < wanted.length; i++) {
+                    if (window.MediaRecorder.isTypeSupported && window.MediaRecorder.isTypeSupported(wanted[i])) { mime = wanted[i]; break; }
+                }
+                try { recorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream); }
+                catch (e) { recorder = new MediaRecorder(stream); }
+                chunks = [];
+                recorder.ondataavailable = function (ev) { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
+                recorder.onstop = function () {
+                    var type = recorder.mimeType || 'video/webm';
+                    var blob = new Blob(chunks, { type: type });
+                    if (recUrl) { try { URL.revokeObjectURL(recUrl); } catch (e) {} }
+                    recUrl = URL.createObjectURL(blob);
+                    recFile.src = recUrl;
+                    recDownload.href = recUrl;
+                    recDownload.setAttribute('download', type.indexOf('mp4') >= 0 ? 'hesa.mp4' : 'hesa.webm');
+                    recState = 'done';
+                    stopRecTimer();
+                    if (recStream) { recStream.getTracks().forEach(function (t) { t.stop(); }); recStream = null; }
+                    recPreview.srcObject = null;
+                    recView();
+                };
+                recorder.start(1000);
+                recSec = 0; recClock.textContent = 'بيتسجل 00:00';
+                stopRecTimer();
+                recTimer = setInterval(function () { recSec++; recClock.textContent = 'بيتسجل ' + mmss(recSec); }, 1000);
+                recState = 'recording';
+                recView();
+            })
+            .catch(function (err) {
+                recState = 'error';
+                recErrText.textContent = mediaReason(err);
+                recErrTech.textContent = [(err && err.name), (err && err.message)].filter(Boolean).join(' :: ') || 'خطأ مش معروف';
+                recView();
+            });
+    }
+    function stopRec() { if (recorder && recorder.state !== 'inactive') recorder.stop(); }
+
+    $('#recStart').addEventListener('click', startRec);
+    $('#recRetry').addEventListener('click', startRec);
+    $('#recNew').addEventListener('click', function () { recState = 'idle'; recView(); startRec(); });
+    $('#recStop').addEventListener('click', stopRec);
+    recView();
+
+    btnRec.addEventListener('click', function () {
+        $('#tool-record').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (recState === 'recording') stopRec(); else startRec();
+    });
+    $('#btnBoard').addEventListener('click', function () {
+        $('#tool-board').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    /* ---------- tabs ---------- */
+    $$('.cls-tabs [data-tab]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var key = btn.dataset.tab;
+            $$('.cls-tabs [data-tab]').forEach(function (b) {
+                var on = b === btn;
+                b.classList.toggle('is-on', on);
+                b.setAttribute('aria-selected', on ? 'true' : 'false');
+            });
+            $$('[data-panel]').forEach(function (p) { p.hidden = p.dataset.panel !== key; });
+        });
+    });
+
+    /* ---------- join code ---------- */
+    var CLASS_CODE = 'ALMD-42';
+    var codeInput = $('#codeInput'), codeErr = $('#codeErr'), joinEntry = $('#joinEntry'), studentView = $('#studentView');
+    function clean(v) { return String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+    function submitCode() {
+        if (clean(codeInput.value) === clean(CLASS_CODE)) {
+            codeErr.hidden = true;
+            joinEntry.hidden = true;
+            studentView.hidden = false;
+            setTimeout(paintAll, 30);
+        } else {
+            codeErr.hidden = false;
+        }
+    }
+    $('#codeGo').addEventListener('click', submitCode);
+    codeInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') submitCode(); });
+    codeInput.addEventListener('input', function () { codeErr.hidden = true; });
+    $('#studentOut').addEventListener('click', function () {
+        studentView.hidden = true;
+        joinEntry.hidden = false;
+        codeInput.value = '';
+    });
+    $('#raiseHand').addEventListener('click', function () { playSound('برافو'); });
+
+    paintAll();
+})();
+</script>
+</body>
+</html>
