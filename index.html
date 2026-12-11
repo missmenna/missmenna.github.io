@@ -807,6 +807,35 @@ body.is-student .cls-tiles .cls-tile:not(#tileSelf) { order: 1; }
 @media (max-width: 720px) {
     body.is-student #tileSelf { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
 }
+
+/* ---------- home screen ---------- */
+.home { display: flex; align-items: center; justify-content: center; min-height: 72vh; padding: 10px 4px 30px; }
+.home-card { width: 100%; max-width: 430px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.home-brand { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-block-end: 4px; text-align: center; }
+.home-brand__mark { width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 1px solid var(--c-line); color: var(--c-lav); font-family: var(--cls-display); font-size: 27px; font-weight: 700; }
+.home-brand__n { margin: 0; font-family: var(--cls-display); font-size: 21px; font-weight: 700; color: var(--c-ink); }
+.home-brand__s { margin: 0; font-size: 12px; color: var(--c-ink2); }
+.home-go { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 18px; border: 1px solid var(--c-lav); border-radius: 14px; background: var(--c-lav); color: #fff; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 10px 24px -14px rgba(124, 92, 240, 0.9); }
+.home-go:hover { background: var(--c-lav-d); border-color: var(--c-lav-d); }
+.home-join { width: 100%; display: flex; gap: 8px; }
+.home-join__in { flex: 1 1 auto; min-width: 0; padding: 11px 14px; border: 1px solid var(--c-line); border-radius: 12px; background: #fff; font-family: inherit; font-size: 13px; letter-spacing: 0.12em; text-align: center; color: var(--c-ink); }
+.home-join__in::placeholder { letter-spacing: 0; color: #a99fc0; }
+.home-join__btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; padding: 0 16px; border: 1px solid var(--c-line); border-radius: 12px; background: #fff; color: var(--c-lav-d); font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.home-join__btn:hover { background: var(--c-lav-2); }
+.home-err { margin: 0; }
+.home-active { width: 100%; margin-block-start: 4px; padding: 12px 14px; border: 1px solid var(--c-line); border-radius: 14px; background: var(--c-lav-2); display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.home-active__l { margin: 0; font-size: 10.5px; color: var(--c-ink2); }
+.home-active__c { margin: 0; font-family: var(--cls-display); font-size: 24px; font-weight: 700; letter-spacing: 0.18em; color: var(--c-lav-d); direction: ltr; }
+.home-active__row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.home-active__close { border: 0; background: none; padding: 2px; font-family: inherit; font-size: 10.5px; color: #a8322e; text-decoration: underline; cursor: pointer; }
+.home-active__hint { margin: 0; font-size: 10px; color: var(--c-ink2); text-align: center; }
+.join-body { display: flex; flex-direction: column; gap: 10px; padding: 2px 2px 6px; }
+.join-code { margin: 0; font-size: 11.5px; color: var(--c-ink2); text-align: center; }
+.join-code b { display: inline-block; font-family: var(--cls-display); letter-spacing: 0.16em; color: var(--c-lav-d); direction: ltr; }
+.join-go { justify-content: center; padding: 9px 14px; font-size: 12px; }
+.home, .cls-modal { --c-lav: #7c5cf0; --c-lav-d: #5b3fd0; --c-lav-l: #efe9ff; --c-lav-2: #f8f4ff; --c-line: #e4daff; --c-ink: #2c2140; --c-ink2: #6a5d86; --c-red: #e8443f; }
+body:not(.is-room) .pg-head { display: none; }
+body:not(.is-room) .home { min-height: 78vh; }
 </style>
 <body>
 <main class="pg">
@@ -822,42 +851,31 @@ body.is-student .cls-tiles .cls-tile:not(#tileSelf) { order: 1; }
         <p class="pg-status" id="netStatus" data-state="idle">مش في حصة</p>
     </header>
 
-    <section id="gate">
-        <p class="pg-intro">حصص أونلاين بالصوت والصورة والسبورة. المعلمة تفتح الحصة وتاخد كود، والطالبة تكتب الكود وتدخل من موبايلها.</p>
-
-        <div class="cls-gate">
-            <div class="cls-card">
-                <p class="cls-card__t">افتحي حصة</p>
-                <p class="cls-card__n">افتحي الكاميرا والمايك، وبعدها هتلاقي كود الحصة هنا. ابعتيه للطالبات.</p>
-                <div class="cls-row">
-                    <button type="button" class="cls-tbtn cls-tbtn--go" id="btnHost" data-icon="play" data-size="13">افتحي حصة</button>
-                </div>
-                <div class="cls-stack" id="hostInfo" hidden>
-                    <div class="cls-codebox">
-                        <div>
-                            <p class="cls-codebox__l">كود الحصة</p>
-                            <p class="cls-code" id="roomCode">—</p>
-                        </div>
-                        <div class="cls-row">
-                            <button type="button" class="cls-tbtn" id="btnCopyCode" data-icon="key" data-size="13">انسخي الكود</button>
-                            <button type="button" class="cls-tbtn" id="btnCopyLink" data-icon="clip" data-size="13">انسخي اللينك</button>
-                        </div>
-                    </div>
-                    <p class="cls-codebox__hint" id="hostHint">الطالبة تفتح نفس الصفحة، تكتب اسمها والكود، وتدخل.</p>
-                </div>
+    <section id="gate" class="home">
+        <div class="home-card">
+            <div class="home-brand">
+                <span class="home-brand__mark">ع</span>
+                <p class="home-brand__n">العماد في الرياضيات</p>
+                <p class="home-brand__s">ميس منة الله عماد</p>
             </div>
-
-            <div class="cls-card">
-                <p class="cls-card__t">دخول الطالبة</p>
-                <label class="cls-field"><span>اسمك</span><input id="inName" class="cls-input cls-input--wide" placeholder="سلمى" autocomplete="name"></label>
-                <label class="cls-field"><span>كود الحصة</span><input id="inCode" class="cls-input" placeholder="K7QF" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
-                <div class="cls-row">
-                    <button type="button" class="cls-tbtn cls-tbtn--go" id="btnJoin" data-icon="key" data-size="13">دخول الحصة</button>
+            <button type="button" class="home-go" id="btnHost" data-icon="play" data-size="18"><span>ابدئي حصة</span></button>
+            <div class="home-join">
+                <input id="inCode" class="home-join__in" placeholder="كود الحصة" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false">
+                <button type="button" class="home-join__btn" id="btnJoin" data-icon="key" data-size="14"><span>انضمي بالكود</span></button>
+            </div>
+            <p class="home-err" id="gateErr" hidden></p>
+            <div class="home-active" id="hostInfo" hidden>
+                <p class="home-active__l">حصة مفتوحة</p>
+                <p class="home-active__c" id="roomCode">—</p>
+                <div class="home-active__row">
+                    <button type="button" class="cls-tbtn cls-tbtn--go" id="btnResume" data-icon="play" data-size="13">ارجعي للحصة</button>
+                    <button type="button" class="cls-tbtn" id="btnCopyCode" data-icon="key" data-size="13">انسخي الكود</button>
+                    <button type="button" class="cls-tbtn" id="btnCopyLink" data-icon="clip" data-size="13">انسخي اللينك</button>
                 </div>
-                <p class="cls-card__err" id="gateErr" hidden></p>
+                <button type="button" class="home-active__close" id="btnCloseLesson">اقفلي الحصة</button>
+                <p class="home-active__hint" id="hostHint">الكود بيفضل هنا لحد ما تقفلي الحصة.</p>
             </div>
         </div>
-        <p class="pg-cap">المتصفح هيسأل عن صلاحية الكاميرا والمايك أول مرة. من غير الصلاحية تقدري تدخلي وتسمعي بس.</p>
     </section>
 
     <section id="room" hidden>
@@ -949,6 +967,18 @@ body.is-student .cls-tiles .cls-tile:not(#tileSelf) { order: 1; }
             </aside>
         </div>
     </section>
+
+    <div class="cls-modal" id="modal-join" hidden>
+        <div class="cls-modal__panel" role="dialog" aria-modal="true">
+            <div class="cls-modal__head"><p class="cls-modal__title">دخول الحصة</p><button type="button" class="cls-modal__x" data-close aria-label="اقفلي">✕</button></div>
+            <div class="join-body">
+                <label class="cls-field"><span>اسمك</span><input id="inName" class="cls-input cls-input--wide" placeholder="سلمى" autocomplete="name"></label>
+                <p class="join-code">كود الحصة: <b id="joinCode">—</b></p>
+                <button type="button" class="cls-tbtn cls-tbtn--go join-go" id="btnJoinGo" data-icon="key" data-size="13">دخول الحصة</button>
+                <p class="cls-card__err" id="joinErr" hidden></p>
+            </div>
+        </div>
+    </div>
 
     <div class="cls-modal" id="modal-share" hidden>
         <div class="cls-modal__panel" role="dialog" aria-modal="true">
@@ -1238,6 +1268,8 @@ body.is-student .cls-tiles .cls-tile:not(#tileSelf) { order: 1; }
     function gateError(text) {
         gateErr.textContent = text || '';
         gateErr.hidden = !text;
+        var je = $('#joinErr');
+        if (je) { je.textContent = text || ''; je.hidden = !text; }
     }
 
     function makeCode() {
@@ -2266,7 +2298,7 @@ body.is-student .cls-tiles .cls-tile:not(#tileSelf) { order: 1; }
     }
 
     /* ---------- floating sheets ---------- */
-    var SHEETS = ['share', 'board', 'timer', 'record', 'present'];
+    var SHEETS = ['share', 'board', 'timer', 'record', 'present', 'join'];
     function openSheet(name) {
         SHEETS.forEach(function (n) {
             var m = document.getElementById('modal-' + n);
@@ -2330,19 +2362,43 @@ body.is-student .cls-tiles .cls-tile:not(#tileSelf) { order: 1; }
     }
 
     /* ---------- gate ---------- */
-    function startHost() {
+    function startHost(fixedCode) {
         if (app.role) return;
         gateError('');
         app.role = 'teacher';
         app.name = TEACHER_NAME;
+        closeSheets();
         status('بفتح الكاميرا والمايك…', 'wait');
         getUserStream().then(function (s) {
             if (s) { app.local = s; app.hasMedia = true; }
             else note('مفيش كاميرا أو مايك. الحصة هتفتح من غيرهم، وتقدري تسمعي وتشوفي الطالبات.');
-            app.code = makeCode();
+            app.code = fixedCode || makeCode();
+            saveActive(app.code);
             status('بفتح الحصة…', 'wait');
             startPeer(hostId(app.code));
         });
+    }
+
+    /* ---------- home: active lesson ---------- */
+    var ACTIVE_KEY = 'almd_active_lesson';
+
+    function saveActive(code) {
+        try { localStorage.setItem(ACTIVE_KEY, code); } catch (e) { /* private mode */ }
+        paintActive();
+    }
+    function loadActive() {
+        try { return localStorage.getItem(ACTIVE_KEY) || ''; } catch (e) { return ''; }
+    }
+    function clearActive() {
+        try { localStorage.removeItem(ACTIVE_KEY); } catch (e) { /* private mode */ }
+        paintActive();
+    }
+    function paintActive() {
+        var code = loadActive();
+        var box = $('#hostInfo');
+        if (!box) return;
+        box.hidden = !code;
+        if (code) { $('#roomCode').textContent = code; $('#joinCode').textContent = code; }
     }
 
     function joinRoom() {
@@ -2355,6 +2411,7 @@ body.is-student .cls-tiles .cls-tile:not(#tileSelf) { order: 1; }
         app.role = 'student';
         app.name = name;
         app.code = code;
+        closeSheets();
         status('بندخل الحصة…', 'wait');
         getUserStream().then(function (s) {
             if (s) { app.local = s; app.hasMedia = true; }
@@ -2362,9 +2419,21 @@ body.is-student .cls-tiles .cls-tile:not(#tileSelf) { order: 1; }
         });
     }
 
-    $('#btnHost').addEventListener('click', startHost);
-    $('#btnJoin').addEventListener('click', joinRoom);
-    $('#inCode').addEventListener('keydown', function (e) { if (e.key === 'Enter') joinRoom(); });
+    function openJoin() {
+        gateError('');
+        var code = cleanCode($('#inCode').value);
+        if (code.length < 4) { gateError('اكتبي كود الحصة كامل.'); return; }
+        $('#joinCode').textContent = code;
+        openSheet('join');
+        setTimeout(function () { $('#inName').focus(); }, 80);
+    }
+    $('#btnHost').addEventListener('click', function () { startHost(''); });
+    $('#btnJoin').addEventListener('click', openJoin);
+    $('#btnJoinGo').addEventListener('click', joinRoom);
+    $('#btnResume').addEventListener('click', function () { startHost(loadActive()); });
+    $('#btnCloseLesson').addEventListener('click', clearActive);
+    $('#inName').addEventListener('keydown', function (e) { if (e.key === 'Enter') joinRoom(); });
+    $('#inCode').addEventListener('keydown', function (e) { if (e.key === 'Enter') openJoin(); });
     $('#inCode').addEventListener('input', function () { this.value = cleanCode(this.value); gateError(''); });
 
     function copyText(text, okText) {
@@ -2407,6 +2476,7 @@ body.is-student .cls-tiles .cls-tile:not(#tileSelf) { order: 1; }
     /* ---------- start ---------- */
     var pre = new URLSearchParams(window.location.search).get('code');
     if (pre) $('#inCode').value = cleanCode(pre);
+    paintActive();
     refreshPeople();
     renderSelf();
     paintBoard();
