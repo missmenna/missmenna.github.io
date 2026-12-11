@@ -750,6 +750,53 @@ body.is-room .pg { box-sizing: border-box; }
 @media (max-width: 640px) {
     .cls-modal .cls-canvas--board { height: 46vh; }
 }
+
+/* ---------- Zoom-like layout in her theme (Dec 2026) ---------- */
+.cls-brandmark { display: flex; flex-direction: column; align-items: center; gap: 7px; text-align: center; padding: 6px; }
+.cls-brandmark__ring {
+    width: 76px; height: 76px; border-radius: 50%;
+    display: grid; place-items: center;
+    border: 2px solid rgb(255 255 255 / 0.88);
+    background: rgb(255 255 255 / 0.12);
+    font-family: var(--cls-display); font-size: 34px; font-weight: 700; color: #fff;
+}
+.cls-brandmark__t { font-family: var(--cls-display); font-size: 14px; font-weight: 700; color: #fff; }
+.cls-brandmark__s { font-size: 10px; color: rgb(255 255 255 / 0.82); }
+@media (min-width: 720px) {
+    .cls-brandmark__ring { width: 96px; height: 96px; font-size: 42px; }
+    .cls-brandmark__t { font-size: 17px; }
+    .cls-brandmark__s { font-size: 11.5px; }
+}
+
+.cls-boardwrap { display: flex; gap: 8px; align-items: stretch; }
+.cls-boardwrap .cls-pad { order: 1; flex: 1 1 auto; min-width: 0; }
+.cls-boardtools {
+    order: 2;
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+    padding: 6px 5px;
+    border: 1px solid var(--c-line); border-radius: 12px; background: #fff;
+}
+.cls-btool { width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 9px; background: transparent; color: #4a3b6b; cursor: pointer; }
+.cls-btool:hover { background: #f8f4ff; }
+.cls-btool.is-on { background: #efe9ff; color: #5b3fd0; }
+.cls-bsep { width: 20px; height: 1px; background: #f0eaff; margin: 2px 0; }
+.cls-boardtools .cls-sw { width: 22px; height: 22px; }
+.cls-boardfoot { justify-content: flex-end; }
+
+.cls-sheet { display: flex; flex-direction: column; border: 1px solid var(--c-line); border-radius: 14px; overflow: hidden; }
+.cls-sheet__row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 14px;
+    background: #fff; border: 0; border-block-end: 1px solid #f2ecff;
+    font-family: inherit; text-align: start; cursor: pointer; color: #2c2140;
+}
+.cls-sheet__row:last-child { border-block-end: 0; }
+.cls-sheet__row:hover { background: #faf7ff; }
+.cls-sheet__ic { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #f4efff; color: #5b3fd0; flex: none; }
+.cls-sheet__t { display: flex; flex-direction: column; gap: 2px; font-size: 13px; font-weight: 600; }
+.cls-sheet__t small { font-weight: 400; font-size: 10.5px; color: #8b7fa6; }
+.cls-present { display: block; width: 100%; max-height: 72dvh; object-fit: contain; border-radius: 12px; background: #fbf8ff; }
+.cls-modal__panel--wide { max-width: 1200px; }
 </style>
 <body>
 <main class="pg">
@@ -833,13 +880,25 @@ body.is-room .pg { box-sizing: border-box; }
                     <div class="cls-tile cls-tile--teacher" id="tileSelf">
                         <span class="cls-badge" id="selfBadge">المعلمة</span>
                         <video id="selfVideo" class="cls-tile__video" autoplay muted playsinline hidden></video>
-                        <div class="cls-ava cls-ava--lg" id="selfAva">م</div>
+                        <div class="cls-brandmark" id="selfAva">
+                            <span class="cls-brandmark__ring">ع</span>
+                            <span class="cls-brandmark__t">العماد في الرياضيات</span>
+                            <span class="cls-brandmark__s">ميس منة الله عماد</span>
+                        </div>
                         <span class="cls-camoff" id="selfCamOff">الكاميرا مقفولة</span>
                         <span class="cls-name is-muted" id="selfName" data-icon="micOff" data-size="12"><span id="selfNameText">ميس منة الله عماد</span></span>
                     </div>
                 </div>
 
                 <div class="cls-barwrap">
+                    <div class="cls-pop" id="morePop" hidden>
+                        <p class="cls-pop__t">أدوات تانية</p>
+                        <div class="cls-pop__chips">
+                            <button type="button" class="cls-pop__chip" id="moreSounds">أصوات التشجيع</button>
+                            <button type="button" class="cls-pop__chip" id="moreTimer">المؤقت</button>
+                            <button type="button" class="cls-pop__chip" id="moreRec">التسجيل</button>
+                        </div>
+                    </div>
                     <div class="cls-pop" id="soundsPop" hidden>
                         <p class="cls-pop__t">ابعتي تشجيع</p>
                         <div class="cls-pop__chips">
@@ -852,10 +911,10 @@ body.is-room .pg { box-sizing: border-box; }
                     <div class="cls-bar">
                         <button type="button" class="cls-btn is-on" id="btnMic" data-icon="mic" data-size="19"><span>الميك</span></button>
                         <button type="button" class="cls-btn is-on" id="btnCam" data-icon="cam" data-size="19"><span>الكاميرا</span></button>
+                        <button type="button" class="cls-btn" id="btnChat" data-icon="chat" data-size="19"><span>المحادثة</span></button>
+                        <button type="button" class="cls-btn" id="btnPeople" data-icon="people" data-size="19"><span>المشاركات</span></button>
                         <button type="button" class="cls-btn" id="btnShare" data-icon="share" data-size="19"><span>مشاركة</span></button>
-                        <button type="button" class="cls-btn" id="btnBoard" data-icon="board" data-size="19"><span>سبورة</span></button>
-                        <button type="button" class="cls-btn" id="btnSounds" data-icon="sounds" data-size="19"><span>أصوات</span></button>
-                        <button type="button" class="cls-btn" id="btnRec" data-icon="rec" data-size="15"><span>تسجيل</span></button>
+                        <button type="button" class="cls-btn" id="btnMore" data-icon="more" data-size="19"><span>المزيد</span></button>
                         <button type="button" class="cls-btn cls-btn--leave" id="btnLeave" data-icon="leave" data-size="19"><span>خروج</span></button>
                     </div>
                     <p class="cls-bar__note" id="mediaNote" hidden></p>
@@ -881,21 +940,61 @@ body.is-room .pg { box-sizing: border-box; }
         </div>
     </section>
 
+    <div class="cls-modal" id="modal-share" hidden>
+        <div class="cls-modal__panel" role="dialog" aria-modal="true">
+            <div class="cls-modal__head"><p class="cls-modal__title">مشاركة</p><button type="button" class="cls-modal__x" data-close aria-label="اقفلي">✕</button></div>
+            <div class="cls-sheet">
+                <button type="button" class="cls-sheet__row" id="shareScreen">
+                    <span class="cls-sheet__ic" data-icon="share" data-size="18"></span>
+                    <span class="cls-sheet__t">مشاركة الشاشة<small>من اللابتوب</small></span>
+                </button>
+                <button type="button" class="cls-sheet__row" id="shareBoard">
+                    <span class="cls-sheet__ic" data-icon="board" data-size="18"></span>
+                    <span class="cls-sheet__t">السبورة<small>رسم مشترك مع الطالبات</small></span>
+                </button>
+                <label class="cls-sheet__row" for="shareImage">
+                    <span class="cls-sheet__ic" data-icon="image" data-size="18"></span>
+                    <span class="cls-sheet__t">صورة من الجهاز<small>ورقة أو تمرين</small></span>
+                    <input type="file" id="shareImage" accept="image/*" hidden>
+                </label>
+            </div>
+            <p class="cls-card__n" id="shareNote">مشاركة الشاشة بتشتغل من اللابتوب. السبورة والصورة بيشوفهم كل اللي في الحصة.</p>
+        </div>
+    </div>
+
+    <div class="cls-modal" id="modal-present" hidden>
+        <div class="cls-modal__panel cls-modal__panel--wide" role="dialog" aria-modal="true">
+            <div class="cls-modal__head"><p class="cls-modal__title">صورة مشاركة</p><button type="button" class="cls-modal__x" data-close aria-label="اقفلي">✕</button></div>
+            <img id="presentImg" class="cls-present" alt="صورة مشاركة">
+            <p class="cls-card__n" id="presentFrom"></p>
+        </div>
+    </div>
+
     <div class="cls-modal" id="modal-board" hidden>
         <div class="cls-modal__panel" role="dialog" aria-modal="true">
             <div class="cls-modal__head"><p class="cls-modal__title">السبورة</p><button type="button" class="cls-modal__x" data-close aria-label="اقفلي">✕</button>
             </div>
         <div class="cls-card cls-card--wide" id="tool-board">
             <p class="cls-card__t">السبورة</p>
-            <div class="cls-pad"><canvas id="board" class="cls-canvas cls-canvas--board"></canvas></div>
-            <div class="cls-palette">
-                <button type="button" class="cls-sw is-on" data-color="#7c5cf0" style="background:#7c5cf0" aria-label="لون بنفسجي"></button>
-                <button type="button" class="cls-sw" data-color="#e8443f" style="background:#e8443f" aria-label="لون أحمر"></button>
-                <button type="button" class="cls-sw" data-color="#2f9e7a" style="background:#2f9e7a" aria-label="لون أخضر"></button>
-                <button type="button" class="cls-sw" data-color="#2c2140" style="background:#2c2140" aria-label="لون أسود"></button>
-                <button type="button" class="cls-tbtn" id="btnErase" data-icon="board" data-size="13">ممحاة</button>
+            <div class="cls-boardwrap">
+                <div class="cls-boardtools" aria-label="أدوات السبورة">
+                    <button type="button" class="cls-btool is-on" data-tool="pen" data-icon="pen" data-size="18" aria-label="قلم" title="قلم"></button>
+                    <button type="button" class="cls-btool" data-tool="circle" data-icon="circle" data-size="18" aria-label="دايرة" title="دايرة"></button>
+                    <button type="button" class="cls-btool" data-tool="diamond" data-icon="diamond" data-size="18" aria-label="معين" title="معين"></button>
+                    <span class="cls-bsep"></span>
+                    <button type="button" class="cls-sw is-on" data-color="#7c5cf0" style="background:#7c5cf0" aria-label="لون بنفسجي"></button>
+                    <button type="button" class="cls-sw" data-color="#e8443f" style="background:#e8443f" aria-label="لون أحمر"></button>
+                    <button type="button" class="cls-sw" data-color="#2f9e7a" style="background:#2f9e7a" aria-label="لون أخضر"></button>
+                    <button type="button" class="cls-sw" data-color="#2c2140" style="background:#2c2140" aria-label="لون أسود"></button>
+                    <span class="cls-bsep"></span>
+                    <button type="button" class="cls-btool" id="btnUndo" data-icon="undo" data-size="18" aria-label="تراجع" title="تراجع"></button>
+                    <button type="button" class="cls-btool" id="btnRedo" data-icon="redo" data-size="18" aria-label="إعادة" title="إعادة"></button>
+                    <button type="button" class="cls-btool" id="btnErase" data-icon="eraser" data-size="18" aria-label="ممحاة" title="ممحاة"></button>
+                </div>
+                <div class="cls-pad"><canvas id="board" class="cls-canvas cls-canvas--board"></canvas></div>
+            </div>
+            <div class="cls-row cls-boardfoot">
                 <button type="button" class="cls-tbtn" id="btnSize">قلم تخين</button>
-                <button type="button" class="cls-tbtn" id="btnUndo" data-icon="undo" data-size="13">تراجع</button>
                 <button type="button" class="cls-tbtn" id="btnClear">مسح الكل</button>
                 <button type="button" class="cls-tbtn cls-tbtn--go" id="btnSave" data-icon="save" data-size="13">حفظ صورة</button>
             </div>
@@ -997,7 +1096,15 @@ body.is-room .pg { box-sizing: border-box; }
         reset: '<path d="M4.8 12a7.2 7.2 0 1 0 2.4-5.4"/><path d="M4.4 5.2v4.2h4.2"/>',
         undo: '<path d="M7.6 8.4 4.4 11.6l3.2 3.2"/><path d="M4.4 11.6h9.4a5.4 5.4 0 0 1 0 10.8"/>',
         save: '<path d="M12 4.4v10.2"/><path d="M8.2 11 12 14.8l3.8-3.8"/><path d="M4.6 18.6h14.8"/>',
-        key: '<circle cx="8.4" cy="12" r="3.4"/><path d="M11.8 12h7.6"/><path d="M16.2 12v3.2M18.6 12v2.4"/>'
+        key: '<circle cx="8.4" cy="12" r="3.4"/><path d="M11.8 12h7.6"/><path d="M16.2 12v3.2M18.6 12v2.4"/>',
+        chat: '<path d="M4.4 6.4h15.2v9.4h-9.4l-4 3.2v-3.2H4.4z"/>',
+        more: '<circle cx="6" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="18" cy="12" r="1.4" fill="currentColor" stroke="none"/>',
+        pen: '<path d="M5.2 18.8h3.1L18.5 8.6a1.9 1.9 0 0 0-2.7-2.7L5.6 16.1z"/><path d="M14.9 7 17 9.1"/>',
+        circle: '<circle cx="12" cy="12" r="7.2"/>',
+        diamond: '<path d="M12 4.6 19.4 12 12 19.4 4.6 12z"/>',
+        redo: '<path d="M16.4 8.4 19.6 11.6l-3.2 3.2"/><path d="M19.6 11.6h-9.4a5.4 5.4 0 0 0 0 10.8"/>',
+        eraser: '<path d="M4.8 16.4 12 9.2l4.8 4.8-4 4H7.2z"/><path d="M12 9.2l3.6-3.6 4.8 4.8-3.6 3.6"/><path d="M9.6 20h9.6"/>',
+        image: '<rect x="3.8" y="5.4" width="16.4" height="13.2" rx="2"/><circle cx="8.4" cy="9.8" r="1.4"/><path d="M4.6 16.8 9.6 12l3 2.6 2.8-2.4 4 3.6"/>'
     };
     function svg(name, size) {
         return '<svg class="cls-ic" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[name] || '') + '</svg>';
@@ -1453,6 +1560,9 @@ body.is-room .pg { box-sizing: border-box; }
             case 'timer':
                 if (app.role !== 'teacher') applyTimer(msg);
                 break;
+            case 'present':
+                if (msg.data) present(String(msg.data), String(msg.from || ''));
+                break;
             case 'bye':
                 if (e) { if (e.stream) e.stream.getTracks().forEach(function (t) { t.stop(); }); }
                 delete app.peers[id];
@@ -1593,8 +1703,8 @@ body.is-room .pg { box-sizing: border-box; }
 
     /* ---------- whiteboard, shared live ---------- */
     var canvas = $('#board');
-    var strokes = [], remoteLive = {}, drawing = null, pendingPts = [], sidSeq = 0;
-    var pen = { color: '#7c5cf0', size: 3.5, erase: false };
+    var strokes = [], redoStack = [], remoteLive = {}, drawing = null, pendingPts = [], sidSeq = 0;
+    var pen = { color: '#7c5cf0', size: 3.5, erase: false, shape: null };
     var bv = { w: 0, h: 0, dpr: 1 };
 
     function fitBoard() {
@@ -1617,7 +1727,21 @@ body.is-room .pg { box-sizing: border-box; }
         c.beginPath(); c.arc(p.x * W, p.y * H, Math.max(0.5, s.size / 2), 0, Math.PI * 2); c.fill();
     }
     function drawFull(c, s, W, H) {
-        if (!s.points.length) return;
+        if (!s.points || !s.points.length) return;
+        if (s.shape) {
+            var a = s.points[0], z = s.points[s.points.length - 1];
+            var x1 = a.x * W, y1 = a.y * H, x2 = z.x * W, y2 = z.y * H;
+            c.globalCompositeOperation = 'source-over';
+            c.strokeStyle = s.color; c.lineWidth = s.size; c.lineCap = 'round'; c.lineJoin = 'round';
+            c.beginPath();
+            if (s.shape === 'circle') {
+                c.ellipse((x1 + x2) / 2, (y1 + y2) / 2, Math.max(1, Math.abs(x2 - x1) / 2), Math.max(1, Math.abs(y2 - y1) / 2), 0, 0, Math.PI * 2);
+            } else {
+                c.moveTo((x1 + x2) / 2, y1); c.lineTo(x2, (y1 + y2) / 2); c.lineTo((x1 + x2) / 2, y2); c.lineTo(x1, (y1 + y2) / 2); c.closePath();
+            }
+            c.stroke();
+            return;
+        }
         if (s.points.length === 1) { drawDot(c, s.points[0], s, W, H); return; }
         for (var i = 1; i < s.points.length; i++) drawSeg(c, s.points[i - 1], s.points[i], s, W, H);
         c.globalCompositeOperation = 'source-over';
@@ -1645,8 +1769,15 @@ body.is-room .pg { box-sizing: border-box; }
         fitBoard();
         try { canvas.setPointerCapture(e.pointerId); } catch (x) { /* synthetic pointer */ }
         var p = norm(e);
+        if (pen.shape) {
+            drawing = { id: 'l' + (++sidSeq), color: pen.color, size: pen.size, erase: false, shape: pen.shape, points: [p, p] };
+            strokes.push(drawing);
+            paintBoard();
+            return;
+        }
         drawing = { id: 'l' + (++sidSeq), color: pen.color, size: pen.erase ? 22 : pen.size, erase: pen.erase, points: [p] };
         strokes.push(drawing);
+        redoStack.length = 0;
         pendingPts = [];
         c.setTransform(bv.dpr, 0, 0, bv.dpr, 0, 0);
         drawDot(c, p, drawing, bv.w, bv.h);
@@ -1656,7 +1787,9 @@ body.is-room .pg { box-sizing: border-box; }
         if (!drawing) return;
         var c = canvas.getContext('2d');
         if (!c) return;
-        var p = norm(e), prev = drawing.points[drawing.points.length - 1];
+        var p = norm(e);
+        if (drawing.shape) { drawing.points[1] = p; paintBoard(); return; }
+        var prev = drawing.points[drawing.points.length - 1];
         if (Math.abs(p.x - prev.x) < 0.0015 && Math.abs(p.y - prev.y) < 0.0015) return;
         drawing.points.push(p);
         pendingPts.push(p);
@@ -1665,6 +1798,12 @@ body.is-room .pg { box-sizing: border-box; }
     });
     function endStroke() {
         if (!drawing) return;
+        if (drawing.shape) {
+            broadcast({ t: 'de', s: { color: drawing.color, size: drawing.size, erase: false, shape: drawing.shape, points: drawing.points.slice() } });
+            drawing = null;
+            paintBoard();
+            return;
+        }
         if (pendingPts.length) { broadcast({ t: 'dp', sid: drawing.id, pts: pendingPts }); pendingPts = []; }
         broadcast({ t: 'de', s: { color: drawing.color, size: drawing.size, erase: drawing.erase, points: drawing.points } });
         drawing = null;
@@ -1674,7 +1813,7 @@ body.is-room .pg { box-sizing: border-box; }
     canvas.addEventListener('pointercancel', endStroke);
     canvas.addEventListener('pointerleave', function (e) { if (drawing && e.buttons === 0) endStroke(); });
     setInterval(function () {
-        if (drawing && pendingPts.length) { broadcast({ t: 'dp', sid: drawing.id, pts: pendingPts }); pendingPts = []; }
+        if (drawing && !drawing.shape && pendingPts.length) { broadcast({ t: 'dp', sid: drawing.id, pts: pendingPts }); pendingPts = []; }
     }, 90);
 
     function onBoardMsg(msg) {
@@ -1698,39 +1837,62 @@ body.is-room .pg { box-sizing: border-box; }
         }
         if (msg.t === 'de') {
             delete remoteLive[msg.sid];
-            if (msg.s && msg.s.points) strokes.push(msg.s);
+            if (msg.s && msg.s.points) { strokes.push(msg.s); redoStack.length = 0; }
             paintBoard();
             return;
         }
         if (msg.t === 'undo') { strokes.pop(); paintBoard(); return; }
-        if (msg.t === 'clear') { strokes.length = 0; remoteLive = {}; paintBoard(); }
+        if (msg.t === 'clear') { strokes.length = 0; redoStack.length = 0; remoteLive = {}; paintBoard(); }
     }
 
-    var btnUndo = $('#btnUndo'), btnClear = $('#btnClear');
+    var btnUndo = $('#btnUndo'), btnClear = $('#btnClear'), btnRedo = $('#btnRedo');
     function syncBoardButtons() {
         btnUndo.disabled = strokes.length === 0;
         btnClear.disabled = strokes.length === 0;
+        if (btnRedo) btnRedo.disabled = redoStack.length === 0;
     }
     syncBoardButtons();
 
+    function setTool(name) {
+        pen.shape = (name === 'circle' || name === 'diamond') ? name : null;
+        pen.erase = (name === 'erase');
+        $$('.cls-btool[data-tool]').forEach(function (b) { b.classList.toggle('is-on', b.dataset.tool === name); });
+        if (btnErase) btnErase.classList.toggle('is-on', pen.erase);
+        if (name !== 'erase') $$('.cls-sw').forEach(function (sw) { /* keep colour */ });
+    }
+    $$('.cls-btool[data-tool]').forEach(function (b) {
+        b.addEventListener('click', function () { setTool(b.dataset.tool); });
+    });
     $$('.cls-sw').forEach(function (sw) {
         sw.addEventListener('click', function () {
             pen.color = sw.dataset.color;
             pen.erase = false;
+            pen.shape = null;
             $$('.cls-sw').forEach(function (s) { s.classList.toggle('is-on', s === sw); });
-            $('#btnErase').classList.remove('is-on');
+            $$('.cls-btool[data-tool]').forEach(function (b) { b.classList.toggle('is-on', b.dataset.tool === 'pen'); });
         });
     });
-    $('#btnErase').addEventListener('click', function () {
-        pen.erase = !pen.erase;
-        this.classList.toggle('is-on', pen.erase);
-    });
+    var btnErase = $('#btnErase');
+    if (btnErase) btnErase.addEventListener('click', function () { setTool(pen.erase ? 'pen' : 'erase'); });
     $('#btnSize').addEventListener('click', function () {
         pen.size = pen.size > 5 ? 3.5 : 6.5;
         this.textContent = pen.size > 5 ? 'قلم رفيع' : 'قلم تخين';
     });
-    btnUndo.addEventListener('click', function () { strokes.pop(); paintBoard(); broadcast({ t: 'undo' }); });
-    btnClear.addEventListener('click', function () { strokes.length = 0; remoteLive = {}; paintBoard(); broadcast({ t: 'clear' }); });
+    btnUndo.addEventListener('click', function () {
+        var s = strokes.pop();
+        if (!s) return;
+        redoStack.push(s);
+        paintBoard();
+        broadcast({ t: 'undo' });
+    });
+    if (btnRedo) btnRedo.addEventListener('click', function () {
+        var s = redoStack.pop();
+        if (!s) return;
+        strokes.push(s);
+        paintBoard();
+        broadcast({ t: 'de', s: s });
+    });
+    btnClear.addEventListener('click', function () { strokes.length = 0; redoStack.length = 0; remoteLive = {}; paintBoard(); broadcast({ t: 'clear' }); });
     $('#btnSave').addEventListener('click', function () {
         var out = document.createElement('canvas');
         out.width = canvas.width; out.height = canvas.height;
@@ -1817,18 +1979,27 @@ body.is-room .pg { box-sizing: border-box; }
     wireSounds('.cls-snd__chip', $('#sndNote'));
     wireSounds('.cls-pop__chip', null);
 
-    var soundsPop = $('#soundsPop'), btnSounds = $('#btnSounds');
-    btnSounds.addEventListener('click', function () {
-        if (app.role === 'student') {
-            app.hand = !app.hand;
-            broadcast({ t: 'hand', on: app.hand });
-            btnSounds.classList.toggle('is-on', app.hand);
-            refreshPeople();
-            return;
-        }
-        soundsPop.hidden = !soundsPop.hidden;
-        btnSounds.classList.toggle('is-on', !soundsPop.hidden);
-    });
+    var soundsPop = $('#soundsPop'), morePop = $('#morePop'), btnMore = $('#btnMore');
+    function closePops() { if (soundsPop) soundsPop.hidden = true; if (morePop) morePop.hidden = true; }
+    if (btnMore) {
+        btnMore.addEventListener('click', function () {
+            var open = morePop.hidden;
+            closePops();
+            morePop.hidden = !open;
+            btnMore.classList.toggle('is-on', open);
+        });
+    }
+    var moreSounds = $('#moreSounds');
+    if (moreSounds) {
+        moreSounds.addEventListener('click', function () {
+            closePops();
+            soundsPop.hidden = false;
+        });
+    }
+    var moreTimer = $('#moreTimer');
+    if (moreTimer) moreTimer.addEventListener('click', function () { closePops(); openSheet('timer'); });
+    var moreRec = $('#moreRec');
+    if (moreRec) moreRec.addEventListener('click', function () { closePops(); openSheet('record'); });
 
     /* ---------- screen share ---------- */
     var shareTrack = null;
@@ -1885,7 +2056,7 @@ body.is-room .pg { box-sizing: border-box; }
     var recIdle = $('#recIdle'), recLive = $('#recLive'), recErr = $('#recErr'), recDone = $('#recDone'),
         recErrText = $('#recErrText'), recErrTech = $('#recErrTech'), recClock = $('#recClock'),
         recPreview = $('#recPreview'), recFile = $('#recFile'), recDownload = $('#recDownload'),
-        chipRec = $('#chipRec'), btnRec = $('#btnRec'), recBtnLabel = btnRec.querySelector('span');
+        chipRec = $('#chipRec'), btnRec = $('#btnRec'), recBtnLabel = btnRec ? btnRec.querySelector('span') : null;
 
     function recView() {
         recIdle.hidden = recState !== 'idle' && recState !== 'asking';
@@ -1898,8 +2069,8 @@ body.is-room .pg { box-sizing: border-box; }
         recErr.hidden = recState !== 'error';
         recDone.hidden = recState !== 'done';
         chipRec.hidden = recState !== 'recording';
-        btnRec.classList.toggle('is-rec', recState === 'recording');
-        recBtnLabel.textContent = recState === 'recording' ? 'قفلي التسجيل' : 'تسجيل';
+        if (btnRec) btnRec.classList.toggle('is-rec', recState === 'recording');
+        if (recBtnLabel) recBtnLabel.textContent = recState === 'recording' ? 'قفلي التسجيل' : 'تسجيل';
         app.recording = recState === 'recording';
     }
     function stopRecTimer() { if (recTimer) { clearInterval(recTimer); recTimer = null; } }
@@ -2020,13 +2191,11 @@ body.is-room .pg { box-sizing: border-box; }
         $('#room').hidden = false;
         $('#selfNameText').textContent = app.name;
         var initial = String(app.name).trim().charAt(0) || 'م';
-        $('#selfAva').textContent = initial;
         $('#railMe').textContent = initial;
         $('#selfBadge').textContent = app.role === 'teacher' ? 'المعلمة' : 'طالبة';
         if (app.role === 'student') {
-            $('#btnRec').hidden = true;
-            $('#btnSounds').querySelector('span').textContent = 'ارفعي إيدك';
-            setIcon($('#btnSounds'), 'sounds', 19);
+            if ($('#moreRec')) $('#moreRec').hidden = true;
+            if ($('#moreSounds')) $('#moreSounds').hidden = true;
             $('#timerGo').disabled = true;
             $('#timerReset').disabled = true;
         }
@@ -2042,8 +2211,48 @@ body.is-room .pg { box-sizing: border-box; }
             : 'دخلتي حصة ' + app.code + '.', false);
     }
 
+    function showPanel(name) {
+        $$('.cls-tabs [data-tab]').forEach(function (b) {
+            var on = b.dataset.tab === name;
+            b.classList.toggle('is-on', on);
+            b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        $$('[data-panel]').forEach(function (pn) { pn.hidden = pn.dataset.panel !== name; });
+    }
+
+    function present(data, from) {
+        if (!data) return;
+        $('#presentImg').src = data;
+        $('#presentFrom').textContent = from ? ('من ' + from) : '';
+        openSheet('present');
+    }
+
+    function onPickImage(ev) {
+        var f = ev.target.files && ev.target.files[0];
+        ev.target.value = '';
+        if (!f) return;
+        var url = URL.createObjectURL(f);
+        var img = new Image();
+        img.onload = function () {
+            var max = 1280, w = img.width, h = img.height;
+            if (Math.max(w, h) > max) { var k = max / Math.max(w, h); w = Math.round(w * k); h = Math.round(h * k); }
+            var c = document.createElement('canvas');
+            c.width = w; c.height = h;
+            var g = c.getContext('2d');
+            if (!g) { note('الصورة مش اتقريت.'); return; }
+            g.fillStyle = '#fff'; g.fillRect(0, 0, w, h);
+            g.drawImage(img, 0, 0, w, h);
+            var data = c.toDataURL('image/jpeg', 0.82);
+            URL.revokeObjectURL(url);
+            present(data, app.name);
+            broadcast({ t: 'present', data: data, from: app.name });
+        };
+        img.onerror = function () { URL.revokeObjectURL(url); note('الصورة مش اتقريت. جربي صورة تانية.'); };
+        img.src = url;
+    }
+
     /* ---------- floating sheets ---------- */
-    var SHEETS = ['board', 'timer', 'record'];
+    var SHEETS = ['share', 'board', 'timer', 'record', 'present'];
     function openSheet(name) {
         SHEETS.forEach(function (n) {
             var m = document.getElementById('modal-' + n);
@@ -2160,12 +2369,12 @@ body.is-room .pg { box-sizing: border-box; }
     /* ---------- room controls ---------- */
     btnMic.addEventListener('click', function () { setMic(!app.mic); });
     btnCam.addEventListener('click', function () { setCam(!app.cam); });
-    $('#btnShare').addEventListener('click', toggleShare);
-    $('#btnBoard').addEventListener('click', function () { openSheet('board'); });
-    btnRec.addEventListener('click', function () {
-        if (app.role === 'student') return;
-        openSheet('record');
-    });
+    $('#btnShare').addEventListener('click', function () { closePops(); openSheet('share'); });
+    $('#shareScreen').addEventListener('click', function () { closeSheets(); toggleShare(); });
+    $('#shareBoard').addEventListener('click', function () { openSheet('board'); });
+    $('#shareImage').addEventListener('change', onPickImage);
+    $('#btnChat').addEventListener('click', function () { closePops(); showPanel('chat'); });
+    $('#btnPeople').addEventListener('click', function () { closePops(); showPanel('people'); });
     $('#btnLeave').addEventListener('click', leave);
     window.addEventListener('beforeunload', function () { try { broadcast({ t: 'bye' }); } catch (e) { /* leaving */ } });
 
