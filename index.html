@@ -1383,6 +1383,7 @@ body.is-student .cls-tiles .cls-tile:not(#tileSelf) { order: 1; }
             };
             app.peers[id] = e;
             e.tile = buildTile(e);
+            if (e.role === 'teacher') e.tile.classList.add('cls-tile--teacher');
             $('#tiles').appendChild(e.tile);
         } else if (info) {
             if (info.name) e.name = info.name;
@@ -2198,6 +2199,7 @@ body.is-student .cls-tiles .cls-tile:not(#tileSelf) { order: 1; }
         $('#railMe').textContent = initial;
         $('#selfBadge').textContent = app.role === 'teacher' ? 'المعلمة' : 'طالبة';
         if (app.role === 'student') {
+            $('#tileSelf').classList.remove('cls-tile--teacher');
             if ($('#moreRec')) $('#moreRec').hidden = true;
             if ($('#moreSounds')) $('#moreSounds').hidden = true;
             $('#timerGo').disabled = true;
