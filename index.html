@@ -739,6 +739,17 @@ button.cls-nav:not(.is-on):hover { background: #f8f4ff; }
 .cls-modal__head { justify-content: space-between; gap: 10px; padding-block-end: 2px; border-block-end: 1px solid #f2ecff; }
 .cls-modal__title { margin: 0; font-family: var(--cls-display); font-size: 14px; font-weight: 700; color: #2c2140; }
 .cls-modal .cls-card__t { display: none; }
+.cls-modal { overflow: hidden; }
+.cls-modal__panel { min-width: 0; max-width: 100%; }
+body.is-room { overflow-x: hidden; }
+.cls-modal { grid-template-columns: minmax(0, 1fr); }
+.cls-modal__panel { width: 100%; max-width: 1000px; }
+.cls-modal__panel { box-sizing: border-box; }
+.cls-modal, .cls-modal * { box-sizing: border-box; }
+body.is-room .pg { box-sizing: border-box; }
+@media (max-width: 640px) {
+    .cls-modal .cls-canvas--board { height: 46vh; }
+}
 </style>
 <body>
 <main class="pg">
