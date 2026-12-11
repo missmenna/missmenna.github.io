@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>فصل العماد الأونلاين</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c5cf0'/%3E%3Ctext x='16' y='24' font-size='21' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%D8%B9%3C/text%3E%3C/svg%3E">
+<title>العماد في الرياضيات · حصص أونلاين</title>
 <style>
 :root {
     --cls-font: "KMR Melange Grotesk", "Noto Sans Arabic", "Segoe UI", Tahoma, "SamsungOneArabic", system-ui, sans-serif;
@@ -540,126 +542,246 @@ body {
 }
 
 #joinEntry { display: flex; flex-direction: column; gap: 9px; }
+/* ---------- platform additions (Dec 2026) ---------- */
+.pg-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-block-end: 12px;
+    margin-block-end: 14px;
+    border-block-end: 1px solid #efe9f7;
+}
+.pg-brand { display: flex; align-items: center; gap: 9px; }
+.pg-brand__mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: #7c5cf0;
+    color: #fff;
+    font-family: var(--cls-display);
+    font-size: 18px;
+    font-weight: 700;
+}
+.pg-brand__n { margin: 0; font-family: var(--cls-display); font-size: 15px; font-weight: 700; color: #2c2140; }
+.pg-brand__s { margin: 0; font-size: 10.5px; color: #8b7fa6; }
+.pg-status {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #f6f2ff;
+    color: #6a5d86;
+    font-size: 10.5px;
+    font-weight: 500;
+}
+.pg-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #b8a9d6; }
+.pg-status[data-state="ok"] { background: #eef7f3; color: #3d6b5c; }
+.pg-status[data-state="ok"]::before { background: #2f9e7a; }
+.pg-status[data-state="wait"] { background: #fdf6e8; color: #8a6a2f; }
+.pg-status[data-state="wait"]::before { background: #d9a63c; }
+.pg-status[data-state="bad"] { background: #fdecea; color: #a8352f; }
+.pg-status[data-state="bad"]::before { background: #e8443f; }
+
+.cls-gate { display: grid; gap: 10px; }
+.cls-field { display: flex; flex-direction: column; gap: 4px; }
+.cls-field > span { font-size: 10px; color: #6a5d86; }
+.cls-input--wide { width: 100%; letter-spacing: 0; text-align: start; }
+
+.cls-tile .cls-camoff { color: #6a5d86; }
+.cls-tile--teacher .cls-camoff { color: rgb(255 255 255 / 0.8); }
+.cls-tile__hand {
+    position: absolute;
+    inset-block-start: 6px;
+    inset-inline-end: 6px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #fff4d6;
+    color: #8a6a2f;
+    font-size: 9px;
+    font-weight: 600;
+}
+.cls-tile.is-waiting { background: #f6f2ff; }
+.cls-tile__video.is-off { visibility: hidden; }
+
+.cls-chat { display: flex; flex-direction: column; gap: 5px; }
+.cls-chatlog { display: flex; flex-direction: column; gap: 5px; max-height: 230px; overflow-y: auto; padding-inline-end: 2px; }
+.cls-chatform { display: flex; align-items: center; gap: 5px; margin-block-start: 3px; padding: 4px 6px 4px 4px; border: 1px solid #ece5ff; border-radius: 999px; }
+.cls-chatform input {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    padding: 5px 6px;
+    font-family: inherit;
+    font-size: 11px;
+    line-height: 1.6;
+    color: #2c2140;
+    text-align: start;
+    outline: none;
+}
+.cls-chatform input::placeholder { color: #a99cc4; }
+.cls-bar__note.is-hint { color: #5b3fd0; background: #f4efff; border-radius: 9px; padding: 6px 9px; }
+.cls-chatform button {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    flex: none;
+    border: 0;
+    border-radius: 50%;
+    background: #7c5cf0;
+    color: #fff;
+    cursor: pointer;
+}
+.cls-people { display: flex; flex-direction: column; gap: 6px; }
+.cls-people__empty { margin: 0; font-size: 10.5px; color: #8b7fa6; }
+.cls-note { margin: 0; font-size: 10.5px; line-height: 1.7; color: #6a5d86; }
+.cls-codebox__hint { margin: 6px 0 0; font-size: 10px; line-height: 1.7; color: #6a5d86; }
+.cls-tile__wait { position: absolute; inset-block-end: 34px; inset-inline: 0; text-align: center; font-size: 9px; color: #8b7fa6; }
+
+@media (min-width: 560px) {
+    .cls-gate { grid-template-columns: 1fr 1fr; align-items: start; }
+}
 </style>
-</head>
 <body>
 <main class="pg">
 
-    <h1 class="pg-title">فصل العماد الأونلاين</h1>
-    <p class="pg-fact">نسخة تجريبية بتشتغل</p>
-    <p class="pg-intro">دي نسخة بتشتغل فعلاً من غير ما يتغير شكل الفصل اللي عجبك. المؤقت والسبورة والأصوات شغالين دلوقتي، والتسجيل بيفتح الكاميرا والمايك من المتصفح لما تسمحي بالصلاحية.</p>
-
-    <div class="pg-callout">
-        <p class="pg-callout__t">اللي بيشتغل واللي لسه ناقص</p>
-        <p class="pg-callout__b">المؤقت بـ 45 دقيقة شغال، والسبورة بترسم بإيدك وبتتحفظ صورة، والأصوات بتطلع فعلاً، وكود دخول الطالبات شغال. التسجيل بيطلب المايك والكاميرا من المتصفح، فأول مرة هيطلع سؤال صلاحية لازم توافقي عليه. الرسم المشترك بين جهازين، والفيديو المباشر، محتاجين سيرفر — دول مش هنا.</p>
-    </div>
-
-    <h2 class="pg-group">الشاشة</h2>
-    <div class="cls-app">
-        <aside class="cls-rail" aria-label="قائمة الفصل">
-            <div class="cls-logo">ع</div>
-            <div class="cls-rail__items">
-                <span class="cls-nav is-on" data-icon="home" data-size="17"><span>الرئيسية</span></span>
-                <span class="cls-nav" data-icon="calendar" data-size="17"><span>الحصص</span></span>
-                <span class="cls-nav" data-icon="people" data-size="17"><span>الطالبات</span></span>
-                <span class="cls-nav" data-icon="folder" data-size="17"><span>الملفات</span></span>
-                <span class="cls-nav" data-icon="board" data-size="17"><span>السبورة</span></span>
-                <span class="cls-nav" data-icon="sliders" data-size="17"><span>الإعدادات</span></span>
-            </div>
-            <div class="cls-me">م</div>
-        </aside>
-
-        <div class="cls-main">
-            <div class="cls-top">
-                <div class="cls-top__title">
-                    <p class="cls-h">حصة الرياضيات · أولى سابع</p>
-                    <p class="cls-sub">العماد × الرياضيات</p>
-                </div>
-                <div class="cls-chips">
-                    <span class="cls-chip" data-icon="people" data-size="13">3 موجودين</span>
-                    <span class="cls-chip cls-chip--timer" id="chipTimer" data-icon="timer" data-size="13"><span id="chipTime">45:00</span></span>
-                    <span class="cls-chip cls-chip--rec" id="chipRec" data-icon="rec" data-size="11" hidden>بيتسجل</span>
-                </div>
-            </div>
-
-            <div class="cls-tiles">
-                <div class="cls-tile cls-tile--teacher">
-                    <span class="cls-badge">المعلمة</span>
-                    <video id="teacherVideo" class="cls-tile__video" autoplay muted playsinline hidden></video>
-                    <div class="cls-ava cls-ava--lg" id="teacherAva">م</div>
-                    <span class="cls-camoff" id="camOff">الكاميرا مقفولة</span>
-                    <span class="cls-name is-muted" id="teacherName" data-icon="micOff" data-size="12"><span>ميس منة الله عماد</span></span>
-                    <span class="cls-wave" id="wave" hidden><i></i><i></i><i></i></span>
-                </div>
-                <div class="cls-tile">
-                    <div class="cls-ava">س</div>
-                    <span class="cls-name is-muted" data-icon="micOff" data-size="12"><span>سلمى</span></span>
-                </div>
-                <div class="cls-tile">
-                    <div class="cls-ava">ن</div>
-                    <span class="cls-name" data-icon="mic" data-size="12"><span>نور</span></span>
-                </div>
-            </div>
-
-            <div class="cls-barwrap">
-                <div class="cls-pop" id="soundsPop" hidden>
-                    <p class="cls-pop__t">ابعتي تشجيع</p>
-                    <div class="cls-pop__chips">
-                        <button type="button" class="cls-pop__chip" data-sound="تصفيق">تصفيق</button>
-                        <button type="button" class="cls-pop__chip" data-sound="برافو">برافو</button>
-                        <button type="button" class="cls-pop__chip" data-sound="أحسنت">أحسنت</button>
-                        <button type="button" class="cls-pop__chip" data-sound="يلا بينا">يلا بينا</button>
-                    </div>
-                </div>
-                <div class="cls-bar">
-                    <button type="button" class="cls-btn is-off" id="btnMic" data-icon="micOff" data-size="19"><span>الميك</span></button>
-                    <button type="button" class="cls-btn is-off" id="btnCam" data-icon="camOff" data-size="19"><span>الكاميرا</span></button>
-                    <span class="cls-btn" data-icon="share" data-size="19" title="مشاركة الشاشة لسه مش متوصلة"><span>مشاركة</span></span>
-                    <button type="button" class="cls-btn" id="btnBoard" data-icon="board" data-size="19"><span>سبورة</span></button>
-                    <button type="button" class="cls-btn" id="btnSounds" data-icon="sounds" data-size="19"><span>أصوات</span></button>
-                    <button type="button" class="cls-btn" id="btnRec" data-icon="rec" data-size="15"><span>تسجيل</span></button>
-                    <span class="cls-btn cls-btn--leave" data-icon="leave" data-size="19"><span>خروج</span></span>
-                </div>
-                <p class="cls-bar__note" id="mediaNote" hidden></p>
+    <header class="pg-head">
+        <div class="pg-brand">
+            <span class="pg-brand__mark">ع</span>
+            <div>
+                <p class="pg-brand__n">العماد في الرياضيات</p>
+                <p class="pg-brand__s">ميس منة الله عماد</p>
             </div>
         </div>
+        <p class="pg-status" id="netStatus" data-state="idle">مش في حصة</p>
+    </header>
 
-        <aside class="cls-panel">
-            <div class="cls-tabs" role="tablist">
-                <button type="button" role="tab" class="is-on" data-tab="chat" aria-selected="true">المحادثة</button>
-                <button type="button" role="tab" data-tab="people" aria-selected="false">المشاركات 3</button>
-                <button type="button" role="tab" data-tab="poll" aria-selected="false">التصويت</button>
-            </div>
+    <section id="gate">
+        <p class="pg-intro">حصص أونلاين بالصوت والصورة والسبورة. المعلمة تفتح الحصة وتاخد كود، والطالبة تكتب الكود وتدخل من موبايلها.</p>
 
-            <div class="cls-body" data-panel="chat">
-                <div class="cls-msg is-mine"><span class="cls-msg__who">ميس منة الله</span><span class="cls-msg__text">السلام عليكم، النهارده هنكمل على مساحة المثلث.</span></div>
-                <div class="cls-msg"><span class="cls-msg__who">سلمى</span><span class="cls-msg__text">حاضرة يا ميس</span></div>
-                <div class="cls-msg"><span class="cls-msg__who">نور</span><span class="cls-msg__text">ممكن تعيدي الجزء الأخير؟</span></div>
-                <div class="cls-msg is-mine"><span class="cls-msg__who">ميس منة الله</span><span class="cls-msg__text">أكيد، هكتبه على السبورة.</span></div>
-                <div class="cls-compose">
-                    <span data-icon="clip" data-size="16"></span>
-                    <span class="cls-compose__ph">اكتبي رسالة…</span>
-                    <span class="cls-send" data-icon="send" data-size="15"></span>
+        <div class="cls-gate">
+            <div class="cls-card">
+                <p class="cls-card__t">افتحي حصة</p>
+                <p class="cls-card__n">افتحي الكاميرا والمايك، وبعدها هتلاقي كود الحصة هنا. ابعتيه للطالبات.</p>
+                <div class="cls-row">
+                    <button type="button" class="cls-tbtn cls-tbtn--go" id="btnHost" data-icon="play" data-size="13">افتحي حصة</button>
+                </div>
+                <div class="cls-stack" id="hostInfo" hidden>
+                    <div class="cls-codebox">
+                        <div>
+                            <p class="cls-codebox__l">كود الحصة</p>
+                            <p class="cls-code" id="roomCode">—</p>
+                        </div>
+                        <div class="cls-row">
+                            <button type="button" class="cls-tbtn" id="btnCopyCode" data-icon="key" data-size="13">انسخي الكود</button>
+                            <button type="button" class="cls-tbtn" id="btnCopyLink" data-icon="clip" data-size="13">انسخي اللينك</button>
+                        </div>
+                    </div>
+                    <p class="cls-codebox__hint" id="hostHint">الطالبة تفتح نفس الصفحة، تكتب اسمها والكود، وتدخل.</p>
                 </div>
             </div>
 
-            <div class="cls-body" data-panel="people" hidden>
-                <div class="cls-person"><span class="cls-ava cls-ava--sm">م</span><span class="cls-person__n">ميس منة الله</span><span class="cls-person__tag">المعلمة</span><span data-icon="micOff" data-size="13"></span></div>
-                <div class="cls-person"><span class="cls-ava cls-ava--sm">س</span><span class="cls-person__n">سلمى</span><span data-icon="micOff" data-size="13"></span></div>
-                <div class="cls-person"><span class="cls-ava cls-ava--sm">ن</span><span class="cls-person__n">نور</span><span data-icon="mic" data-size="13"></span></div>
+            <div class="cls-card">
+                <p class="cls-card__t">دخول الطالبة</p>
+                <label class="cls-field"><span>اسمك</span><input id="inName" class="cls-input cls-input--wide" placeholder="سلمى" autocomplete="name"></label>
+                <label class="cls-field"><span>كود الحصة</span><input id="inCode" class="cls-input" placeholder="K7QF" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+                <div class="cls-row">
+                    <button type="button" class="cls-tbtn cls-tbtn--go" id="btnJoin" data-icon="key" data-size="13">دخول الحصة</button>
+                </div>
+                <p class="cls-card__err" id="gateErr" hidden></p>
+            </div>
+        </div>
+        <p class="pg-cap">المتصفح هيسأل عن صلاحية الكاميرا والمايك أول مرة. من غير الصلاحية تقدري تدخلي وتسمعي بس.</p>
+    </section>
+
+    <section id="room" hidden>
+        <div class="cls-app">
+            <aside class="cls-rail" aria-label="قائمة الفصل">
+                <div class="cls-logo">ع</div>
+                <div class="cls-rail__items">
+                    <span class="cls-nav is-on" data-icon="home" data-size="17"><span>الرئيسية</span></span>
+                    <span class="cls-nav" data-icon="board" data-size="17"><span>السبورة</span></span>
+                    <span class="cls-nav" data-icon="people" data-size="17"><span>الطالبات</span></span>
+                    <span class="cls-nav" data-icon="sliders" data-size="17"><span>الإعدادات</span></span>
+                </div>
+                <div class="cls-me" id="railMe">م</div>
+            </aside>
+
+            <div class="cls-main">
+                <div class="cls-top">
+                    <div class="cls-top__title">
+                        <p class="cls-h" id="roomTitle">حصة الرياضيات</p>
+                        <p class="cls-sub">العماد في الرياضيات</p>
+                    </div>
+                    <div class="cls-chips">
+                        <span class="cls-chip" data-icon="people" data-size="13"><span id="chipCount">1</span> موجودين</span>
+                        <span class="cls-chip cls-chip--timer" id="chipTimer" data-icon="timer" data-size="13"><span id="chipTime">45:00</span></span>
+                        <span class="cls-chip cls-chip--rec" id="chipRec" data-icon="rec" data-size="11" hidden>بيتسجل</span>
+                    </div>
+                </div>
+
+                <div class="cls-tiles" id="tiles">
+                    <div class="cls-tile cls-tile--teacher" id="tileSelf">
+                        <span class="cls-badge" id="selfBadge">المعلمة</span>
+                        <video id="selfVideo" class="cls-tile__video" autoplay muted playsinline hidden></video>
+                        <div class="cls-ava cls-ava--lg" id="selfAva">م</div>
+                        <span class="cls-camoff" id="selfCamOff">الكاميرا مقفولة</span>
+                        <span class="cls-name is-muted" id="selfName" data-icon="micOff" data-size="12"><span id="selfNameText">ميس منة الله عماد</span></span>
+                    </div>
+                </div>
+
+                <div class="cls-barwrap">
+                    <div class="cls-pop" id="soundsPop" hidden>
+                        <p class="cls-pop__t">ابعتي تشجيع</p>
+                        <div class="cls-pop__chips">
+                            <button type="button" class="cls-pop__chip" data-sound="تصفيق">تصفيق</button>
+                            <button type="button" class="cls-pop__chip" data-sound="برافو">برافو</button>
+                            <button type="button" class="cls-pop__chip" data-sound="أحسنت">أحسنت</button>
+                            <button type="button" class="cls-pop__chip" data-sound="يلا بينا">يلا بينا</button>
+                        </div>
+                    </div>
+                    <div class="cls-bar">
+                        <button type="button" class="cls-btn is-on" id="btnMic" data-icon="mic" data-size="19"><span>الميك</span></button>
+                        <button type="button" class="cls-btn is-on" id="btnCam" data-icon="cam" data-size="19"><span>الكاميرا</span></button>
+                        <button type="button" class="cls-btn" id="btnShare" data-icon="share" data-size="19"><span>مشاركة</span></button>
+                        <button type="button" class="cls-btn" id="btnBoard" data-icon="board" data-size="19"><span>سبورة</span></button>
+                        <button type="button" class="cls-btn" id="btnSounds" data-icon="sounds" data-size="19"><span>أصوات</span></button>
+                        <button type="button" class="cls-btn" id="btnRec" data-icon="rec" data-size="15"><span>تسجيل</span></button>
+                        <button type="button" class="cls-btn cls-btn--leave" id="btnLeave" data-icon="leave" data-size="19"><span>خروج</span></button>
+                    </div>
+                    <p class="cls-bar__note" id="mediaNote" hidden></p>
+                </div>
             </div>
 
-            <div class="cls-body" data-panel="poll" hidden>
-                <p class="cls-poll__q">نكمل تمرين ولا نعيد الشرح؟</p>
-                <div class="cls-opt"><span class="cls-opt__t">نكمل التمرين</span><span class="cls-opt__bar"><i style="width:67%"></i></span><span class="cls-opt__n">2</span></div>
-                <div class="cls-opt"><span class="cls-opt__t">نعيد الشرح</span><span class="cls-opt__bar"><i style="width:33%"></i></span><span class="cls-opt__n">1</span></div>
-            </div>
-        </aside>
-    </div>
-    <p class="pg-cap">جرّبيها: المؤقت في الشريط فوق بيتحرك، والسبورة تحت، والأصوات بتشتغل، وزرار التسجيل بيفتح الكارت. الطالبتين أمثلة مش أسماء حقيقية.</p>
+            <aside class="cls-panel">
+                <div class="cls-tabs" role="tablist">
+                    <button type="button" role="tab" class="is-on" data-tab="chat" aria-selected="true">المحادثة</button>
+                    <button type="button" role="tab" data-tab="people" aria-selected="false">المشاركات <span id="tabCount">1</span></button>
+                </div>
+                <div class="cls-body" data-panel="chat">
+                    <div class="cls-chatlog" id="chatLog"></div>
+                    <form class="cls-chatform" id="chatForm" autocomplete="off">
+                        <input id="chatInput" placeholder="رسالة…" aria-label="رسالة">
+                        <button type="submit" aria-label="ابعتي" data-icon="send" data-size="14"></button>
+                    </form>
+                </div>
+                <div class="cls-body" data-panel="people" hidden>
+                    <div class="cls-people" id="peopleList"></div>
+                </div>
+            </aside>
+        </div>
+    </section>
 
-    <h2 class="pg-group">الأدوات</h2>
-    <div class="cls-toolgrid">
+    <h2 class="pg-group" id="toolsHead" hidden>أدوات الحصة</h2>
+    <div class="cls-toolgrid" id="tools" hidden>
 
         <div class="cls-card cls-card--wide" id="tool-board">
             <p class="cls-card__t">السبورة</p>
@@ -675,7 +797,7 @@ body {
                 <button type="button" class="cls-tbtn" id="btnClear">مسح الكل</button>
                 <button type="button" class="cls-tbtn cls-tbtn--go" id="btnSave" data-icon="save" data-size="13">حفظ صورة</button>
             </div>
-            <p class="cls-card__n">اكملي الرسمة بإيدك أو بقلم التابلت. الرسم بيشتغل على التاتش والماوس.</p>
+            <p class="cls-card__n" id="boardNote">الرسم بيظهر عند كل اللي في الحصة في نفس اللحظة.</p>
             <div class="cls-saved" id="savedBox" hidden>
                 <p class="cls-saved__t">الصورة جاهزة. على الموبايل اضغطي عليها مطولاً واحفظيها في الصور، أو حمّليها من اللينك.</p>
                 <img class="cls-saved__img" id="savedImg" alt="رسمة السبورة">
@@ -699,7 +821,7 @@ body {
             <p class="cls-card__n" id="timerNote">المؤقت واقف. اضغطي ابدئي.</p>
         </div>
 
-        <div class="cls-card">
+        <div class="cls-card" id="tool-sounds">
             <p class="cls-card__t">أصوات التشجيع</p>
             <div class="cls-snd">
                 <button type="button" class="cls-snd__chip" data-sound="تصفيق" data-icon="sounds" data-size="13">تصفيق</button>
@@ -707,13 +829,13 @@ body {
                 <button type="button" class="cls-snd__chip" data-sound="أحسنت" data-icon="sounds" data-size="13">أحسنت</button>
                 <button type="button" class="cls-snd__chip" data-sound="يلا بينا" data-icon="sounds" data-size="13">يلا بينا</button>
             </div>
-            <p class="cls-card__n" id="sndNote">دوسي على أي صوت تسمعيه. الصوت بيطلع من المتصفح نفسه، مفيش ملفات بتتحمل.</p>
+            <p class="cls-card__n" id="sndNote">الصوت بيطلع عند كل اللي في الحصة، مش عندك بس.</p>
         </div>
 
         <div class="cls-card cls-card--wide" id="tool-record">
             <p class="cls-card__t">تسجيل الحصة</p>
             <div class="cls-stack" id="recIdle">
-                <p class="cls-card__n">التسجيل بياخد الكاميرا والصوت من الجهاز، وبيتصفّى صوت الفصل تلقائي (تقليل الصدى والدوشة). الملف بيتحفظ على جهازك انتي بس.</p>
+                <p class="cls-card__n">التسجيل بياخد كاميرتك وصوتك، وصوت الطالبات كمان. الملف بيتحفظ على جهازك انتي بس.</p>
                 <div><button type="button" class="cls-tbtn cls-tbtn--go" id="recStart">ابدئي التسجيل</button></div>
             </div>
             <div class="cls-stack" id="recLive" hidden>
@@ -737,63 +859,9 @@ body {
         </div>
     </div>
 
-    <h2 class="pg-group">دخول الطالبات</h2>
-    <div class="cls-card cls-card--wide" id="joinCard">
-        <div id="joinEntry">
-            <p class="cls-card__t">كود دخول الطالبات</p>
-            <div class="cls-codebox">
-                <div>
-                    <p class="cls-codebox__l">الكود اللي بتديه للطالبة</p>
-                    <p class="cls-code">ALMD-42</p>
-                </div>
-                <div class="cls-codebox__try">
-                    <label class="cls-codebox__l" for="codeInput">جرّيها زي الطالبة</label>
-                    <div class="cls-row">
-                        <input id="codeInput" class="cls-input" placeholder="ALMD-42" autocomplete="off" dir="ltr" inputmode="text">
-                        <button type="button" class="cls-tbtn cls-tbtn--go" id="codeGo" data-icon="key" data-size="13">دخول</button>
-                    </div>
-                    <p class="cls-card__err" id="codeErr" hidden>الكود مش صح. جرّبي تاني.</p>
-                </div>
-            </div>
-            <p class="cls-card__n">الطالبة بتكتب الكود وتدخل. هنا الكود شغال على نفس الجهاز؛ الطالبة من موبايل تاني محتاجة سيرفر، وده اللي جاي بعد كده.</p>
-        </div>
-        <div class="cls-stack" id="studentView" hidden>
-            <p class="cls-card__t">شاشة الطالبة · سلمى دخلت</p>
-            <div class="cls-student">
-                <div class="cls-student__top">
-                    <span class="cls-ava cls-ava--sm">س</span>
-                    <span class="cls-student__n">سلمى</span>
-                    <span class="cls-person__tag">طالبة</span>
-                </div>
-                <p class="cls-student__h">حصة الرياضيات · أولى سابع</p>
-                <p class="cls-student__s">السبورة اللي بترسمي عليها دلوقتي باينة هنا. الرسم بيتشارك على نفس الجهاز.</p>
-                <div class="cls-pad cls-pad--sm"><canvas id="studentBoard" class="cls-canvas cls-canvas--student is-readonly"></canvas></div>
-                <div class="cls-row">
-                    <button type="button" class="cls-tbtn cls-tbtn--go" id="raiseHand" data-icon="sounds" data-size="13">ارفعي إيدك</button>
-                    <button type="button" class="cls-tbtn" id="studentOut">خروج</button>
-                </div>
-                <p class="cls-card__n">دي شاشة الطالبة على نفس الجهاز. دخول طالبة من موبايل تاني محتاج سيرفر صغير، وده اللي بعد كده.</p>
-            </div>
-        </div>
-    </div>
-
-    <h2 class="pg-group">لما العدد يزيد</h2>
-    <div class="cls-mini">
-        <div class="cls-mini__bar"><span class="cls-mini__h">حصة الرياضيات · أولى سابع</span><span class="cls-chip" data-icon="people" data-size="12">8 موجودين</span></div>
-        <div class="cls-mini__grid">
-            <div class="cls-mini__tile"><span class="cls-mini__ava">س</span></div>
-            <div class="cls-mini__tile"><span class="cls-mini__ava">ن</span></div>
-            <div class="cls-mini__tile"><span class="cls-mini__ava">م</span></div>
-            <div class="cls-mini__tile cls-mini__tile--more"><span>وكمان 5 طالبات</span></div>
-        </div>
-    </div>
-    <p class="pg-cap">لو دخل 8، الشاشة بتفضل مرتبة: 3 تايلات، والتايلة الرابعة بتلم الباقي. تدوسي عليها تتفتح.</p>
-
-    <h2 class="pg-group">اللي لسه ناقص</h2>
-    <p class="pg-p">الفيديو المباشر بين جهازك وجهاز الطالبة، والرسم المشترك في نفس اللحظة بين جهازين، والتسجيل اللي بيتحفظ لوحده على السيرفر — دول محتاجين حاجة بتوصل الأجهزة ببعض (سيرفر صغير). الصفحة دي بتوريك الشكل واللي بيشتغل على جهاز واحد.</p>
-
-    <p class="pg-end">نسخة تجريبية: المؤقت والسبورة والأصوات شغالين. التسجيل بيفتح المايك والكاميرا من المتصفح بعد ما توافقي على الصلاحية.</p>
+    <p class="pg-end" id="pgEnd">العماد في الرياضيات · ميس منة الله عماد</p>
 </main>
+<script src="./peerjs.min.js"></script>
 <script>
 (function () {
     'use strict';
@@ -838,6 +906,7 @@ body {
         });
     }
     function setIcon(el, name, size) {
+        if (!el) return;
         el.dataset.icon = name;
         var old = el.querySelector('svg.cls-ic');
         if (old) old.parentNode.removeChild(old);
@@ -899,122 +968,638 @@ body {
     }
     function chime() { tones([880, 1174.7, 1568], 0.19, 0.75, 'sine', 0.22); }
 
-    /* ---------- timer ---------- */
-    var LESSON = 45 * 60, CIRC = 2 * Math.PI * 34;
-    var left = LESSON, running = false, rang = false, tickId = null;
-    var chipTime = $('#chipTime'), ringTime = $('#ringTime'), ringArc = $('#ringArc'),
-        chipTimer = $('#chipTimer'), ringTimer = $('#ringTimer'), timerGo = $('#timerGo'),
-        timerLabel = $('#timerGoLabel'), timerNote = $('#timerNote');
+    /* ---------- room state ---------- */
+    var PREFIX = 'almd-';
+    var TEACHER_NAME = 'ميس منة الله عماد';
+    var ICE = {
+        iceServers: [
+            { urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] },
+            { urls: 'stun:global.stun.twilio.com:3478' },
+            {
+                urls: ['turn:openrelay.metered.ca:80', 'turn:openrelay.metered.ca:443', 'turn:openrelay.metered.ca:443?transport=tcp'],
+                username: 'openrelayproject',
+                credential: 'openrelayproject'
+            }
+        ]
+    };
+    var app = {
+        role: null, code: '', name: '', peer: null, myId: '',
+        local: null, hasMedia: false, peers: {}, joined: false,
+        mic: true, cam: true, sharing: false, recStream: null
+    };
 
-    function paintTimer() {
-        chipTime.textContent = mmss(left);
-        ringTime.textContent = mmss(left);
-        ringArc.setAttribute('stroke-dasharray', (CIRC * (left / LESSON)) + ' ' + CIRC);
-        chipTimer.classList.toggle('is-out', left === 0);
-        ringTimer.classList.toggle('is-out', left === 0);
-        setIcon(timerGo, running ? 'pause' : 'play', 13);
-        timerLabel.textContent = running ? 'وقفي' : (left === 0 ? 'من الأول' : 'ابدئي');
-        timerNote.textContent = left === 0
-            ? 'الوقت خلص، وطلع صوت. اضغطي «من الأول» تبدأي من 45 تاني.'
-            : running ? 'المؤقت ماشي، وهتسمعي صوت لما يخلص.' : 'المؤقت واقف. اضغطي ابدئي.';
+    var netStatus = $('#netStatus'), gateErr = $('#gateErr'), mediaNote = $('#mediaNote');
+    function status(text, kind) {
+        netStatus.textContent = text;
+        netStatus.dataset.state = kind || 'idle';
     }
-    function startTicker() { if (tickId) return; tickId = setInterval(function () { if (left > 0) { left--; if (left === 0) { running = false; stopTicker(); if (!rang) { rang = true; chime(); } } paintTimer(); } }, 1000); }
-    function stopTicker() { if (tickId) { clearInterval(tickId); tickId = null; } }
-    timerGo.addEventListener('click', function () {
-        if (running) { running = false; stopTicker(); }
-        else { if (left === 0) { left = LESSON; rang = false; } running = true; startTicker(); }
-        paintTimer();
-    });
-    $('#timerReset').addEventListener('click', function () { running = false; stopTicker(); left = LESSON; rang = false; paintTimer(); });
-    paintTimer();
+    function note(text) {
+        if (!mediaNote) return;
+        mediaNote.textContent = text || '';
+        mediaNote.hidden = !text;
+    }
+    var audioBlocked = false;
+    function audioHint() {
+        audioBlocked = true;
+        if (!mediaNote) return;
+        mediaNote.textContent = 'دوسي في أي مكان على الصفحة عشان تسمعي صوت اللي معاكي.';
+        mediaNote.classList.add('is-hint');
+        mediaNote.hidden = false;
+    }
+    document.addEventListener('click', function () {
+        if (!audioBlocked) return;
+        audioBlocked = false;
+        mediaNote.classList.remove('is-hint');
+        mediaNote.hidden = true;
+        $$('#tiles video').forEach(function (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); });
+    }, true);
 
-    /* ---------- whiteboard ---------- */
-    var strokes = [];
-    var pen = { color: '#7c5cf0', size: 3.5, erase: false };
-    var boards = [];
+    function gateError(text) {
+        gateErr.textContent = text || '';
+        gateErr.hidden = !text;
+    }
 
-    function makeBoard(canvas, readOnly) {
-        var state = { w: 0, h: 0, dpr: 1 };
-        var drawing = null;
+    function makeCode() {
+        var alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', out = '';
+        for (var i = 0; i < 4; i++) out += alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+        return out;
+    }
+    function cleanCode(v) { return String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8); }
+    function hostId(code) { return PREFIX + code + '-t'; }
 
-        function fit() {
-            var r = canvas.getBoundingClientRect();
-            if (!r.width) return false;
-            var dpr = Math.min(window.devicePixelRatio || 1, 2);
-            if (state.w === r.width && state.h === r.height && canvas.width === Math.round(r.width * dpr)) return false;
-            canvas.width = Math.round(r.width * dpr);
-            canvas.height = Math.round(r.height * dpr);
-            state.w = r.width; state.h = r.height; state.dpr = dpr;
-            return true;
+    /* ---------- media ---------- */
+    var phStream = null;
+    function placeholder() {
+        if (phStream) return phStream;
+        var tracks = [];
+        try {
+            var c = document.createElement('canvas'); c.width = 320; c.height = 180;
+            var g = c.getContext('2d'); g.fillStyle = '#f3ecff'; g.fillRect(0, 0, 320, 180);
+            if (c.captureStream) {
+                var vs = c.captureStream(1);
+                if (vs.getVideoTracks()[0]) tracks.push(vs.getVideoTracks()[0]);
+            }
+        } catch (e) { /* no canvas capture */ }
+        try {
+            var ac = ctx();
+            if (ac && ac.createMediaStreamDestination) {
+                var dest = ac.createMediaStreamDestination();
+                var osc = ac.createOscillator(), gain = ac.createGain();
+                gain.gain.value = 0;
+                osc.connect(gain); gain.connect(dest); osc.start();
+                if (dest.stream.getAudioTracks()[0]) tracks.push(dest.stream.getAudioTracks()[0]);
+            }
+        } catch (e2) { /* silent track not needed */ }
+        phStream = new MediaStream(tracks);
+        return phStream;
+    }
+    function sendStream() { return app.hasMedia && app.local ? app.local : placeholder(); }
+
+    function getUserStream() {
+        var md = navigator.mediaDevices;
+        if (!md || !md.getUserMedia) return Promise.resolve(null);
+        var want = {
+            audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+            video: { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: 'user' }
+        };
+        return md.getUserMedia(want).catch(function () {
+            return md.getUserMedia({ audio: true }).catch(function () { return null; });
+        });
+    }
+
+    /* ---------- peer lifecycle ---------- */
+    function startPeer(id) {
+        if (typeof window.Peer === 'undefined') {
+            gateError('مكتبة الاتصال مش اتحملت. اعملي تحديث للصفحة وجربي تاني.');
+            status('مش قادرة أفتح الاتصال', 'bad');
+            return;
         }
-        function paint() {
-            var c = canvas.getContext('2d'); if (!c) return;
-            c.setTransform(1, 0, 0, 1, 0, 0);
-            c.clearRect(0, 0, canvas.width, canvas.height);
-            c.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
-            c.lineCap = 'round'; c.lineJoin = 'round';
-            strokes.forEach(function (s) {
-                c.globalCompositeOperation = s.erase ? 'destination-out' : 'source-over';
-                c.strokeStyle = s.color; c.fillStyle = s.color; c.lineWidth = s.size;
-                if (s.points.length === 1) {
-                    var p = s.points[0];
-                    c.beginPath(); c.arc(p.x, p.y, s.size / 2, 0, Math.PI * 2); c.fill();
-                    return;
+        try {
+            app.peer = new Peer(id, { config: { iceServers: ICE.iceServers }, debug: 1 });
+        } catch (e) {
+            gateError('المتصفح مش قادر يفتح اتصال.');
+            status('مش قادرة أفتح الاتصال', 'bad');
+            return;
+        }
+        app.peer.on('open', onPeerOpen);
+        app.peer.on('connection', onConn);
+        app.peer.on('call', onCall);
+        app.peer.on('error', onPeerError);
+        app.peer.on('disconnected', function () {
+            status('الاتصال بالسيرفر اتقطع، بنحاول نرجع…', 'wait');
+            try { app.peer.reconnect(); } catch (e) { /* already closed */ }
+        });
+    }
+
+    function onPeerOpen(pid) {
+        app.myId = pid;
+        if (app.role === 'teacher') {
+            enterRoom();
+            $('#roomCode').textContent = app.code;
+            $('#hostInfo').hidden = false;
+            status('الحصة مفتوحة · مستنية الطالبات', 'ok');
+            refreshPeople();
+        } else {
+            status('بدور على الحصة…', 'wait');
+            var conn = app.peer.connect(hostId(app.code), {
+                metadata: { name: app.name, role: 'student' },
+                reliable: true
+            });
+            if (!conn) { gateError('مش قادرة أدخل الحصة.'); status('مش قادرة أدخل', 'bad'); return; }
+            wireConn(conn, hostId(app.code));
+            setTimeout(function () {
+                if (!app.joined) {
+                    gateError('مفيش رد من الحصة. اتأكدي إن الكود صح وإن ميس منة فاتحة الحصة.');
+                    status('مش لاقية الحصة', 'bad');
+                    resetGate();
                 }
-                c.beginPath(); c.moveTo(s.points[0].x, s.points[0].y);
-                for (var i = 1; i < s.points.length; i++) c.lineTo(s.points[i].x, s.points[i].y);
-                c.stroke();
-            });
-            c.globalCompositeOperation = 'source-over';
+            }, 12000);
         }
-        function point(e) {
-            var r = canvas.getBoundingClientRect();
-            return { x: e.clientX - r.left, y: e.clientY - r.top };
-        }
-        if (!readOnly) {
-            canvas.addEventListener('pointerdown', function (e) {
-                var c = canvas.getContext('2d'); if (!c) return;
-                fit();
-                try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* synthetic pointers */ }
-                var p = point(e);
-                drawing = { color: pen.color, size: pen.erase ? 22 : pen.size, erase: pen.erase, points: [p] };
-                c.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
-                c.globalCompositeOperation = drawing.erase ? 'destination-out' : 'source-over';
-                c.strokeStyle = drawing.color; c.fillStyle = drawing.color; c.lineWidth = drawing.size;
-                c.lineCap = 'round';
-                c.beginPath(); c.arc(p.x, p.y, drawing.size / 2, 0, Math.PI * 2); c.fill();
-            });
-            canvas.addEventListener('pointermove', function (e) {
-                if (!drawing) return;
-                var c = canvas.getContext('2d'); if (!c) return;
-                var p = point(e), prev = drawing.points[drawing.points.length - 1];
-                drawing.points.push(p);
-                c.globalCompositeOperation = drawing.erase ? 'destination-out' : 'source-over';
-                c.strokeStyle = drawing.color; c.lineWidth = drawing.size; c.lineCap = 'round';
-                c.beginPath(); c.moveTo(prev.x, prev.y); c.lineTo(p.x, p.y); c.stroke();
-            });
-            var end = function () {
-                if (!drawing) return;
-                strokes.push(drawing);
-                drawing = null;
-                paintAll();
-                syncBoardButtons();
-            };
-            canvas.addEventListener('pointerup', end);
-            canvas.addEventListener('pointercancel', end);
-            canvas.addEventListener('pointerleave', function (e) { if (drawing && e.buttons === 0) end(); });
-        }
-        var api = { canvas: canvas, fit: fit, paint: paint };
-        boards.push(api);
-        return api;
     }
-    function paintAll() { boards.forEach(function (b) { b.fit(); b.paint(); }); }
 
-    var board = makeBoard($('#board'), false);
-    var studentBoard = makeBoard($('#studentBoard'), true);
-    paintAll();
-    window.addEventListener('resize', paintAll);
-    window.addEventListener('orientationchange', function () { setTimeout(paintAll, 250); });
+    function resetGate() {
+        try { if (app.peer) app.peer.destroy(); } catch (e) { /* already gone */ }
+        app.peer = null;
+        app.role = null;
+        app.joined = false;
+        app.code = '';
+        app.myId = '';
+        if (app.local) { app.local.getTracks().forEach(function (t) { t.stop(); }); }
+        app.local = null;
+        app.hasMedia = false;
+    }
+
+    function onPeerError(err) {
+        var type = (err && err.type) || '';
+        if (type === 'peer-unavailable') {
+            gateError('الكود مش صح، أو الحصة مش مفتوحة دلوقتي.');
+            status('مش لاقية الحصة', 'bad');
+            resetGate();
+            return;
+        }
+        if (type === 'unavailable-id') {
+            gateError('الكود ده مستخدم دلوقتي. جرّبي تفتحي الحصة تاني.');
+            status('الكود مش فاضي', 'bad');
+            resetGate();
+            return;
+        }
+        if (type === 'browser-incompatible') {
+            gateError('المتصفح ده مش بيدعم المكالمات. جرّبي كروم أو سفاري.');
+            status('المتصفح مش مدعوم', 'bad');
+            resetGate();
+            return;
+        }
+        if (type === 'network' || type === 'server-error' || type === 'socket-error') {
+            status('في مشكلة في سيرفر الاتصال، بنحاول تاني…', 'wait');
+            return;
+        }
+        if (type === 'webrtc') return;
+        status('في مشكلة في الاتصال', 'bad');
+    }
+
+    function ensureEntry(id, info) {
+        var e = app.peers[id];
+        if (!e) {
+            e = {
+                id: id,
+                name: (info && info.name) || 'طالبة',
+                role: (info && info.role) || 'student',
+                mic: false, cam: false, hand: false,
+                conn: null, call: null, stream: null, dialing: false
+            };
+            app.peers[id] = e;
+            e.tile = buildTile(e);
+            $('#tiles').appendChild(e.tile);
+        } else if (info) {
+            if (info.name) e.name = info.name;
+            if (info.role) e.role = info.role;
+            updateTile(e);
+        }
+        return e;
+    }
+
+    function wireConn(conn, id) {
+        var e = ensureEntry(id, conn.metadata || {});
+        if (e.conn && e.conn !== conn) {
+            if (e.conn.open) { try { conn.close(); } catch (x) { /* keep first */ } return; }
+            try { e.conn.close(); } catch (x) { /* replace dead dial */ }
+        }
+        e.conn = conn;
+        conn.on('open', function () {
+            e.dialing = false;
+            if (app.role === 'student' && !app.joined) enterRoom();
+            sendTo(id, { t: 'hello', name: app.name, role: app.role, mic: app.mic, cam: app.cam });
+            if (app.role === 'teacher') sendRoster();
+            placeCall(id);
+            refreshPeople();
+            status(app.role === 'teacher' ? 'الحصة مفتوحة · ' + countPeople() + ' موجودين' : 'انتي في الحصة', 'ok');
+        });
+        conn.on('data', function (d) { onData(id, d); });
+        conn.on('close', function () { dropPeer(id); });
+        conn.on('error', function () { /* peer error handler covers the rest */ });
+    }
+
+    function dial(id) {
+        var e = ensureEntry(id, null);
+        if (e.conn || e.dialing) return;
+        e.dialing = true;
+        var conn = app.peer.connect(id, { metadata: { name: app.name, role: app.role }, reliable: true });
+        if (!conn) { e.dialing = false; return; }
+        wireConn(conn, id);
+    }
+
+    function placeCall(id, force) {
+        var e = app.peers[id];
+        if (!e || e.call || !app.peer) return;
+        if (!force && app.myId && app.myId >= id) return;
+        var call;
+        try { call = app.peer.call(id, sendStream(), { metadata: { name: app.name, role: app.role } }); }
+        catch (err) { return; }
+        if (call) wireCall(call, id);
+    }
+
+    function wireCall(call, id) {
+        var e = ensureEntry(id, call.metadata || {});
+        if (e.call && e.call !== call) {
+            if (e.call.open) { try { call.close(); } catch (x) { /* keep first */ } return; }
+            try { e.call.close(); } catch (x) { /* replace the stale one */ }
+        }
+        e.call = call;
+        call.on('stream', function (stream) { setRemoteStream(id, stream); });
+        call.on('close', function () { if (e.call === call) e.call = null; });
+        call.on('error', function () { /* surfaced through tile state */ });
+    }
+
+    function onConn(conn) {
+        wireConn(conn, conn.peer);
+    }
+
+    function onCall(call) {
+        var e = ensureEntry(call.peer, call.metadata || {});
+        try { call.answer(sendStream()); } catch (err) { try { call.answer(); } catch (e2) { /* nothing to answer with */ } }
+        wireCall(call, call.peer);
+        setTimeout(function () { if (!e.stream) placeCall(call.peer); }, 1500);
+    }
+
+    function setRemoteStream(id, stream) {
+        var e = app.peers[id];
+        if (!e) return;
+        e.stream = stream;
+        if (e.video) {
+            e.video.srcObject = stream;
+            e.video.hidden = false;
+            var p = e.video.play();
+            if (p && p.catch) p.catch(function () { audioHint(); });
+        }
+        e.tile.classList.remove('is-waiting');
+        e.cam = true;
+        updateTile(e);
+        refreshPeople();
+        if (app.recording) mixRemote(id, stream);
+    }
+
+    function dropPeer(id) {
+        var e = app.peers[id];
+        if (!e) return;
+        if (e.conn && e.conn.open) return;
+        if (e.tile && e.tile.parentNode) e.tile.parentNode.removeChild(e.tile);
+        delete app.peers[id];
+        refreshPeople();
+        if (app.role === 'teacher') sendRoster();
+    }
+
+    function sendTo(id, msg) {
+        var e = app.peers[id];
+        if (e && e.conn && e.conn.open) {
+            try { e.conn.send(msg); } catch (err) { /* connection dropped */ }
+        }
+    }
+    function broadcast(msg) {
+        Object.keys(app.peers).forEach(function (id) { sendTo(id, msg); });
+    }
+
+    function memberList() {
+        var list = [{ id: app.myId, name: app.name, role: app.role }];
+        Object.keys(app.peers).forEach(function (id) {
+            var e = app.peers[id];
+            list.push({ id: id, name: e.name, role: e.role });
+        });
+        return list;
+    }
+    function sendRoster() {
+        if (app.role !== 'teacher') return;
+        broadcast({ t: 'roster', members: memberList() });
+    }
+    function onRoster(msg) {
+        var members = (msg && msg.members) || [];
+        members.forEach(function (m) {
+            if (!m || !m.id || m.id === app.myId) return;
+            var e = ensureEntry(m.id, m);
+            e.name = m.name || e.name;
+            e.role = m.role || e.role;
+            updateTile(e);
+            if (!e.conn && !e.dialing && app.myId && app.myId < m.id) dial(m.id);
+        });
+        refreshPeople();
+        if (app.role === 'teacher') sendRoster();
+    }
+
+    function countPeople() { return 1 + Object.keys(app.peers).length; }
+
+    setInterval(function () {
+        if (!app.joined || !app.peer) return;
+        Object.keys(app.peers).forEach(function (id) {
+            var e = app.peers[id];
+            if (e.conn && e.conn.open && !e.call && !e.stream) placeCall(id, true);
+        });
+    }, 6000);
+
+    /* ---------- incoming data ---------- */
+    function onData(id, msg) {
+        if (!msg || typeof msg !== 'object' || typeof msg.t !== 'string') return;
+        var e = app.peers[id];
+        switch (msg.t) {
+            case 'hello':
+                if (!e) e = ensureEntry(id, msg);
+                if (msg.name) e.name = String(msg.name).slice(0, 40);
+                if (msg.role === 'teacher' || msg.role === 'student') e.role = msg.role;
+                e.mic = !!msg.mic; e.cam = !!msg.cam;
+                updateTile(e);
+                if (app.role === 'teacher') sendRoster();
+                refreshPeople();
+                break;
+            case 'roster':
+                onRoster(msg);
+                break;
+            case 'chat':
+                addMsg(String(msg.name || (e && e.name) || 'طالبة'), String(msg.text || '').slice(0, 800), false);
+                break;
+            case 'sound':
+                playSound(String(msg.name || ''));
+                break;
+            case 'hand':
+                if (e) { e.hand = !!msg.on; updateTile(e); refreshPeople(); if (e.hand) chime(); }
+                break;
+            case 'state':
+                if (e) { e.mic = !!msg.mic; e.cam = !!msg.cam; updateTile(e); refreshPeople(); }
+                break;
+            case 'ds': case 'dp': case 'de': case 'undo': case 'clear':
+                onBoardMsg(msg);
+                break;
+            case 'timer':
+                if (app.role !== 'teacher') applyTimer(msg);
+                break;
+            case 'bye':
+                if (e) { if (e.stream) e.stream.getTracks().forEach(function (t) { t.stop(); }); }
+                delete app.peers[id];
+                if (e && e.tile && e.tile.parentNode) e.tile.parentNode.removeChild(e.tile);
+                refreshPeople();
+                if (app.role === 'teacher') sendRoster();
+                break;
+        }
+    }
+
+    /* ---------- tiles ---------- */
+    function buildTile(e) {
+        var el = document.createElement('div');
+        el.className = 'cls-tile is-waiting';
+        el.id = 'tile-' + e.id;
+        el.innerHTML = '<video class="cls-tile__video" autoplay playsinline hidden></video>' +
+            '<div class="cls-ava"></div>' +
+            '<span class="cls-camoff">الكاميرا مقفولة</span>' +
+            '<span class="cls-tile__hand" hidden>إيد مرفوعة</span>' +
+            '<span class="cls-tile__wait">بتتصل…</span>' +
+            '<span class="cls-name is-muted" data-icon="micOff" data-size="12"><span></span></span>';
+        e.video = el.querySelector('video');
+        e.ava = el.querySelector('.cls-ava');
+        e.camoff = el.querySelector('.cls-camoff');
+        e.handEl = el.querySelector('.cls-tile__hand');
+        e.waitEl = el.querySelector('.cls-tile__wait');
+        e.nameEl = el.querySelector('.cls-name');
+        hydrate(el);
+        updateTile(e);
+        return el;
+    }
+
+    function updateTile(e) {
+        if (!e || !e.tile) return;
+        var initial = String(e.name || 'ط').trim().charAt(0) || 'ط';
+        e.ava.textContent = initial;
+        e.nameEl.querySelector('span').textContent = e.name || 'طالبة';
+        setIcon(e.nameEl, e.mic ? 'mic' : 'micOff', 12);
+        e.nameEl.classList.toggle('is-muted', !e.mic);
+        e.camoff.hidden = !!e.cam;
+        e.ava.hidden = !!(e.cam && e.stream);
+        e.handEl.hidden = !e.hand;
+        e.waitEl.hidden = !!e.stream;
+        if (e.video) e.video.classList.toggle('is-off', !e.cam);
+        e.tile.classList.toggle('is-waiting', !e.stream);
+        e.tile.classList.toggle('is-camoff', !e.cam);
+    }
+
+    /* ---------- self tile ---------- */
+    var selfVideo = $('#selfVideo'), selfAva = $('#selfAva'), selfCamOff = $('#selfCamOff'),
+        selfName = $('#selfName'), btnMic = $('#btnMic'), btnCam = $('#btnCam');
+
+    function renderSelf() {
+        if (app.local && app.hasMedia) {
+            if (selfVideo.srcObject !== app.local) {
+                selfVideo.srcObject = app.local;
+                var p = selfVideo.play();
+                if (p && p.catch) p.catch(function () {});
+            }
+        }
+        var camOn = app.cam && app.hasMedia && !!app.local && app.local.getVideoTracks().length > 0;
+        var micOn = app.mic && app.hasMedia && !!app.local && app.local.getAudioTracks().length > 0;
+        selfVideo.hidden = !camOn;
+        selfAva.hidden = camOn;
+        selfCamOff.hidden = camOn;
+        selfName.classList.toggle('is-muted', !micOn);
+        setIcon(selfName, micOn ? 'mic' : 'micOff', 12);
+        btnMic.classList.toggle('is-on', app.mic);
+        btnMic.classList.toggle('is-off', !app.mic);
+        setIcon(btnMic, app.mic ? 'mic' : 'micOff', 19);
+        btnCam.classList.toggle('is-on', app.cam);
+        btnCam.classList.toggle('is-off', !app.cam);
+        setIcon(btnCam, app.cam ? 'cam' : 'camOff', 19);
+    }
+
+    function setMic(on) {
+        app.mic = on;
+        if (app.local) app.local.getAudioTracks().forEach(function (t) { t.enabled = on; });
+        renderSelf();
+        broadcast({ t: 'state', mic: app.mic, cam: app.cam });
+        refreshPeople();
+    }
+    function setCam(on) {
+        app.cam = on;
+        if (app.local) app.local.getVideoTracks().forEach(function (t) { t.enabled = on; });
+        renderSelf();
+        broadcast({ t: 'state', mic: app.mic, cam: app.cam });
+    }
+
+    /* ---------- people + chat ---------- */
+    function refreshPeople() {
+        var list = $('#peopleList');
+        var rows = [{ name: app.name, role: app.role, mic: app.mic, hand: app.hand }];
+        Object.keys(app.peers).forEach(function (id) {
+            var e = app.peers[id];
+            rows.push({ name: e.name, role: e.role, mic: e.mic, hand: e.hand });
+        });
+        list.innerHTML = '';
+        rows.forEach(function (r) {
+            var row = document.createElement('div');
+            row.className = 'cls-person';
+            row.innerHTML = '<span class="cls-ava cls-ava--sm"></span>' +
+                '<span class="cls-person__n"></span>' +
+                (r.role === 'teacher' ? '<span class="cls-person__tag">المعلمة</span>' : '') +
+                (r.hand ? '<span class="cls-person__tag">إيد مرفوعة</span>' : '') +
+                '<span data-icon="' + (r.mic ? 'mic' : 'micOff') + '" data-size="13"></span>';
+            row.querySelector('.cls-ava').textContent = String(r.name || 'ط').trim().charAt(0) || 'ط';
+            row.querySelector('.cls-person__n').textContent = r.name;
+            list.appendChild(row);
+        });
+        hydrate(list);
+        $('#chipCount').textContent = countPeople();
+        $('#tabCount').textContent = countPeople();
+    }
+
+    function addMsg(who, text, mine) {
+        if (!text) return;
+        var log = $('#chatLog');
+        var el = document.createElement('div');
+        el.className = 'cls-msg' + (mine ? ' is-mine' : '');
+        el.innerHTML = '<span class="cls-msg__who"></span><span class="cls-msg__text"></span>';
+        el.querySelector('.cls-msg__who').textContent = who;
+        el.querySelector('.cls-msg__text').textContent = text;
+        log.appendChild(el);
+        log.scrollTop = log.scrollHeight;
+    }
+
+    $('#chatForm').addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var input = $('#chatInput');
+        var text = input.value.trim();
+        if (!text) return;
+        addMsg(app.name, text, true);
+        broadcast({ t: 'chat', name: app.name, text: text });
+        input.value = '';
+    });
+
+    /* ---------- whiteboard, shared live ---------- */
+    var canvas = $('#board');
+    var strokes = [], remoteLive = {}, drawing = null, pendingPts = [], sidSeq = 0;
+    var pen = { color: '#7c5cf0', size: 3.5, erase: false };
+    var bv = { w: 0, h: 0, dpr: 1 };
+
+    function fitBoard() {
+        var r = canvas.getBoundingClientRect();
+        if (!r.width) return;
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
+        if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+        bv.w = r.width; bv.h = r.height; bv.dpr = dpr;
+    }
+    function drawSeg(c, a, b, s, W, H) {
+        c.globalCompositeOperation = s.erase ? 'destination-out' : 'source-over';
+        c.strokeStyle = s.color; c.fillStyle = s.color;
+        c.lineWidth = s.size; c.lineCap = 'round'; c.lineJoin = 'round';
+        c.beginPath(); c.moveTo(a.x * W, a.y * H); c.lineTo(b.x * W, b.y * H); c.stroke();
+    }
+    function drawDot(c, p, s, W, H) {
+        c.globalCompositeOperation = s.erase ? 'destination-out' : 'source-over';
+        c.fillStyle = s.color;
+        c.beginPath(); c.arc(p.x * W, p.y * H, Math.max(0.5, s.size / 2), 0, Math.PI * 2); c.fill();
+    }
+    function drawFull(c, s, W, H) {
+        if (!s.points.length) return;
+        if (s.points.length === 1) { drawDot(c, s.points[0], s, W, H); return; }
+        for (var i = 1; i < s.points.length; i++) drawSeg(c, s.points[i - 1], s.points[i], s, W, H);
+        c.globalCompositeOperation = 'source-over';
+    }
+    function paintBoard() {
+        var c = canvas.getContext('2d');
+        if (!c) return;
+        fitBoard();
+        c.setTransform(1, 0, 0, 1, 0, 0);
+        c.clearRect(0, 0, canvas.width, canvas.height);
+        c.setTransform(bv.dpr, 0, 0, bv.dpr, 0, 0);
+        strokes.forEach(function (s) { drawFull(c, s, bv.w, bv.h); });
+        Object.keys(remoteLive).forEach(function (k) { drawFull(c, remoteLive[k], bv.w, bv.h); });
+        c.globalCompositeOperation = 'source-over';
+        syncBoardButtons();
+    }
+    function norm(e) {
+        var r = canvas.getBoundingClientRect();
+        return { x: Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), y: Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)) };
+    }
+
+    canvas.addEventListener('pointerdown', function (e) {
+        var c = canvas.getContext('2d');
+        if (!c) return;
+        fitBoard();
+        try { canvas.setPointerCapture(e.pointerId); } catch (x) { /* synthetic pointer */ }
+        var p = norm(e);
+        drawing = { id: 'l' + (++sidSeq), color: pen.color, size: pen.erase ? 22 : pen.size, erase: pen.erase, points: [p] };
+        strokes.push(drawing);
+        pendingPts = [];
+        c.setTransform(bv.dpr, 0, 0, bv.dpr, 0, 0);
+        drawDot(c, p, drawing, bv.w, bv.h);
+        broadcast({ t: 'ds', sid: drawing.id, s: { color: drawing.color, size: drawing.size, erase: drawing.erase, p: p } });
+    });
+    canvas.addEventListener('pointermove', function (e) {
+        if (!drawing) return;
+        var c = canvas.getContext('2d');
+        if (!c) return;
+        var p = norm(e), prev = drawing.points[drawing.points.length - 1];
+        if (Math.abs(p.x - prev.x) < 0.0015 && Math.abs(p.y - prev.y) < 0.0015) return;
+        drawing.points.push(p);
+        pendingPts.push(p);
+        c.setTransform(bv.dpr, 0, 0, bv.dpr, 0, 0);
+        drawSeg(c, prev, p, drawing, bv.w, bv.h);
+    });
+    function endStroke() {
+        if (!drawing) return;
+        if (pendingPts.length) { broadcast({ t: 'dp', sid: drawing.id, pts: pendingPts }); pendingPts = []; }
+        broadcast({ t: 'de', s: { color: drawing.color, size: drawing.size, erase: drawing.erase, points: drawing.points } });
+        drawing = null;
+        paintBoard();
+    }
+    canvas.addEventListener('pointerup', endStroke);
+    canvas.addEventListener('pointercancel', endStroke);
+    canvas.addEventListener('pointerleave', function (e) { if (drawing && e.buttons === 0) endStroke(); });
+    setInterval(function () {
+        if (drawing && pendingPts.length) { broadcast({ t: 'dp', sid: drawing.id, pts: pendingPts }); pendingPts = []; }
+    }, 90);
+
+    function onBoardMsg(msg) {
+        var c = canvas.getContext('2d');
+        if (msg.t === 'ds') {
+            fitBoard();
+            remoteLive[msg.sid] = { color: msg.s.color, size: msg.s.size, erase: !!msg.s.erase, points: [msg.s.p] };
+            if (c) { c.setTransform(bv.dpr, 0, 0, bv.dpr, 0, 0); drawDot(c, msg.s.p, remoteLive[msg.sid], bv.w, bv.h); }
+            return;
+        }
+        if (msg.t === 'dp') {
+            var live = remoteLive[msg.sid];
+            if (!live || !c) return;
+            (msg.pts || []).forEach(function (p) {
+                var prev = live.points[live.points.length - 1];
+                live.points.push(p);
+                c.setTransform(bv.dpr, 0, 0, bv.dpr, 0, 0);
+                drawSeg(c, prev, p, live, bv.w, bv.h);
+            });
+            return;
+        }
+        if (msg.t === 'de') {
+            delete remoteLive[msg.sid];
+            if (msg.s && msg.s.points) strokes.push(msg.s);
+            paintBoard();
+            return;
+        }
+        if (msg.t === 'undo') { strokes.pop(); paintBoard(); return; }
+        if (msg.t === 'clear') { strokes.length = 0; remoteLive = {}; paintBoard(); }
+    }
 
     var btnUndo = $('#btnUndo'), btnClear = $('#btnClear');
     function syncBoardButtons() {
@@ -1039,17 +1624,16 @@ body {
         pen.size = pen.size > 5 ? 3.5 : 6.5;
         this.textContent = pen.size > 5 ? 'قلم رفيع' : 'قلم تخين';
     });
-    btnUndo.addEventListener('click', function () { strokes.pop(); paintAll(); syncBoardButtons(); });
-    btnClear.addEventListener('click', function () { strokes.length = 0; paintAll(); syncBoardButtons(); });
+    btnUndo.addEventListener('click', function () { strokes.pop(); paintBoard(); broadcast({ t: 'undo' }); });
+    btnClear.addEventListener('click', function () { strokes.length = 0; remoteLive = {}; paintBoard(); broadcast({ t: 'clear' }); });
     $('#btnSave').addEventListener('click', function () {
-        var src = $('#board');
         var out = document.createElement('canvas');
-        out.width = src.width; out.height = src.height;
+        out.width = canvas.width; out.height = canvas.height;
         var c = out.getContext('2d');
         if (!c) return;
         c.fillStyle = '#ffffff';
         c.fillRect(0, 0, out.width, out.height);
-        c.drawImage(src, 0, 0);
+        c.drawImage(canvas, 0, 0);
         try {
             var url = out.toDataURL('image/png');
             $('#savedImg').src = url;
@@ -1059,13 +1643,69 @@ body {
             $('#savedBox').hidden = true;
         }
     });
+    window.addEventListener('resize', paintBoard);
+    window.addEventListener('orientationchange', function () { setTimeout(paintBoard, 250); });
+
+    /* ---------- timer, synced from the teacher ---------- */
+    var LESSON = 45 * 60, CIRC = 2 * Math.PI * 34;
+    var left = LESSON, running = false, rang = false, tickId = null;
+    var chipTime = $('#chipTime'), ringTime = $('#ringTime'), ringArc = $('#ringArc'),
+        chipTimer = $('#chipTimer'), ringTimer = $('#ringTimer'), timerGo = $('#timerGo'),
+        timerLabel = $('#timerGoLabel'), timerNote = $('#timerNote');
+
+    function paintTimer() {
+        chipTime.textContent = mmss(left);
+        ringTime.textContent = mmss(left);
+        ringArc.setAttribute('stroke-dasharray', (CIRC * (left / LESSON)) + ' ' + CIRC);
+        chipTimer.classList.toggle('is-out', left === 0);
+        ringTimer.classList.toggle('is-out', left === 0);
+        setIcon(timerGo, running ? 'pause' : 'play', 13);
+        timerLabel.textContent = running ? 'وقفي' : (left === 0 ? 'من الأول' : 'ابدئي');
+        if (app.role === 'student') timerNote.textContent = 'المؤقت بيتحرك مع ميس منة.';
+        else timerNote.textContent = left === 0
+            ? 'الوقت خلص، وطلع صوت. اضغطي «من الأول» تبدأي من 45 تاني.'
+            : running ? 'المؤقت ماشي، وهتسمعي صوت لما يخلص.' : 'المؤقت واقف. اضغطي ابدئي.';
+    }
+    function startTicker() {
+        if (tickId) return;
+        tickId = setInterval(function () {
+            if (left > 0) {
+                left--;
+                if (left === 0) { running = false; stopTicker(); if (!rang) { rang = true; chime(); } }
+                paintTimer();
+            }
+        }, 1000);
+    }
+    function stopTicker() { if (tickId) { clearInterval(tickId); tickId = null; } }
+    function sendTimer() { if (app.role === 'teacher') broadcast({ t: 'timer', left: left, running: running }); }
+    function applyTimer(msg) {
+        left = Number(msg.left) || 0;
+        running = !!msg.running;
+        rang = left === 0;
+        stopTicker();
+        if (running) startTicker();
+        paintTimer();
+    }
+    timerGo.addEventListener('click', function () {
+        if (app.role !== 'teacher') return;
+        if (running) { running = false; stopTicker(); }
+        else { if (left === 0) { left = LESSON; rang = false; } running = true; startTicker(); }
+        paintTimer(); sendTimer();
+    });
+    $('#timerReset').addEventListener('click', function () {
+        if (app.role !== 'teacher') return;
+        running = false; stopTicker(); left = LESSON; rang = false; paintTimer(); sendTimer();
+    });
+    setInterval(function () { if (app.role === 'teacher' && running) sendTimer(); }, 20000);
+    paintTimer();
 
     /* ---------- sounds ---------- */
-    function wireSounds(selector, note) {
+    function wireSounds(selector, noteEl) {
         $$(selector).forEach(function (btn) {
             btn.addEventListener('click', function () {
                 playSound(btn.dataset.sound);
-                if (note) note.textContent = 'اتشغل «' + btn.dataset.sound + '». الصوت بيطلع من المتصفح نفسه، مفيش ملفات بتتحمل.';
+                broadcast({ t: 'sound', name: btn.dataset.sound });
+                if (noteEl) noteEl.textContent = 'اتشغل «' + btn.dataset.sound + '» عند كل اللي في الحصة.';
             });
         });
     }
@@ -1074,148 +1714,159 @@ body {
 
     var soundsPop = $('#soundsPop'), btnSounds = $('#btnSounds');
     btnSounds.addEventListener('click', function () {
+        if (app.role === 'student') {
+            app.hand = !app.hand;
+            broadcast({ t: 'hand', on: app.hand });
+            btnSounds.classList.toggle('is-on', app.hand);
+            refreshPeople();
+            return;
+        }
         soundsPop.hidden = !soundsPop.hidden;
         btnSounds.classList.toggle('is-on', !soundsPop.hidden);
     });
 
-    /* ---------- mic + camera ---------- */
-    var micStream = null, camStream = null;
-    var btnMic = $('#btnMic'), btnCam = $('#btnCam'), mediaNote = $('#mediaNote'),
-        teacherName = $('#teacherName'), wave = $('#wave'), camOff = $('#camOff'),
-        teacherAva = $('#teacherAva'), teacherVideo = $('#teacherVideo');
+    /* ---------- screen share ---------- */
+    var shareTrack = null;
+    function eachVideoSender(fn) {
+        Object.keys(app.peers).forEach(function (id) {
+            var e = app.peers[id];
+            var pc = e.call && e.call.peerConnection;
+            if (!pc) return;
+            pc.getSenders().forEach(function (s) {
+                if (s.track === null || s.track.kind === 'video') fn(s);
+            });
+        });
+    }
+    function toggleShare() {
+        if (app.sharing) { stopShare(); return; }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+            note('مشاركة الشاشة مش متاحة في المتصفح ده.');
+            return;
+        }
+        navigator.mediaDevices.getDisplayMedia({ video: true, audio: false }).then(function (s) {
+            var t = s.getVideoTracks()[0];
+            if (!t) return;
+            shareTrack = t;
+            app.sharing = true;
+            eachVideoSender(function (sender) { try { sender.replaceTrack(t); } catch (x) { /* sender busy */ } });
+            t.onended = function () { stopShare(); };
+            selfVideo.srcObject = s;
+            selfVideo.hidden = false;
+            selfAva.hidden = true;
+            selfCamOff.hidden = true;
+            $('#btnShare').classList.add('is-on');
+            note('بتشاركي شاشتك. اضغطي «مشاركة» تاني عشان ترجعي للكاميرا.');
+        }).catch(function () { /* she cancelled the picker */ });
+    }
+    function stopShare() {
+        if (shareTrack) { try { shareTrack.stop(); } catch (e) { /* already stopped */ } shareTrack = null; }
+        app.sharing = false;
+        $('#btnShare').classList.remove('is-on');
+        note('');
+        var camTrack = app.local && app.local.getVideoTracks()[0];
+        var back = camTrack || (placeholder().getVideoTracks()[0] || null);
+        if (back) eachVideoSender(function (sender) { try { sender.replaceTrack(back); } catch (x) { /* sender busy */ } });
+        selfVideo.srcObject = app.local;
+        renderSelf();
+    }
 
-    function mediaReason(err) {
-        var name = (err && err.name) || '';
-        if (name === 'NotAllowedError') return 'المتصفح سأل وانت مش مسموح، أو الصلاحية اتقفلت.';
-        if (name === 'SecurityError') return 'الصفحة دي مش مسموح لها تطلب مايك أو كاميرا.';
-        if (name === 'NotFoundError' || name === 'DevicesNotFoundError') return 'مفيش مايك أو كاميرا متاحة للجهاز ده.';
-        if (name === 'NotReadableError') return 'المايك أو الكاميرا مشغولة في برنامج تاني.';
-        return 'حصلت مشكلة وأنا بجيب الصلاحية.';
-    }
-    function setMicUi() {
-        var on = !!micStream;
-        btnMic.classList.toggle('is-on', on);
-        btnMic.classList.toggle('is-off', !on);
-        setIcon(btnMic, on ? 'mic' : 'micOff', 19);
-        setIcon(teacherName, on ? 'mic' : 'micOff', 12);
-        teacherName.classList.toggle('is-muted', !on);
-        wave.hidden = !on;
-    }
-    function setCamUi() {
-        var on = !!camStream;
-        btnCam.classList.toggle('is-on', on);
-        btnCam.classList.toggle('is-off', !on);
-        setIcon(btnCam, on ? 'cam' : 'camOff', 19);
-        camOff.hidden = on;
-        teacherAva.hidden = on;
-        teacherVideo.hidden = !on;
-    }
-    btnMic.addEventListener('click', function () {
-        if (micStream) { micStream.getTracks().forEach(function (t) { t.stop(); }); micStream = null; setMicUi(); mediaNote.hidden = true; return; }
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { mediaNote.textContent = 'المايك مش متاح في المتصفح ده.'; mediaNote.hidden = false; return; }
-        navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } })
-            .then(function (s) { micStream = s; setMicUi(); mediaNote.hidden = true; })
-            .catch(function (err) { mediaNote.textContent = 'المايك مش راضي يفتح هنا: ' + mediaReason(err) + (err && err.name ? ' (' + err.name + ')' : ''); mediaNote.hidden = false; });
-    });
-    btnCam.addEventListener('click', function () {
-        if (camStream) { camStream.getTracks().forEach(function (t) { t.stop(); }); camStream = null; teacherVideo.srcObject = null; setCamUi(); mediaNote.hidden = true; return; }
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { mediaNote.textContent = 'الكاميرا مش متاحة في المتصفح ده.'; mediaNote.hidden = false; return; }
-        navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } } })
-            .then(function (s) {
-                camStream = s;
-                teacherVideo.srcObject = s;
-                var played = teacherVideo.play();
-                if (played && played.catch) played.catch(function () {});
-                setCamUi();
-                mediaNote.hidden = true;
-            })
-            .catch(function (err) { mediaNote.textContent = 'الكاميرا مش راضية تفتح هنا: ' + mediaReason(err) + (err && err.name ? ' (' + err.name + ')' : ''); mediaNote.hidden = false; });
-    });
-    setMicUi();
-    setCamUi();
-
-    /* ---------- recorder ---------- */
-    var recState = 'idle', recStream = null, recorder = null, chunks = [], recSec = 0, recTimer = null, recUrl = '';
+    /* ---------- recording ---------- */
+    var recState = 'idle', recorder = null, chunks = [], recSec = 0, recTimer = null, recUrl = '', recAudio = null;
     var recIdle = $('#recIdle'), recLive = $('#recLive'), recErr = $('#recErr'), recDone = $('#recDone'),
         recErrText = $('#recErrText'), recErrTech = $('#recErrTech'), recClock = $('#recClock'),
         recPreview = $('#recPreview'), recFile = $('#recFile'), recDownload = $('#recDownload'),
         chipRec = $('#chipRec'), btnRec = $('#btnRec'), recBtnLabel = btnRec.querySelector('span');
 
     function recView() {
-        recIdle.hidden = recState !== 'idle' && recState !== 'asking';
+        recIdle.hidden = recState !== 'idle';
         recLive.hidden = recState !== 'recording';
         recErr.hidden = recState !== 'error';
         recDone.hidden = recState !== 'done';
         chipRec.hidden = recState !== 'recording';
         btnRec.classList.toggle('is-rec', recState === 'recording');
         recBtnLabel.textContent = recState === 'recording' ? 'قفلي التسجيل' : 'تسجيل';
-        var busy = recState === 'asking';
-        var startBtn = $('#recStart');
-        if (startBtn) { startBtn.disabled = busy; startBtn.textContent = busy ? 'بستأذن في الكاميرا…' : 'ابدئي التسجيل'; }
+        app.recording = recState === 'recording';
     }
     function stopRecTimer() { if (recTimer) { clearInterval(recTimer); recTimer = null; } }
 
-    function startRec() {
-        if (recState === 'recording' || recState === 'asking') return;
-        recState = 'asking'; recErrText.textContent = ''; recErrTech.textContent = ''; recView();
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-            recState = 'error';
-            recErrText.textContent = 'المتصفح ده مش بيسمح للصفحة تطلب مايك أو كاميرا.';
-            recErrTech.textContent = 'navigator.mediaDevices غير متاح';
-            recView(); return;
+    function mixRemote(id, stream) {
+        if (!recAudio || !stream) return;
+        var a = stream.getAudioTracks();
+        if (!a.length) return;
+        try { recAudio.ctx.createMediaStreamSource(new MediaStream(a)).connect(recAudio.dest); } catch (e) { /* one stream per participant */ }
+    }
+
+    function buildRecStream() {
+        var tracks = [];
+        if (app.local && app.local.getVideoTracks()[0]) tracks.push(app.local.getVideoTracks()[0]);
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) {
+            try {
+                if (!recAudio) recAudio = { ctx: new AC(), dest: null, sources: 0 };
+                if (!recAudio.dest) recAudio.dest = recAudio.ctx.createMediaStreamDestination();
+                var add = function (stream) {
+                    if (!stream) return;
+                    var a = stream.getAudioTracks();
+                    if (!a.length) return;
+                    try { recAudio.ctx.createMediaStreamSource(new MediaStream(a)).connect(recAudio.dest); recAudio.sources++; } catch (e) { /* already mixed */ }
+                };
+                add(app.local);
+                Object.keys(app.peers).forEach(function (id) { add(app.peers[id].stream); });
+                if (recAudio.dest.stream.getAudioTracks()[0]) tracks.push(recAudio.dest.stream.getAudioTracks()[0]);
+            } catch (e) { /* record without mixed audio */ }
         }
+        if (!tracks.length) return null;
+        return new MediaStream(tracks);
+    }
+
+    function startRec() {
+        if (recState === 'recording') return;
+        recErrText.textContent = ''; recErrTech.textContent = '';
         if (typeof window.MediaRecorder === 'undefined') {
             recState = 'error';
             recErrText.textContent = 'المتصفح ده مش بيدعم التسجيل من الصفحة.';
             recErrTech.textContent = 'MediaRecorder غير متاح';
             recView(); return;
         }
-        var audioC = { echoCancellation: true, noiseSuppression: true, autoGainControl: true };
-        navigator.mediaDevices.getUserMedia({ audio: audioC, video: { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: 'user' } })
-            .catch(function (first) {
-                return navigator.mediaDevices.getUserMedia({ audio: audioC }).catch(function (second) { throw second; });
-            })
-            .then(function (stream) {
-                recStream = stream;
-                recPreview.srcObject = stream;
-                var played = recPreview.play();
-                if (played && played.catch) played.catch(function () {});
-                var wanted = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4'];
-                var mime = '';
-                for (var i = 0; i < wanted.length; i++) {
-                    if (window.MediaRecorder.isTypeSupported && window.MediaRecorder.isTypeSupported(wanted[i])) { mime = wanted[i]; break; }
-                }
-                try { recorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream); }
-                catch (e) { recorder = new MediaRecorder(stream); }
-                chunks = [];
-                recorder.ondataavailable = function (ev) { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
-                recorder.onstop = function () {
-                    var type = recorder.mimeType || 'video/webm';
-                    var blob = new Blob(chunks, { type: type });
-                    if (recUrl) { try { URL.revokeObjectURL(recUrl); } catch (e) {} }
-                    recUrl = URL.createObjectURL(blob);
-                    recFile.src = recUrl;
-                    recDownload.href = recUrl;
-                    recDownload.setAttribute('download', type.indexOf('mp4') >= 0 ? 'hesa.mp4' : 'hesa.webm');
-                    recState = 'done';
-                    stopRecTimer();
-                    if (recStream) { recStream.getTracks().forEach(function (t) { t.stop(); }); recStream = null; }
-                    recPreview.srcObject = null;
-                    recView();
-                };
-                recorder.start(1000);
-                recSec = 0; recClock.textContent = 'بيتسجل 00:00';
-                stopRecTimer();
-                recTimer = setInterval(function () { recSec++; recClock.textContent = 'بيتسجل ' + mmss(recSec); }, 1000);
-                recState = 'recording';
-                recView();
-            })
-            .catch(function (err) {
-                recState = 'error';
-                recErrText.textContent = mediaReason(err);
-                recErrTech.textContent = [(err && err.name), (err && err.message)].filter(Boolean).join(' :: ') || 'خطأ مش معروف';
-                recView();
-            });
+        var stream = buildRecStream();
+        if (!stream) {
+            recState = 'error';
+            recErrText.textContent = 'مفيش صوت ولا صورة يتسجلوا. اتأكدي إن الكاميرا أو الميك مفتوحين.';
+            recErrTech.textContent = 'no tracks';
+            recView(); return;
+        }
+        app.recStream = stream;
+        recPreview.srcObject = stream;
+        var played = recPreview.play();
+        if (played && played.catch) played.catch(function () {});
+        var wanted = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4'];
+        var mime = '';
+        for (var i = 0; i < wanted.length; i++) {
+            if (window.MediaRecorder.isTypeSupported && window.MediaRecorder.isTypeSupported(wanted[i])) { mime = wanted[i]; break; }
+        }
+        try { recorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream); }
+        catch (e) { recorder = new MediaRecorder(stream); }
+        chunks = [];
+        recorder.ondataavailable = function (ev) { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
+        recorder.onstop = function () {
+            var type = recorder.mimeType || 'video/webm';
+            var blob = new Blob(chunks, { type: type });
+            if (recUrl) { try { URL.revokeObjectURL(recUrl); } catch (e) { /* old url */ } }
+            recUrl = URL.createObjectURL(blob);
+            recFile.src = recUrl;
+            recDownload.href = recUrl;
+            recDownload.setAttribute('download', type.indexOf('mp4') >= 0 ? 'hesa.mp4' : 'hesa.webm');
+            recState = 'done';
+            stopRecTimer();
+            recPreview.srcObject = null;
+            recView();
+        };
+        recorder.start(1000);
+        recSec = 0; recClock.textContent = 'بيتسجل 00:00';
+        stopRecTimer();
+        recTimer = setInterval(function () { recSec++; recClock.textContent = 'بيتسجل ' + mmss(recSec); }, 1000);
+        recState = 'recording';
+        recView();
     }
     function stopRec() { if (recorder && recorder.state !== 'inactive') recorder.stop(); }
 
@@ -1225,15 +1876,113 @@ body {
     $('#recStop').addEventListener('click', stopRec);
     recView();
 
+    /* ---------- entering the room ---------- */
+    function enterRoom() {
+        if (app.joined) return;
+        app.joined = true;
+        $('#gate').hidden = true;
+        $('#room').hidden = false;
+        $('#tools').hidden = false;
+        $('#toolsHead').hidden = false;
+        $('#selfNameText').textContent = app.name;
+        var initial = String(app.name).trim().charAt(0) || 'م';
+        $('#selfAva').textContent = initial;
+        $('#railMe').textContent = initial;
+        $('#selfBadge').textContent = app.role === 'teacher' ? 'المعلمة' : 'طالبة';
+        if (app.role === 'student') {
+            $('#tool-record').hidden = true;
+            $('#btnRec').hidden = true;
+            $('#tool-sounds').hidden = true;
+            $('#btnSounds').querySelector('span').textContent = 'ارفعي إيدك';
+            setIcon($('#btnSounds'), 'sounds', 19);
+            $('#timerGo').disabled = true;
+            $('#timerReset').disabled = true;
+        }
+        renderSelf();
+        refreshPeople();
+        setTimeout(paintBoard, 80);
+        addMsg('الحصة', app.role === 'teacher'
+            ? 'الحصة مفتوحة. الكود ' + app.code + ' — ابعتيه للطالبات.'
+            : 'دخلتي حصة ' + app.code + '.', false);
+    }
+
+    function leave() {
+        broadcast({ t: 'bye' });
+        Object.keys(app.peers).forEach(function (id) {
+            var e = app.peers[id];
+            try { if (e.conn) e.conn.close(); } catch (x) { /* already closed */ }
+            try { if (e.call) e.call.close(); } catch (x) { /* already closed */ }
+            if (e.stream) e.stream.getTracks().forEach(function (t) { t.stop(); });
+        });
+        if (app.local) app.local.getTracks().forEach(function (t) { t.stop(); });
+        try { if (app.peer) app.peer.destroy(); } catch (x) { /* already gone */ }
+        window.location.href = window.location.pathname;
+    }
+
+    /* ---------- gate ---------- */
+    function startHost() {
+        if (app.role) return;
+        gateError('');
+        app.role = 'teacher';
+        app.name = TEACHER_NAME;
+        status('بفتح الكاميرا والمايك…', 'wait');
+        getUserStream().then(function (s) {
+            if (s) { app.local = s; app.hasMedia = true; }
+            else note('مفيش كاميرا أو مايك. الحصة هتفتح من غيرهم، وتقدري تسمعي وتشوفي الطالبات.');
+            app.code = makeCode();
+            status('بفتح الحصة…', 'wait');
+            startPeer(hostId(app.code));
+        });
+    }
+
+    function joinRoom() {
+        if (app.role) return;
+        gateError('');
+        var name = $('#inName').value.trim().slice(0, 40);
+        var code = cleanCode($('#inCode').value);
+        if (!name) { gateError('اكتبي اسمك الأول.'); return; }
+        if (code.length < 4) { gateError('اكتبي كود الحصة كامل.'); return; }
+        app.role = 'student';
+        app.name = name;
+        app.code = code;
+        status('بندخل الحصة…', 'wait');
+        getUserStream().then(function (s) {
+            if (s) { app.local = s; app.hasMedia = true; }
+            startPeer(null);
+        });
+    }
+
+    $('#btnHost').addEventListener('click', startHost);
+    $('#btnJoin').addEventListener('click', joinRoom);
+    $('#inCode').addEventListener('keydown', function (e) { if (e.key === 'Enter') joinRoom(); });
+    $('#inCode').addEventListener('input', function () { this.value = cleanCode(this.value); gateError(''); });
+
+    function copyText(text, okText) {
+        var done = function () { $('#hostHint').textContent = okText; };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, function () { $('#hostHint').textContent = text; });
+        } else {
+            $('#hostHint').textContent = text;
+        }
+    }
+    $('#btnCopyCode').addEventListener('click', function () { copyText(app.code, 'الكود اتنسخ: ' + app.code); });
+    $('#btnCopyLink').addEventListener('click', function () {
+        copyText(window.location.origin + window.location.pathname + '?code=' + app.code, 'اللينك اتنسخ. ابعتيها للطالبة.');
+    });
+
+    /* ---------- room controls ---------- */
+    btnMic.addEventListener('click', function () { setMic(!app.mic); });
+    btnCam.addEventListener('click', function () { setCam(!app.cam); });
+    $('#btnShare').addEventListener('click', toggleShare);
+    $('#btnBoard').addEventListener('click', function () { $('#tool-board').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     btnRec.addEventListener('click', function () {
+        if (app.role === 'student') return;
         $('#tool-record').scrollIntoView({ behavior: 'smooth', block: 'start' });
         if (recState === 'recording') stopRec(); else startRec();
     });
-    $('#btnBoard').addEventListener('click', function () {
-        $('#tool-board').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
+    $('#btnLeave').addEventListener('click', leave);
+    window.addEventListener('beforeunload', function () { try { broadcast({ t: 'bye' }); } catch (e) { /* leaving */ } });
 
-    /* ---------- tabs ---------- */
     $$('.cls-tabs [data-tab]').forEach(function (btn) {
         btn.addEventListener('click', function () {
             var key = btn.dataset.tab;
@@ -1246,31 +1995,40 @@ body {
         });
     });
 
-    /* ---------- join code ---------- */
-    var CLASS_CODE = 'ALMD-42';
-    var codeInput = $('#codeInput'), codeErr = $('#codeErr'), joinEntry = $('#joinEntry'), studentView = $('#studentView');
-    function clean(v) { return String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
-    function submitCode() {
-        if (clean(codeInput.value) === clean(CLASS_CODE)) {
-            codeErr.hidden = true;
-            joinEntry.hidden = true;
-            studentView.hidden = false;
-            setTimeout(paintAll, 30);
-        } else {
-            codeErr.hidden = false;
-        }
-    }
-    $('#codeGo').addEventListener('click', submitCode);
-    codeInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') submitCode(); });
-    codeInput.addEventListener('input', function () { codeErr.hidden = true; });
-    $('#studentOut').addEventListener('click', function () {
-        studentView.hidden = true;
-        joinEntry.hidden = false;
-        codeInput.value = '';
-    });
-    $('#raiseHand').addEventListener('click', function () { playSound('برافو'); });
+    /* ---------- start ---------- */
+    var pre = new URLSearchParams(window.location.search).get('code');
+    if (pre) $('#inCode').value = cleanCode(pre);
+    refreshPeople();
+    renderSelf();
+    paintBoard();
+    status('مش في حصة', 'idle');
 
-    paintAll();
+    window.__almd = {
+        state: function () {
+            return {
+                role: app.role, code: app.code, joined: app.joined,
+                myId: app.myId, peers: Object.keys(app.peers).length,
+                strokes: strokes.length, live: Object.keys(remoteLive).length,
+                left: left, running: running, hand: !!app.hand,
+                media: !!(app.local && app.local.getTracks().length)
+            };
+        },
+        debug: function () {
+            return Object.keys(app.peers).map(function (id) {
+                var e = app.peers[id];
+                var pc = e.call && e.call.peerConnection;
+                return {
+                    id: id.slice(0, 12),
+                    connOpen: !!(e.conn && e.conn.open),
+                    call: !!e.call,
+                    remoteTracks: e.stream ? e.stream.getTracks().map(function (t) { return t.kind + ':' + t.readyState + ':' + t.enabled; }) : null,
+                    pc: pc ? pc.connectionState : null,
+                    ice: pc ? pc.iceConnectionState : null,
+                    senders: pc ? pc.getSenders().map(function (s) { return s.track ? s.track.kind : 'null'; }) : null
+                };
+            });
+        }
+    };
 })();
 </script>
 </body>
