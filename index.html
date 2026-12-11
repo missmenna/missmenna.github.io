@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-build="20261211b">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -838,6 +838,19 @@ body:not(.is-room) .pg-head { display: none; }
 body:not(.is-room) .home { min-height: 78vh; }
 .home-join__in:focus, .join-body .cls-input:focus { outline: none; border-color: var(--c-lav); box-shadow: 0 0 0 3px rgba(124, 92, 240, 0.14); }
 .join-body .cls-input { width: 100%; letter-spacing: 0; text-align: start; }
+
+/* ---------- zoom-style home tiles ---------- */
+.home-tiles { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.home-tile {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    min-height: 96px; padding: 14px 10px;
+    border: 1px solid var(--c-line); border-radius: 16px; background: #fff;
+    color: var(--c-lav-d); font-family: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer;
+}
+.home-tile:hover { background: var(--c-lav-2); }
+.home-tile--main { background: var(--c-lav); border-color: var(--c-lav); color: #fff; box-shadow: 0 12px 26px -16px rgba(124, 92, 240, 0.95); }
+.home-tile--main:hover { background: var(--c-lav-d); border-color: var(--c-lav-d); }
+.home-tile .cls-ic { width: 26px; height: 26px; }
 </style>
 <body>
 <main class="pg">
@@ -860,10 +873,12 @@ body:not(.is-room) .home { min-height: 78vh; }
                 <p class="home-brand__n">العماد في الرياضيات</p>
                 <p class="home-brand__s">ميس منة الله عماد</p>
             </div>
-            <button type="button" class="home-go" id="btnHost" data-icon="play" data-size="18"><span>ابدئي حصة</span></button>
+            <div class="home-tiles">
+                <button type="button" class="home-tile home-tile--main" id="btnHost" data-icon="play" data-size="22"><span>حصة جديدة</span></button>
+                <button type="button" class="home-tile" id="btnJoin" data-icon="key" data-size="22"><span>انضمي بكود</span></button>
+            </div>
             <div class="home-join">
                 <input id="inCode" class="home-join__in" placeholder="كود الحصة" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false">
-                <button type="button" class="home-join__btn" id="btnJoin" data-icon="key" data-size="14"><span>انضمي بالكود</span></button>
             </div>
             <p class="home-err" id="gateErr" hidden></p>
             <div class="home-active" id="hostInfo" hidden>
@@ -994,6 +1009,11 @@ body:not(.is-room) .home { min-height: 78vh; }
                     <span class="cls-sheet__ic" data-icon="board" data-size="18"></span>
                     <span class="cls-sheet__t">السبورة<small>رسم مشترك مع الطالبات</small></span>
                 </button>
+                <label class="cls-sheet__row" for="shareCam" id="shareCamRow">
+                    <span class="cls-sheet__ic" data-icon="image" data-size="18"></span>
+                    <span class="cls-sheet__t">صوّري ورقة<small>كاميرا الموبايل تفتح على طول</small></span>
+                    <input type="file" id="shareCam" accept="image/*" capture="environment" hidden>
+                </label>
                 <label class="cls-sheet__row" for="shareImage">
                     <span class="cls-sheet__ic" data-icon="image" data-size="18"></span>
                     <span class="cls-sheet__t">صورة من الجهاز<small>ورقة أو تمرين</small></span>
@@ -1095,7 +1115,8 @@ body:not(.is-room) .home { min-height: 78vh; }
             <div class="cls-stack" id="recDone" hidden>
                 <video class="cls-rec__file" id="recFile" controls playsinline></video>
                 <div class="cls-row">
-                    <a class="cls-tbtn cls-tbtn--go" id="recDownload" download="hesa.webm" data-icon="save" data-size="13">حمّلي الفيديو</a>
+                    <button type="button" class="cls-tbtn cls-tbtn--go" id="recShare" data-icon="save" data-size="13" hidden>احفظيه على الموبايل</button>
+                    <a class="cls-tbtn" id="recDownload" download="hesa.webm" data-icon="save" data-size="13">حمّلي الفيديو</a>
                     <button type="button" class="cls-tbtn" id="recNew">تسجيل جديد</button>
                 </div>
                 <p class="cls-card__n">لو التحميل مفتحش من هنا، اضغطي على الفيديو مطولاً واحفظيه.</p>
@@ -2098,7 +2119,7 @@ body:not(.is-room) .home { min-height: 78vh; }
     }
 
     /* ---------- recording ---------- */
-    var recState = 'idle', recorder = null, chunks = [], recSec = 0, recTimer = null, recUrl = '', recAudio = null;
+    var recState = 'idle', recorder = null, chunks = [], recSec = 0, recTimer = null, recUrl = '', recAudio = null, recBlob = null;
     var recIdle = $('#recIdle'), recLive = $('#recLive'), recErr = $('#recErr'), recDone = $('#recDone'),
         recErrText = $('#recErrText'), recErrTech = $('#recErrTech'), recClock = $('#recClock'),
         recPreview = $('#recPreview'), recFile = $('#recFile'), recDownload = $('#recDownload'),
@@ -2183,16 +2204,21 @@ body:not(.is-room) .home { min-height: 78vh; }
             recPreview.srcObject = stream;
             var played = recPreview.play();
             if (played && played.catch) played.catch(function () {});
-            var wanted = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4'];
-            var mime = '';
-            for (var i = 0; i < wanted.length; i++) {
-                if (window.MediaRecorder.isTypeSupported && window.MediaRecorder.isTypeSupported(wanted[i])) { mime = wanted[i]; break; }
-            }
+            var wanted = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4;codecs=avc1,mp4a.40.2', 'video/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'];
             recorder = null;
-            if (mime) {
-                try { recorder = new MediaRecorder(stream, { mimeType: mime }); } catch (e1) { recorder = null; }
+            var streamNow = stream;
+            for (var i = 0; i < wanted.length && !recorder; i++) {
+                if (window.MediaRecorder.isTypeSupported && !window.MediaRecorder.isTypeSupported(wanted[i])) continue;
+                try { recorder = new MediaRecorder(streamNow, { mimeType: wanted[i] }); } catch (e1) { recorder = null; }
             }
-            if (!recorder) recorder = new MediaRecorder(stream);
+            if (!recorder) { try { recorder = new MediaRecorder(streamNow); } catch (e2) { recorder = null; } }
+            if (!recorder) {
+                var audioOnly = new MediaStream(streamNow.getAudioTracks());
+                if (!audioOnly.getAudioTracks().length) { recFail({ name: 'مفيش تسجيل', message: 'المتصفح رافض يسجل الصورة أو الصوت' }); return; }
+                streamNow = audioOnly;
+                try { recorder = new MediaRecorder(audioOnly); } catch (e3) { recorder = null; }
+                if (!recorder) { recFail({ name: 'مفيش تسجيل', message: 'المتصفح رافض يسجل على الجهاز ده' }); return; }
+            }
             chunks = [];
             recorder.ondataavailable = function (ev) { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
             recorder.onerror = function (ev) { recFail(ev && ev.error ? ev.error : { name: 'recorder', message: 'التسجيل وقف' }); };
@@ -2200,6 +2226,7 @@ body:not(.is-room) .home { min-height: 78vh; }
                 var type = recorder.mimeType || 'video/webm';
                 var blob = new Blob(chunks, { type: type });
                 if (recUrl) { try { URL.revokeObjectURL(recUrl); } catch (e) { /* old url */ } }
+                recBlob = blob;
                 recUrl = URL.createObjectURL(blob);
                 recFile.src = recUrl;
                 recDownload.href = recUrl;
@@ -2207,6 +2234,7 @@ body:not(.is-room) .home { min-height: 78vh; }
                 recState = 'done';
                 stopRecTimer();
                 recPreview.srcObject = null;
+                if (recShare) recShare.hidden = !(navigator.share && navigator.canShare);
                 recView();
             };
             recorder.start(1000);
@@ -2220,6 +2248,15 @@ body:not(.is-room) .home { min-height: 78vh; }
         }
     }
     function stopRec() { if (recorder && recorder.state !== 'inactive') recorder.stop(); }
+
+    var recShare = $('#recShare');
+    if (recShare) recShare.addEventListener('click', function () {
+        if (!recBlob) return;
+        var isMp4 = (recBlob.type || '').indexOf('mp4') >= 0;
+        var file = new File([recBlob], isMp4 ? 'hesa.mp4' : 'hesa.webm', { type: recBlob.type || 'video/webm' });
+        if (navigator.canShare && !navigator.canShare({ files: [file] })) { note('مشاركة الملف مش متاحة هنا. حمّلي الفيديو من الزرار اللي جمبه.'); return; }
+        navigator.share({ files: [file], title: 'تسجيل الحصة' }).catch(function () { /* المستخدمة قفلت */ });
+    });
 
     $('#recStart').addEventListener('click', startRec);
     $('#recRetry').addEventListener('click', startRec);
@@ -2424,6 +2461,7 @@ body:not(.is-room) .home { min-height: 78vh; }
     function openJoin() {
         gateError('');
         var code = cleanCode($('#inCode').value);
+        if (!code) { $('#inCode').focus(); gateError(''); return; }
         if (code.length < 4) { gateError('اكتبي كود الحصة كامل.'); return; }
         $('#joinCode').textContent = code;
         openSheet('join');
@@ -2458,6 +2496,7 @@ body:not(.is-room) .home { min-height: 78vh; }
     $('#shareScreen').addEventListener('click', function () { closeSheets(); toggleShare(); });
     $('#shareBoard').addEventListener('click', function () { openSheet('board'); });
     $('#shareImage').addEventListener('change', onPickImage);
+    if ($('#shareCam')) $('#shareCam').addEventListener('change', onPickImage);
     $('#btnChat').addEventListener('click', function () { closePops(); showPanel('chat'); });
     $('#btnPeople').addEventListener('click', function () { closePops(); showPanel('people'); });
     $('#btnLeave').addEventListener('click', leave);
@@ -2510,6 +2549,22 @@ body:not(.is-room) .home { min-height: 78vh; }
             });
         }
     };
+})();
+</script>
+<script>
+(function () {
+    try {
+        var cur = document.documentElement.getAttribute('data-build') || '';
+        if (!cur) return;
+        if (sessionStorage.getItem('almd_seen_build') === cur) return;
+        fetch(location.pathname + '?cb=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (txt) {
+            var m = txt.match(/data-build="([^"]+)"/);
+            if (m && m[1] !== cur) {
+                sessionStorage.setItem('almd_seen_build', m[1]);
+                location.reload();
+            }
+        }).catch(function () {});
+    } catch (e) { /* storage blocked */ }
 })();
 </script>
 </body>
