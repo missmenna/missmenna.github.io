@@ -800,6 +800,13 @@ body.is-room .pg { box-sizing: border-box; }
 
 body.is-student #tileSelf { order: 9; }
 body.is-student .cls-tiles .cls-tile:not(#tileSelf) { order: 1; }
+
+@media (max-width: 720px) {
+    body.is-room .cls-tiles { flex: 0 0 auto; min-height: 0; }
+}
+@media (max-width: 720px) {
+    body.is-student #tileSelf { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+}
 </style>
 <body>
 <main class="pg">
@@ -1612,6 +1619,7 @@ body.is-student .cls-tiles .cls-tile:not(#tileSelf) { order: 1; }
         e.waitEl.hidden = !!e.stream;
         if (e.video) e.video.classList.toggle('is-off', !e.cam);
         e.tile.classList.toggle('is-waiting', !e.stream);
+        e.tile.classList.toggle('cls-tile--teacher', e.role === 'teacher');
         e.tile.classList.toggle('is-camoff', !e.cam);
     }
 
