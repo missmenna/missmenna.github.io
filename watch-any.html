@@ -110,9 +110,7 @@
   .pbody{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;min-height:0;overflow-y:auto;padding-bottom:6px}
   .frame{position:relative;width:100%;aspect-ratio:16/9;background:#000}
   .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:none}
-  .frame video{position:absolute;inset:0;width:100%;height:100%;background:#000;display:none}
   .frame.show-iframe iframe{display:block}
-  .frame.show-video video{display:block}
   .ploading{position:absolute;inset:0;display:grid;place-items:center;color:#B9AFD0;font-size:12.5px;background:#0D0918}
   .frame.ready .ploading{display:none}
 
@@ -195,7 +193,7 @@
 
 <footer>
   <b>العماد</b><br>
-  الفيديوهات من يوتيوب. الصفحة بتحاول تشغّل الفيديو من سيرفر وسيط من غير إعلانات، ولو مش متاح بترجع لمشغل يوتيوب العادي اللي فيه إعلانات يوتيوب.<br>
+  الفيديوهات بتشتغل بمشغل يوتيوب الرسمي. الصفحة بتشيل التعليقات والاقتراحات والشورتس من عرضها، لكن الإعلانات واقتراحات آخر الفيديو بتظهر من يوتيوب نفسه.<br>
   مفيش شورتس ولا تعليقات ولا اقتراحات في الصفحة.
 </footer>
 
@@ -213,25 +211,11 @@
   <div class="pbody">
     <div class="frame" id="frame">
       <div class="ploading" id="ploading">بنجهّز الفيديو…</div>
-      <video id="vid" controls playsinline preload="auto"></video>
-      <audio id="aud" preload="auto"></audio>
       <iframe id="pFrame" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="مشغل الفيديو"></iframe>
     </div>
     <div class="pfoot">
       <div class="pmeta" id="pMeta"></div>
       <div class="pcontrols">
-        <label class="ctrl" id="qWrap">الجودة
-          <select id="quality" aria-label="الجودة">
-            <option value="auto">تلقائي</option>
-            <option value="144p">144p</option>
-            <option value="240p">240p</option>
-            <option value="360p">360p</option>
-            <option value="480p">480p</option>
-            <option value="720p">720p</option>
-            <option value="1080p">1080p</option>
-          </select>
-        </label>
-        <button class="ctrl" id="saverBtn" aria-pressed="false">موفّر البيانات</button>
         <button class="ctrl" id="saveBtn">حفظ للمشاهدة لاحقًا</button>
         <span class="ctrl"><a id="ytLink" href="#" target="_blank" rel="noopener">فتح في يوتيوب</a></span>
       </div>
@@ -256,9 +240,8 @@
 <script>
 const $ = function(s){ return document.querySelector(s); };
 const resultsEl = $("#results"), playerEl = $("#player"), frameEl = $("#frame");
-const video = $("#vid"), audio = $("#aud"), iframe = $("#pFrame");
+const iframe = $("#pFrame");
 const pTitle = $("#pTitle"), pChannel = $("#pChannel"), pMeta = $("#pMeta"), modeNote = $("#modeNote");
-const qualitySel = $("#quality"), qWrap = $("#qWrap"), saverBtn = $("#saverBtn");
 
 const INVIDIOUS = [
   "https://yt.chocolatemoo53.com",
@@ -471,185 +454,55 @@ $("#playlink").addEventListener("click", function(){
 });
 $("#link").addEventListener("keydown", function(e){ if (e.key === "Enter") $("#playlink").click(); });
 
-/* ================= بيانات الفيديو ================= */
-async function fetchVideoInfo(id){
-  for (const base of INVIDIOUS){
-    try{
-      const d = await fetchJSON(base + "/api/v1/videos/" + id, 9000);
-      if (d && (d.formatStreams || d.adaptiveFormats)) return d;
-    } catch(err){ /* جرّبي اللي بعده */ }
-  }
-  return null;
+/* ================= مشغل يوتيوب الرسمي ================= */
+let currentId = null, currentMeta = {};
+async function fetchOEmbed(id){
+  try{
+    return await fetchJSON("https://www.youtube.com/oembed?url=" + encodeURIComponent("https://www.youtube.com/watch?v=" + id) + "&format=json", 7000);
+  } catch(err){ return null; }
 }
 
-/* ================= المشغل ================= */
-const SAVER_KEY = "el3mad-saver";
-let saver = localStorage.getItem(SAVER_KEY) === "1";
-let currentInfo = null, currentId = null, currentMeta = {}, syncTimer = null, playGuard = null;
-
-function setSaver(on){
-  saver = on;
-  localStorage.setItem(SAVER_KEY, on ? "1" : "0");
-  saverBtn.classList.toggle("on", on);
-  saverBtn.setAttribute("aria-pressed", on ? "true" : "false");
-}
-setSaver(saver);
-saverBtn.addEventListener("click", function(){
-  setSaver(!saver);
-  if (!currentId) return;
-  qualitySel.value = "auto";
-  if (saver && currentInfo) {
-    const sel = pickStreams(currentInfo, "auto");
-    if (sel) { startProxy(currentInfo, currentId, currentMeta, true); return; }
-  }
-  openPlayer(currentId, currentMeta);
-});
-
-function pickStreams(info, wanted){
-  const muxed = (info.formatStreams || []).filter(function(s){ return s && s.url; });
-  const adaptive = (info.adaptiveFormats || []).filter(function(s){ return s && s.url; });
-  const audio = adaptive.filter(function(s){ return /^audio\//.test(s.type || ""); });
-  const audioBest = audio.find(function(s){ return /mp4a/.test(s.type || ""); }) || audio[0] || null;
-  const videoOnly = adaptive.filter(function(s){ return /^video\//.test(s.type || "") && s.qualityLabel; });
-  const videoAvc = videoOnly.filter(function(s){ return /avc1/.test(s.type || ""); });
-  const quals = [];
-  muxed.forEach(function(s){ if (s.qualityLabel && quals.indexOf(s.qualityLabel) < 0) quals.push(s.qualityLabel); });
-  (videoAvc.length ? videoAvc : videoOnly).forEach(function(s){ if (quals.indexOf(s.qualityLabel) < 0) quals.push(s.qualityLabel); });
-  quals.sort(function(a,b){ return parseInt(a) - parseInt(b); });
-
-  let target = wanted;
-  if (saver && (!target || target === "auto")) target = quals[0] || "auto";
-  if (!target || target === "auto"){
-    if (muxed.length) return {mode:"muxed", videoUrl:muxed[0].url, audioUrl:null, quals:quals, label:muxed[0].qualityLabel || "auto"};
-    const v = (videoAvc[0] || videoOnly[0]);
-    if (v && audioBest) return {mode:"adaptive", videoUrl:v.url, audioUrl:audioBest.url, quals:quals, label:v.qualityLabel};
-    return null;
-  }
-  const m = muxed.find(function(s){ return s.qualityLabel === target; });
-  if (m) return {mode:"muxed", videoUrl:m.url, audioUrl:null, quals:quals, label:target};
-  const v = (videoAvc.find(function(s){ return s.qualityLabel === target; }) || videoOnly.find(function(s){ return s.qualityLabel === target; }));
-  if (v && audioBest) return {mode:"adaptive", videoUrl:v.url, audioUrl:audioBest.url, quals:quals, label:target};
-  if (muxed.length) return {mode:"muxed", videoUrl:muxed[0].url, audioUrl:null, quals:quals, label:muxed[0].qualityLabel || "auto"};
-  return null;
-}
-
-function stopMedia(){
-  clearInterval(syncTimer); syncTimer = null;
-  clearTimeout(playGuard); playGuard = null;
-  try { video.pause(); } catch(e){}
-  try { audio.pause(); } catch(e){}
-  video.removeAttribute("src"); video.load();
-  audio.removeAttribute("src"); audio.load();
-  iframe.src = "about:blank";
-  frameEl.classList.remove("show-video", "show-iframe", "ready");
-}
-
-function attachSync(){
-  clearInterval(syncTimer);
-  const sync = function(){
-    if (!audio.src) return;
-    if (Math.abs(audio.currentTime - video.currentTime) > 0.4) {
-      try { audio.currentTime = video.currentTime; } catch(e){}
-    }
-  };
-  video.onplay = function(){ audio.play().catch(function(){}); };
-  video.onpause = function(){ audio.pause(); };
-  video.onseeking = sync;
-  video.onseeked = sync;
-  video.onratechange = function(){ audio.playbackRate = video.playbackRate; };
-  video.onvolumechange = function(){ audio.volume = video.muted ? 0 : video.volume; };
-  syncTimer = setInterval(sync, 1000);
-}
-
-function fillMeta(info, meta){
-  const title = (info && info.title) || meta.t || "فيديو من يوتيوب";
-  const chan = (info && info.author) || meta.c || "";
+function fillMeta(meta){
+  const title = meta.t || meta.title || "فيديو من يوتيوب";
+  const chan = meta.c || meta.author_name || "";
   pTitle.textContent = title;
   pChannel.textContent = chan;
   const bits = [];
-  const dur = (info && info.lengthSeconds) || 0;
-  if (dur) bits.push("المدة " + fmt(dur));
-  else if (meta.d) bits.push("المدة " + meta.d);
-  if (info && info.viewCount) bits.push(fmtViews(info.viewCount));
+  if (meta.d) bits.push("المدة " + meta.d);
   if (chan) bits.push(chan);
   pMeta.innerHTML = bits.map(function(b){ return "<span>" + esc(b) + "</span>"; }).join("");
   $("#ytLink").href = "https://www.youtube.com/watch?v=" + currentId;
-  return title;
 }
 
-function setQualityOptions(quals, label){
-  const all = ["auto","144p","240p","360p","480p","720p","1080p"];
-  const have = ["auto"].concat(quals || []);
-  Array.prototype.forEach.call(qualitySel.options, function(o){
-    const ok = have.indexOf(o.value) >= 0;
-    o.disabled = !ok;
-    o.textContent = o.value === "auto" ? "تلقائي" : (ok ? o.value : o.value + " (مش متاح)");
-  });
-  qualitySel.value = (label && have.indexOf(label) >= 0) ? label : "auto";
-}
-
-function startProxy(info, id, meta, keepTime){
-  const wanted = qualitySel.value;
-  const sel = pickStreams(info, wanted);
-  if (!sel) return false;
-  const t = keepTime ? video.currentTime : 0;
-  clearTimeout(playGuard);
+function stopMedia(){
+  iframe.onload = null;
   iframe.src = "about:blank";
   frameEl.classList.remove("show-iframe", "ready");
-  frameEl.classList.add("show-video");
-  video.src = sel.videoUrl;
-  if (sel.audioUrl){ audio.src = sel.audioUrl; attachSync(); }
-  else { audio.removeAttribute("src"); audio.load(); }
-  setQualityOptions(sel.quals, sel.label);
-  qWrap.removeAttribute("disabled");
-  qualitySel.disabled = false;
-  if (t) { try { video.currentTime = t; } catch(e){} }
-  video.play().catch(function(){});
-  video.onloadeddata = function(){ frameEl.classList.add("ready"); };
-  video.onerror = function(){ startEmbed(id, meta); };
-  playGuard = setTimeout(function(){
-    if (video.readyState < 2 && frameEl.classList.contains("show-video")) startEmbed(id, meta);
-  }, 15000);
-  modeNote.innerHTML = "المشغل ده بيجيب الفيديو من سيرفر وسيط، <b>مش من مشغل يوتيوب</b>، فمفيش إعلانات يوتيوب ولا تعليقات ولا اقتراحات. "
-    + "ده بيحاول يشيل الإعلانات وبيشتغل في أغلب الأوقات، بس مش مضمون 100% — لو الفيديو مش اشتغل بنرجع لمشغل يوتيوب العادي اللي فيه إعلانات.";
-  return true;
 }
 
-function startEmbed(id, meta){
+function startYouTube(id){
   stopMedia();
   frameEl.classList.add("show-iframe");
-  const small = saver ? "&vq=small" : "";
-  iframe.src = "https://www.youtube-nocookie.com/embed/" + id
-    + "?autoplay=1&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3" + small;
+  iframe.src = "https://www.youtube.com/embed/" + id
+    + "?autoplay=1&rel=0&playsinline=1";
   iframe.onload = function(){ frameEl.classList.add("ready"); };
-  setQualityOptions([], "auto");
-  qualitySel.disabled = true;
-  Array.prototype.forEach.call(qualitySel.options, function(o){
-    o.disabled = true;
-    if (o.value !== "auto") o.textContent = o.value + " (مش متاح)";
-  });
-  modeNote.innerHTML = "السيرفر الوسيط مش متاح دلوقتي، فالفيديو شغّال في <b>مشغل يوتيوب العادي</b>. "
-    + "الإعلانات هنا بتيجي من يوتيوب نفسه — الصفحة مش بتشيلها ومش بتلتفّ عليها. "
-    + "واختيار الجودة بيتظبط من يوتيوب مش من الصفحة.";
+  modeNote.innerHTML = "الصفحة بتشيل التعليقات والاقتراحات والشورتس من عرضها، لكن <b>الإعلانات واقتراحات آخر الفيديو بتظهر من يوتيوب نفسه</b>.";
 }
 
-async function openPlayer(id, meta){
-  currentId = id; currentMeta = meta || {}; currentInfo = null;
-  pTitle.textContent = currentMeta.t || "فيديو من يوتيوب";
-  pChannel.textContent = currentMeta.c || "";
-  pMeta.innerHTML = "";
+function openPlayer(id, meta){
+  currentId = id; currentMeta = meta || {};
+  fillMeta(currentMeta);
   playerEl.classList.add("open");
   document.body.style.overflow = "hidden";
-  stopMedia();
-  frameEl.classList.add("show-video");
-  modeNote.textContent = "بنجهّز الفيديو…";
   if (location.hash !== "#v=" + id) history.pushState({v:id}, "", "#v=" + id);
-
-  const info = await fetchVideoInfo(id);
-  if (!info){ startEmbed(id, currentMeta); return; }
-  currentInfo = info;
-  fillMeta(info, currentMeta);
-  if (!startProxy(info, id, currentMeta)) startEmbed(id, currentMeta);
+  startYouTube(id);
+  if (!currentMeta.t && !currentMeta.c) {
+    fetchOEmbed(id).then(function(info){
+      if (!info || currentId !== id) return;
+      currentMeta = {t: info.title || "", c: info.author_name || ""};
+      fillMeta(currentMeta);
+    });
+  }
 }
 
 function closePlayer(push){
@@ -659,11 +512,6 @@ function closePlayer(push){
   if (push !== false && location.hash) history.pushState({}, "", location.pathname + location.search);
 }
 $("#closePlayer").addEventListener("click", function(){ closePlayer(true); });
-
-qualitySel.addEventListener("change", function(){
-  if (!currentInfo) return;
-  startProxy(currentInfo, currentId, currentMeta, true);
-});
 
 function openFromHash(){
   const m = location.hash.match(/^#v=([A-Za-z0-9_-]{11})/);
