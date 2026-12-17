@@ -396,9 +396,9 @@ html[data-energy-saver="on"] .thumb img,html[data-energy-saver="on"] .row .rt im
 
 <script>
 /* ====== المكتبة: بيانات حقيقية من يوتيوب (عنوان، قناة، مشاهدات، تاريخ، وصف) ====== */
-const LIB = [];
-const NORMAL = [];
-const ALL_VIDEOS = LIB.concat(NORMAL);
+var LIB = [];
+var NORMAL = [];
+var ALL_VIDEOS = [];
 var LVL = {};
 var SUBJ = [];
 var UNITS = {};
@@ -427,10 +427,11 @@ function loadData(){
     });
     BYID = {};
     LIB.forEach(function(v){ BYID[v.id] = v; });
+    ALL_VIDEOS = LIB.concat(NORMAL);
   });
 }
 const LVL_C = {t:"#D6336C", g:"#E0559B", e:"#B23A8C", a:"#C2185B", f:"#8E2E6E"};
-const BYID = {}; ALL_VIDEOS.forEach(function(v){ BYID[v.id] = v; });
+var BYID = {};
 
 const $ = function(s, r){ return (r||document).querySelector(s); };
 const $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
