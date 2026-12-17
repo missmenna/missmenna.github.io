@@ -5,7 +5,7 @@
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./mariam.html",
-  "scope": "./",
+  "scope": "/mariam",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#FFFFFF",
@@ -29,5 +29,6 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "id": "/mariam.html"
 }

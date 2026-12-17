@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#D6336C">
-<meta name="description" content="مريم — مكتبة فيديوهات ٣ ثانوي أدبي: تاريخ، جغرافيا، إنجليزي، عربي، فرنساوي. مدرسين مصريين، من غير شورتس ولا أغاني ولا تعليقات.">
+<meta name="description" content="مريم — فيديوهات ٣ ثانوي أدبي: تاريخ، جغرافيا، إنجليزي، عربي، فرنساوي. مدرسين مصريين، من غير شورتس ولا أغاني ولا تعليقات.">
 <title>مريم — فيديوهات ٣ ثانوي أدبي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -379,6 +379,7 @@ html[data-energy-saver="on"] .thumb img,html[data-energy-saver="on"] .row .rt im
     <button class="sbtn" type="submit">بحث</button>
   </form>
   <div class="tb-actions">
+    <button class="icon-btn" id="installBtn" type="button" hidden aria-label="تثبيت الصفحة على الجهاز" title="تثبيت الصفحة"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v10.5"/><path d="M8 10.5 12 14.5l4-4"/><path d="M4.5 19h15"/></svg></button>
     <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الليلي" title="الوضع الليلي"></button>
     <button class="icon-btn" id="energyBtn" type="button" aria-pressed="false" aria-label="تشغيل وضع توفير الطاقة" title="وضع توفير الطاقة"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6.5" width="17" height="11" rx="2"/><path d="M21.5 10v4M7 10v4m4-4v4"/></svg></button>
     <span class="avatar" aria-hidden="true">م</span>
@@ -395,11 +396,39 @@ html[data-energy-saver="on"] .thumb img,html[data-energy-saver="on"] .row .rt im
 
 <script>
 /* ====== المكتبة: بيانات حقيقية من يوتيوب (عنوان، قناة، مشاهدات، تاريخ، وصف) ====== */
-const LIB = [{"id":"1uGlA3Vtwt8","lvl":"t","t":"لآي طالب مبدآتش تاريخ | شرح الفصل الاول كامل 💥 تالتة ثانوي 2027 | المؤرخ احمد عادل","c":"Mr Ahmed adel كلام مؤرخين","v":225746,"pd":"","d":"4:54:14","desc":""},{"id":"rTveiSVdXgI","lvl":"t","t":"شرح الفصل التاني كامل في فيديو واحد 🔥 | تاريخ تالتة ثانوي 2027 | المؤرخ احمد عادل","c":"Mr Ahmed adel كلام مؤرخين","v":167279,"pd":"2026-11-29","d":"7:08:47","desc":""},{"id":"qlUDB4WF3yg","lvl":"t","t":"مراجعة الفصل الاول كامل | تاريخ تالتة ثانوي 2027 | الخديوي ابراهيم بحيري","c":"الخديوي ابراهيم بحيري - Ibrahim behary","v":89100,"pd":"","d":"2:06:10","desc":""},{"id":"G-tZ7ErcfyM","lvl":"t","t":"مراجعة الفصل الثاني كامل | تاريخ الصف الثالث الثانوي | الخديوي ابراهيم بحيري 2027","c":"الخديوي ابراهيم بحيري - Ibrahim behary","v":53510,"pd":"","d":"4:50:47","desc":""},{"id":"hAaTwwIsFU4","lvl":"t","t":"مراجعه الفصل الاول - تاريخ - تالتة ثانوي ٢٠٢٧","c":"Mohamed Tolba - القيصر محمد طلبة","v":169848,"pd":"","d":"3:10:25","desc":""},{"id":"3AkubuXfD9I","lvl":"t","t":"مراجعة الفصل الثاني | تاريخ تالته ثانوي 2027","c":"Mohamed Tolba - القيصر محمد طلبة","v":135522,"pd":"2026-11-17","d":"6:18:40","desc":""},{"id":"frWymF80zKM","lvl":"t","t":"مراجعة الفصل الاول بالكامل تاريخ تالتة ثانوي 2027 | هتضمن الحملة الفرنسية على مصر والشام 🔥 | الدهبي","c":"مستر احمد الدهبي - mr. ahmed eldahaby","v":41061,"pd":"2026-09-30","d":"3:41:41","desc":"مراجعة الفصل الاول بالكامل تاريخ تالتة ثانوي 2027 هتضمن الحملة الفرنسية على مصر والشام الدهبي لو أنت طالب تالتة ثانوي 2027 وعايز تقفل الفصل الأول في التاريخ وتراجع أهم الأحداث والتفاصيل، فالفيديو ده مع مستر الد"},{"id":"Lyid_SwhmeU","lvl":"t","t":"تاريخ تالته ثانوي 2027 | الاوضاع الماليه والسياسيه والتدخل الاجنبي في شؤون مصر تالته ثانوي","c":"تاريخ عمو خليل - Mr Mohamed Khalil","v":20421,"pd":"2026-10-27","d":"1:02:58","desc":""},{"id":"uXvZj78_KiI","lvl":"t","t":"شرح درس الحملة الفرنسية على مصر | الدرس الأول تاريخ تالتة ثانوي عام وأزهر2027 | ميس رانيا المحمدي","c":"RaNia El.Mohamedy - رانيا المحمدي","v":7564,"pd":"2026-08-17","d":"1:04:04","desc":"شرح درس الحملة الفرنسية على مصر الدرس الأول تاريخ تالتة ثانوي عام وأزهر2027 ميس رانيا المحمدي لو أنت داخل تالتة ثانوي عام أو أزهر 2027 وعايز تبدأ منهج التاريخ صح من أول درس، فالفيديو ده بيقدم شرح درس الحملة الف"},{"id":"ICgCY8j-y3M","lvl":"g","t":"جغرافيا 3ثانوي ا شرح الدرس التمهيدي Iلمحاضرة الاولي Iبكل أفكار اسئلته في الإمتحان #ثانوية_عامة_2025","c":"القيصر -Gomaa El Sayed","v":291292,"pd":"","d":"2:21:07","desc":""},{"id":"Sqagd8dso4c","lvl":"g","t":"مراجعة الوحدة الاولي كاملة I جغرافيا 3 ثانوي I دفعة 2027 I أضمن 25 درجة من فيديو واحد 👌🏽📚","c":"القيصر -Gomaa El Sayed","v":99114,"pd":"","d":"4:44:25","desc":""},{"id":"Jt4L4vpL1ys","lvl":"g","t":"شرح درس المقومات الطبيعية لقوة الدولة بالكامل | جغرافيا تالتة ثانوى ٢٠٢٧ | اسلام الصعيدى","c":"إسلام الصعيدى - Eslam Elseady","v":27247,"pd":"","d":"1:43:50","desc":"شرح درس المقومات الطبيعية الجزء التاني جغرافيا تالتة ثانوي 2027 مع مستر إسلام الصعيدي، شرح منهج الجغرافيا للثانوية العامة وحل وفهم أهم أفكار الدرس. الجزء الثاني من شرح المقومات الطبيعية جغرافيا تالتة ثانوي 2027"},{"id":"WST81a5E09I","lvl":"g","t":"مراجعه درس المقومات الطبيعية جغرافيا تالتة ثانوي|جغرافيا تالته ثانوي 2027|مراجعة جغرافيا تالته ثانوي","c":"أحمد زهران","v":50060,"pd":"2026-11-14","d":"2:32:32","desc":"مراجعه درس المقومات الطبيعية جغرافيا تالتة ثانوي مراجعة جغرافيا تالته ثانوي مراجعه درس المقومات الطبيعية جغرافيا تالتة ثانوي مراجعة جغرافيا تالته ثانوي 🌍📚 في الفيديو ده هنعمل م"},{"id":"GfxVkv_Efdg","lvl":"g","t":"مراجعة الدرس التمهيدي جغرافيا تالتة ثانوي 2027 | شرح كامل + أهم الخرائط | جغرافيا تالته ثانوي","c":"أحمد زهران","v":149933,"pd":"","d":"3:45:24","desc":""},{"id":"te6pMEUaBMM","lvl":"g","t":"جغرافيا تالته ثانوي 2027 | الدوله تعريفها وانواعها للصف الثالث الثانوي | مستر ابو القمصان","c":"الخطة التعليمية - الثالث الثانوي","v":20069,"pd":"2026-09-13","d":"33:55","desc":""},{"id":"mIINvDEu5Gk","lvl":"g","t":"شرح درس الدولة كامل - جغرافيا تالتة ثانوي 2026","c":"Mr / Mohamed Nasser - أ / محمد ناصر","v":88431,"pd":"","d":"2:10:03","desc":""},{"id":"8XcEmn5iG44","lvl":"e","t":"شرح جرامر Unit 1 بالكامل | انجليزي تالتة ثانوي 2027 المنهج الجديد","c":"مستر عمرو رجب","v":213446,"pd":"","d":"1:04:00","desc":""},{"id":"ckXt3FKRrKs","lvl":"e","t":"مراجعة الوحدة الاولى انجليزي تالته ثانوي 2027 🔥 | كلمات + قواعد + أسئلة | ملزمة مجانية 🎁","c":"مستر عمرو رجب","v":105943,"pd":"","d":"51:42","desc":""},{"id":"e3N-G9C-Cpk","lvl":"e","t":"مراجعة Unit 1 بالكامل انجليزي تالتة ثانوي 2027 | هتضمن الجرامر واهم الكلمات في فيديو واحد | جينو","c":"Genotv2 د. محمد ايمن","v":200020,"pd":"2026-09-14","d":"47:08","desc":"مراجعة Unit 1 بالكامل إنجليزي تالتة ثانوي 2027 في فيديو واحد مع جينو، مراجعة شاملة على أهم كلمات Unit 1 والـGrammar وأهم الأفكار والتركات اللي محتاج تراجعها وتثبتها قبل ما تبدأ في باقي المنهج. لو بتدور على مراج"},{"id":"TqnaKpsFR_Q","lvl":"e","t":"الحصة التمهيدية إنجليزي تالتة ثانوي 2027 | البداية الصح قبل ما تبدأ المنهج 💯 | انجليزي تالته ثانوي","c":"Fullmark In English - عبدالحميد حامد","v":89878,"pd":"","d":"1:57:45","desc":""},{"id":"aeeNfF3M_qw","lvl":"e","t":"كل كلمات Unit 1, 2, 3 في 10 دقائق 🔥 | مراجعة إنجليزي تالتة ثانوي 2027","c":"Fullmark In English - عبدالحميد حامد","v":119742,"pd":"2026-10-17","d":"18:24","desc":"كل كلمات Unit 1, 2, 3 في 10 دقائق مراجعة إنجليزي تالتة ثانوي 2027 عايز تراجع كل كلمات الإنجليزي في أقل وقت؟ في الفيديو ده هتراجع كلمات Unit 1 وUnit 2 وUnit 3 كاملة في 10 دقائق مع مراجعة إنجليزي تالتة ثانوي 2027"},{"id":"A2irrZLpdcs","lvl":"e","t":"مراجعه انجليزي تالته ثانوي 2027 | مراجعه انجليزي تالته ثانويunit 1 2 3 جرامر","c":"Fullmark In English - عبدالحميد حامد","v":189079,"pd":"2026-10-16","d":"1:25:18","desc":"مراجعه انجليزي تالته ثانوي 2027 مراجعه انجليزي تالته ثانويunit 1 2 3 جرامر بتستعد لامتحانات إنجليزي تالتة ثانوي 2027؟ 💪 في الفيديو ده هنعمل مراجعة قوية على Unit 1 وUnit 2 وUnit 3، مع التركيز على أهم قواعد الجرا"},{"id":"mHMK8Wo1w8Y","lvl":"e","t":"كتاب المعاصر انجليزي للصف الثالث الثانوي 2027 شرح كلمات يونت 1 الدرس الاول والتاني Unit 1","c":"Mr. Ali Elsayed","v":49728,"pd":"2026-07-22","d":"51:48","desc":"حل المعاصر انجليزي تالته ثانوي 2026 حل الدرس الاول انجليزى تالته ثانوى كتاب المعاصر حل كتاب المعاصر انجليزي للصف الثالث الثانوي 2027 حل الوحده الاولي انجليزي تالته ثانوي كتاب المعاصر انجليزي تالته ثانوي 2027 من"},{"id":"G2Cv_5HF0i8","lvl":"e","t":"شرح Unit 2 بالكامل في نص ساعة انجليزي تالتة ثانوي 2027 | الـGrammar و الـVocabulary في فيديو واحد","c":"Genotv2 د. محمد ايمن","v":72550,"pd":"","d":"35:29","desc":""},{"id":"7O8hAJcMsRE","lvl":"e","t":"قصه انجليزي تالته ثانوي 2027 | the count of monte cristo | انجليزي تالته ثانوي 2027","c":"Fullmark In English - عبدالحميد حامد","v":116505,"pd":"","d":"6:39","desc":""},{"id":"1I8l3bEWIy4","lvl":"a","t":"عربي تالته ثانوي 2027 | الفصل الاول قصه عربي تالته ثانوي | مستر تامر العربي","c":"الخطة التعليمية - الثالث الثانوي","v":30940,"pd":"2026-09-05","d":"44:34","desc":""},{"id":"wvUN65jWm9o","lvl":"a","t":"الوحدة الأولى نحو 🔥 | الهمزات والمتفرقات | ثانوية عامة 2027 | بنسهلهالك | أ/ محمد أبو العيون","c":"بنسهِّلهالك","v":37817,"pd":"","d":"54:35","desc":""},{"id":"aZoioFIeJ24","lvl":"a","t":"شرح الوحدة الأولى نحو تالتة ثانوي 2027 | هتقفل الوحدة بالكامل 🔥 | محمد رمضان","c":"أسطورة العربي | محمد رمضان","v":24121,"pd":"2026-10-08","d":"35:26","desc":"شرح الوحدة الأولى نحو تالتة ثانوي 2027 محمد رمضان لو أنت طالب في تالتة ثانوي وعايز تراجع الوحدة الأولى في النحو وتثبت أهم القواعد والأفكار، فالفيديو ده معمول مخصوص عشان يساعدك تراجع الوحدة بشكل شامل ومنظ"},{"id":"ntb381bxxnw","lvl":"a","t":"مراجعة الوحدة الاولي عربي تالتة ثانوي 2027 | اقوي مراجعة من كتاب كيان | عبدالله الشهاوي","c":"عبدالله الشهاوي abdullah alshahawy","v":24582,"pd":"","d":"1:38:41","desc":"مراجعة الوحدة الأولى عربي تالتة ثانوي 2027 عبدالله الشهاوي مراجعة الوحدة الأولى عربي تالتة ثانوي 2027 بالكامل مع عبدالله الشهاوي أقوى مراجعة من كتاب كيان، هتراجع فيها أهم أجزاء الوحدة وأهم الأفكار والأ"},{"id":"NkCjQuGPB40","lvl":"a","t":"أقوى مراجعة ربع المنهج عربى تالته ثانوى 2027 | اضمن ربع منهج العربى بالكامل🔥| الشهاوى","c":"عبدالله الشهاوي abdullah alshahawy","v":29732,"pd":"","d":"6:00:08","desc":"أقوى مراجعة ربع المنهج عربي تالتة ثانوي 2027 اضمن ربع منهج العربي بالكامل الشهاوي أقوى مراجعة في اللغة العربية للصف الثالث الثانوي 2027 مع مستر الشهاوي في الفيديو ده هنراجع ربع المنهج بالكامل في مادة اللغة العر"},{"id":"xpndcdEmJVs","lvl":"a","t":"المحاضرة التأسيسية في البلاغة 2027| بكالوريا وثانوية عامة مع أ. محمد صلاح","c":"بسطتهالك","v":2155170,"pd":"","d":"2:49:32","desc":""},{"id":"pB-Z-KRJnzw","lvl":"a","t":"مراجعة شهر أكتوبر | ٣ ثانوي ٢٠٢٧ | مع أ. محمد صلاح","c":"بسطتهالك","v":2447815,"pd":"2026-10-09","d":"4:58:15","desc":""},{"id":"Wl9sRyFEeIs","lvl":"a","t":"خلاصة المحاضرة الأولى نحو تالتة ثانوي 2027 | المبتدأ والخبر مع جدو رضا الفاروق","c":"Reda El Farouk - رضا الفاروق","v":95556,"pd":"2026-09-11","d":"18:42","desc":"سلسلة الخلاصة بدأت، وأول محطة فيها مع درس من أهم دروس النحو في تالتة ثانوي المبتدأ والخبر. الفكرة من السلسلة إننا ناخد أهم ما اتشرح في المح"},{"id":"3Ft_hSUTsGs","lvl":"a","t":"شرح المدرسة الكلاسيكية 🔥 | الإحياء والبعث | الأدب الشعري تالتة ثانوي 2027 | مستر محمد أبو العيون","c":"بنسهِّلهالك","v":71869,"pd":"","d":"43:54","desc":""},{"id":"gFHLuH0ca14","lvl":"f","t":"شرح الدرس الأول | تالته ثانوي 2027","c":"Anas Elsaeed","v":28348,"pd":"","d":"1:41:40","desc":""},{"id":"T60lOvU7Pd4","lvl":"f","t":"مراجعة الوحدة الأولى | تالته ثانوي | فرنساوي 2027","c":"Anas Elsaeed","v":35533,"pd":"","d":"3:29:09","desc":""},{"id":"Qpchc-ZXFIQ","lvl":"f","t":"إزاي تلمّ الوحدة الأولى فرنساوي 3 ثانوي 2027؟ 🔥 مراجعة شاملة مع مسيو حسين الجبلاوي","c":"مسيو حسين الجبلاوي","v":36519,"pd":"2026-10-17","d":"2:17:53","desc":"إزاي تلمّ الوحدة الأولى فرنساوي 3 ثانوي 2027؟ مع مسيو حسين الجبلاوي، هتراجع الوحدة الأولى كاملة في اللغة الفرنسية، من أهم الكلمات والمفردات لحد القواعد وحل التدريبات، مع التركيز على الأسئلة اللي ممكن تقابلك في"},{"id":"ofUo54Uo69w","lvl":"f","t":"فرنساوي | شرح الدرس الأول للصف الثالث الثانوي 2027 | الجزء الأول","c":"م/أكرم إبراهيم - Akram ibrahim","v":20497,"pd":"","d":"48:59","desc":""},{"id":"Fu2K6G0JMbM","lvl":"f","t":"فرنساوي ثالثة ثانوي | شرح قواعد الدرس الأول بالتفصيل 2027 🇫🇷","c":"م/أكرم إبراهيم - Akram ibrahim","v":9871,"pd":"","d":"2:18:44","desc":""},{"id":"IxZaTQWSYk8","lvl":"f","t":"فرنساوي ثالثة ثانوي الوحدة الأولى بالكامل فرنساوي تالتة ثانوي 2027 (شرح + حل) 🇫🇷🔥 | مراجعة في الجول","c":"م/أكرم إبراهيم - Akram ibrahim","v":7253,"pd":"2026-10-23","d":"3:29:53","desc":"أهلاً بكم يا شباب الصف الثالث الثانوي 2027 في حلقة جديدة وقوية من \"مراجعة في الجول\"! ⚽ في هذا الفيديو، نقدم لكم مراجعة شاملة ومكثفة للوحدة الأولى بالكامل (L"},{"id":"zOj_0XQohnA","lvl":"f","t":"الحصة التمهيدية 2027 | الصف الثالث الثانوي | الفرنساوي من الصفر مينفعش تبدأ من غيرها","c":"مسيو حسين الجبلاوي","v":13829,"pd":"2026-09-05","d":"1:15:38","desc":"فرنساوي تالتة ثانوي 2027 الحصة الأولى في منهج اللغة الفرنسية للصف الثالث الثانوي مع مسيو حسين الجبلاوي. لو بتبدأ فرنساوي تالتة ثانوي وعايز تأسس نفسك صح من أول حصة، فهنا هنبدأ بأهم الكلمات والتعبيرات والقواعد ال"},{"id":"FSwIF3gsaJ8","lvl":"f","t":"مراجعة لغة فرنسية 3 ثانوي  | الوحدة الثانية كاملة ( شرح و  حل تدريبات ) | مسيو حسين الجبلاوي","c":"مسيو حسين الجبلاوي","v":33732,"pd":"2026-01-02","d":"2:24:34","desc":""}];
+const LIB = [];
 const NORMAL = [];
 const ALL_VIDEOS = LIB.concat(NORMAL);
-const LVL = {t:"تاريخ", g:"جغرافيا", e:"إنجليزي", a:"عربي", f:"فرنساوي"};
-const SUBS = ["t","g","e","a","f"];
+var LVL = {};
+var SUBJ = [];
+var UNITS = {};
+var DATA = null;
+function unitName(v){
+  var arr = UNITS[v.subj] || [];
+  for (var i = 0; i < arr.length; i++) if (arr[i][0] === v.unit) return arr[i][1];
+  return "";
+}
+function loadData(){
+  return fetch("mariam-videos.json", {cache: "no-cache"}).then(function(r){
+    if (!r.ok) throw new Error("http " + r.status);
+    return r.json();
+  }).then(function(d){
+    DATA = d;
+    SUBJ = (d.subjects || []).map(function(s){ return s.key; });
+    LVL = {};
+    (d.subjects || []).forEach(function(s){ LVL[s.key] = s.name; });
+    UNITS = d.units || {};
+    LIB = (d.videos || []).slice().sort(function(a, b){
+      var x = a.pd || "", y = b.pd || "";
+      if (x === y) return 0;
+      if (!x) return 1;
+      if (!y) return -1;
+      return x < y ? 1 : -1;
+    });
+    BYID = {};
+    LIB.forEach(function(v){ BYID[v.id] = v; });
+  });
+}
 const LVL_C = {t:"#D6336C", g:"#E0559B", e:"#B23A8C", a:"#C2185B", f:"#8E2E6E"};
 const BYID = {}; ALL_VIDEOS.forEach(function(v){ BYID[v.id] = v; });
 
@@ -484,7 +513,7 @@ function saveWatch(id, secs, total){
   if (!id || !isFinite(secs) || !isFinite(total) || total <= 0) return;
   secs = Math.floor(secs); total = Math.floor(total);
   var m = getWatchMap();
-  if (secs < 10){ return; }
+  if (secs < 10) return;
   if (total - secs <= 20){ delete m[id]; writeJSON(K.watch, m); return; }
   m[id] = {s:secs, d:total, at:Date.now()};
   writeJSON(K.watch, m);
@@ -520,7 +549,7 @@ function toggleSaved(item){
   return i === -1;
 }
 function slim(v){
-  return {id:v.id, t:v.t || "", c:v.c || "", d:v.d || "", v:v.v || 0, pd:v.pd || "", lvl:v.lvl || ""};
+  return {id:v.id, t:v.t || "", c:v.c || "", d:v.d || "", v:v.v || 0, pd:v.pd || "", subj:v.subj || "", unit:v.unit || ""};
 }
 function getPls(){ var a = readJSON(K.pls, []); return Array.isArray(a) ? a : []; }
 function setPls(a){ writeJSON(K.pls, a); }
@@ -569,14 +598,13 @@ function cardHTML(v, opt){
   var ag = ago(v.pd);
   if (ag) meta.push(ag);
   var rm = opt.removable ? '<button class="rm" data-rm="' + esc(v.id) + '" aria-label="شيل الفيديو">×</button>' : '';
-  var badgeText = v.lvl ? LVL[v.lvl] : (v.topic || "");
+  var badgeText = v.unit ? unitName(v) : (v.subj ? LVL[v.subj] : (v.topic || ""));
   var badge = badgeText ? '<span class="lvl">' + esc(badgeText) + '</span>' : '';
   return '<article class="card">'
     + '<a class="thumb" href="#/watch/' + v.id + '" aria-label="' + esc(v.t) + '">'
     +   rm
     +   '<img loading="lazy" decoding="async" src="' + thumb(v.id) + '" alt="" onload="this.classList.add(\'in\')" onerror="this.style.visibility=\'hidden\'">'
     +   (v.d ? '<span class="dur">' + esc(v.d) + '</span>' : '')
-    +   progMarkup(v.id)
     +   badge
     + '</a>'
     + '<div class="cbody">'
@@ -597,7 +625,7 @@ function rowHTML(v, opt){
   var rm = opt.removable ? '<button class="rm" data-rm="' + esc(v.id) + '" aria-label="شيل الفيديو">×</button>' : '';
   return '<a class="row" href="#/watch/' + v.id + '">'
     + '<span class="rt"><img loading="lazy" decoding="async" src="' + thumb(v.id) + '" alt="" onload="this.classList.add(\'in\')" onerror="this.style.visibility=\'hidden\'">'
-    + (v.d ? '<span class="dur">' + esc(v.d) + '</span>' : '') + progMarkup(v.id) + rm + '</span>'
+    + (v.d ? '<span class="dur">' + esc(v.d) + '</span>' : '') + rm + '</span>'
     + '<span class="rmeta"><span class="rtitle">' + esc(v.t || "فيديو") + '</span>'
     + '<span class="rsub">' + esc(sub.join(" · ")) + '</span></span>'
     + '</a>';
@@ -671,7 +699,7 @@ function renderSidebar(active){
     + a("#/saved", I.save, "المحفوظات", active === "saved")
     + '<div class="sep"></div>'
     + '<div class="cap">المواد</div>'
-    + SUBS.map(function(lv){
+    + SUBJ.map(function(lv){
         return a("#/lvl/" + lv, '<span style="width:8px;height:8px;border-radius:50%;background:' + LVL_C[lv] + '"></span>', LVL[lv], active === lv);
       }).join("")
     + '<div class="sep"></div>'
@@ -704,15 +732,12 @@ function chipsHTML(active){
   };
   return '<div class="chips" id="chips">'
     + c("#/", "الكل", active === "all")
-    + SUBS.map(function(lv){ return c("#/lvl/" + lv, LVL[lv], active === lv); }).join("")
+    + SUBJ.map(function(lv){ return c("#/lvl/" + lv, LVL[lv], active === lv); }).join("")
     + c("#/saved", "المحفوظات", active === "saved")
     + '</div>';
 }
 function footHTML(){
-  return '<footer class="foot"><b>مريم — ٣ ثانوي أدبي</b><br>'
-    + 'الفيديوهات بتشتغل بمشغل يوتيوب الرسمي. الإعلانات واقتراحات آخر الفيديو بتيجي من يوتيوب نفسه ومش بتتشال من هنا.<br>'
-    + 'مفيش شورتس ولا أغاني ولا تعليقات في الصفحة. المشاهدات والتواريخ زي ما يوتيوب قالها وقت بناء الصفحة.'
-    + '</footer>';
+  return '<footer class="foot" style="text-align:center;padding:22px 16px 26px;font-size:13.5px;font-weight:600">أشطر مهندسة ديكور، أنتِ قدها وأنا فخورة بيكِ 💕🌷</footer>';
 }
 function secHead(title, count, moreHref, moreLabel){
   return '<div class="shead"><h2>' + esc(title) + '</h2>'
@@ -722,8 +747,13 @@ function secHead(title, count, moreHref, moreLabel){
 }
 
 function emptyHTML(lv){
-  return '<div class="state"><b>قريبًا</b>لسه مفيش فيديوهات متأكدين منها في ' + esc(LVL[lv]) + '.'
+  return '<div class="state"><b>قريبًا</b>لسه مفيش فيديوهات متأكدين منها في ' + esc(LVL[lv] || "") + '.'
     + '<div class="tags"><span>هننزلها أول ما نتأكد منها</span></div></div>';
+}
+function unitCount(lv){
+  var seen = {}, n = 0;
+  LIB.forEach(function(v){ if (v.subj === lv && !seen[v.unit]) { seen[v.unit] = 1; n++; } });
+  return n;
 }
 
 /* ---- الرئيسية ---- */
@@ -740,9 +770,10 @@ function viewHome(){
     html += secHead("محفوظ للمشاهدة لاحقًا", saved.length + " فيديو", "#/saved");
     html += grid(saved.slice(0, 4));
   }
-  SUBS.forEach(function(lv){
-    var items = LIB.filter(function(v){ return v.lvl === lv; });
-    html += '<section>' + secHead(LVL[lv], items.length ? items.length + " فيديو" : "", items.length ? "#/lvl/" + lv : "")
+  SUBJ.forEach(function(lv){
+    var items = LIB.filter(function(v){ return v.subj === lv; });
+    var meta = items.length ? items.length + " فيديو · " + unitCount(lv) + " وحدة" : "";
+    html += '<section>' + secHead(LVL[lv], meta, items.length ? "#/lvl/" + lv : "")
       + (items.length ? grid(items) : emptyHTML(lv)) + '</section>';
   });
   html += footHTML();
@@ -754,10 +785,11 @@ function viewHome(){
 
 /* ---- مادة واحدة ---- */
 function viewLevel(lv){
-  var items = LIB.filter(function(v){ return v.lvl === lv; });
+  var items = LIB.filter(function(v){ return v.subj === lv; });
   var main = $("#main");
+  var meta = items.length ? items.length + " فيديو · " + unitCount(lv) + " وحدة" : "";
   main.innerHTML = chipsHTML(lv)
-    + secHead(LVL[lv], items.length ? items.length + " فيديو" : "")
+    + secHead(LVL[lv], meta)
     + (items.length ? grid(items) : emptyHTML(lv))
     + footHTML();
   hydrate(main);
@@ -826,7 +858,7 @@ var watchId = null;
 var curWatch = null;
 function viewWatch(id){
   watchId = id;
-  var v = BYID[id] || {id:id, t:"", c:"", d:"", desc:"", pd:"", v:0, lvl:""};
+  var v = BYID[id] || {id:id, t:"", c:"", d:"", desc:"", pd:"", v:0, subj:"", unit:""};
   var main = $("#main");
   var saved = isSaved(id);
   var prog = getWatch(id);
@@ -838,7 +870,7 @@ function viewWatch(id){
   if (resume) stats.push("هيكمل من " + mmss(resume));
 
   var up = ALL_VIDEOS.filter(function(x){ return x.id !== id; });
-  var next = v.lvl ? up.filter(function(x){ return x.lvl === v.lvl; }).slice(0, 10) : [];
+  var next = v.subj ? up.filter(function(x){ return x.subj === v.subj; }).slice(0, 10) : [];
 
   var src = "https://www.youtube-nocookie.com/embed/" + id
     + "?autoplay=1&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&enablejsapi=1"
@@ -854,7 +886,7 @@ function viewWatch(id){
     +     '<div class="wrow">'
     +       '<div class="wchan"><span class="avatar">' + esc((v.c || "ي").trim().charAt(0)) + '</span>'
     +         '<div style="min-width:0"><div class="cname" id="wchan">' + esc(v.c || "يوتيوب") + '</div>'
-    +         '<div class="csub">' + (v.lvl ? "درس " + LVL[v.lvl] : "فيديو من يوتيوب") + '</div></div></div>'
+    +         '<div class="csub">' + esc(v.subj ? (LVL[v.subj] + (v.unit ? " · " + unitName(v) : "")) : "فيديو من يوتيوب") + '</div></div></div>'
     +       '<div class="wactions">'
     +         '<button class="pill ' + (saved ? "on" : "") + '" id="saveBtn" type="button">' + (saved ? I.saveOn : I.save) + '<span>' + (saved ? "محفوظ" : "حفظ") + '</span></button>'
     +         '<button class="pill" id="plBtn" type="button">' + I.list + '<span>قايمة</span></button>'
@@ -862,14 +894,14 @@ function viewWatch(id){
     +         '<a class="pill solid" href="https://www.youtube.com/watch?v=' + id + '" target="_blank" rel="noopener">' + I.yt + '<span>يوتيوب</span></a>'
     +       '</div>'
     +     '</div>'
-    +     (prog && prog.d ? '<div class="desccard" style="display:flex;align-items:center;gap:10px;justify-content:space-between">'
+    +     (prog && prog.d ? '<div class="desccard" style="display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap">'
     +        '<span style="font-size:12.5px;font-weight:700">وقفتي عند ' + mmss(prog.s) + ' من ' + mmss(prog.d) + '</span>'
     +        '<button class="pill" id="restartBtn" type="button" style="font-size:11.5px;padding:6px 12px">ابدأي من الأول</button></div>' : '')
     +     (v.desc ? '<div class="desccard clamped" id="desccard"><p class="dtext">' + esc(v.desc) + '</p>'
     +        '<button class="dtoggle" type="button">المزيد</button></div>' : '')
     +   '</div>'
     + '</div>'
-    + '<aside class="wside"><h2>التالي — ' + esc(LVL[v.lvl] || "من نفس المادة") + '</h2><div class="rows">'
+    + '<aside class="wside"><h2>التالي — ' + esc((v.subj ? LVL[v.subj] : "") || "من نفس المادة") + '</h2><div class="rows">'
     +   (next.length ? next.map(function(x){ return rowHTML(x); }).join("")
         : '<div class="state" style="margin:8px">مفيش فيديوهات تانية في المادة دي لسه.</div>')
     + '</div></aside>'
@@ -892,7 +924,6 @@ function viewWatch(id){
     go("#/watch/" + id);
     if (location.hash === "#/watch/" + id) render();
   });
-
   var sb = $("#saveBtn");
   if (sb) sb.addEventListener("click", function(){
     var on = toggleSaved(v);
@@ -1085,12 +1116,12 @@ function viewSearch(q){
 
   if (!q){
     main.innerHTML = '<div class="state"><b>دوّري على درس</b>اكتبي اسم الدرس أو المدرس في خانة البحث فوق، أو الصقي لينك يوتيوب وهو هيتشغل على طول.'
-      + '<div class="tags"><span>تاريخ</span><span>جغرافيا</span><span>إنجليزي</span><span>عربي</span><span>فرنساوي</span></div></div>' + footHTML();
+      + '<div class="tags">' + SUBJ.map(function(lv){ return '<span>' + esc(LVL[lv]) + '</span>'; }).join("") + '</div></div>' + footHTML();
     if (input) input.focus();
     return;
   }
   var nq = norm(q);
-  var local = ALL_VIDEOS.filter(function(v){ return norm(v.t + " " + v.c + " " + (LVL[v.lvl] || "")).indexOf(nq) > -1; });
+  var local = ALL_VIDEOS.filter(function(v){ return norm(v.t + " " + v.c + " " + (LVL[v.subj] || "") + " " + unitName(v)).indexOf(nq) > -1; });
   var html = '<div class="shead"><h2>نتايج «' + esc(q) + '»</h2>'
     + '<span>' + (local.length ? local.length + " فيديو" : "مفيش نتايج") + '</span></div>';
   html += local.length ? grid(local)
@@ -1117,12 +1148,13 @@ function parseId(input){
 
 /* ---- الراوتر ---- */
 function render(){
+  if (!DATA) return;
   var s = segs();
   curWatch = null;
   if ((s[0] || "") !== "search"){ var qi = $("#q"); if (qi) qi.value = ""; }
   var k = s[0] || "";
   closeSheet();
-  if (k === "lvl") return viewLevel(LVL[s[1]] ? s[1] : "t");
+  if (k === "lvl") return viewLevel(LVL[s[1]] ? s[1] : SUBJ[0]);
   if (k === "saved") return viewSaved();
   if (k === "pls") return viewPls();
   if (k === "pl") return viewPl(s[1]);
@@ -1198,7 +1230,35 @@ window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").addEventL
 /* ---- تشغيل ---- */
 applyTheme();
 applyEnergy();
-render();
+loadData().then(render).catch(function(){
+  var m = $("#main");
+  if (m) m.innerHTML = '<div class="state"><b>مش قادرة أجيب قائمة الفيديوهات</b>اتأكدي إن النت شغال وجرّبي تاني.'
+    + '<a class="link" href="mariam.html">إعادة المحاولة</a></div>';
+});
+
+/* ---- تثبيت + أوفلاين ---- */
+if ("serviceWorker" in navigator){
+  navigator.serviceWorker.register("mariam-sw.js", {scope: "/mariam"}).catch(function(){});
+}
+var deferredPrompt = null;
+window.addEventListener("beforeinstallprompt", function(e){
+  e.preventDefault();
+  deferredPrompt = e;
+  var b = $("#installBtn");
+  if (b) b.hidden = false;
+});
+window.addEventListener("appinstalled", function(){
+  var b = $("#installBtn");
+  if (b) b.hidden = true;
+  deferredPrompt = null;
+  toast("اتثبتت على الجهاز");
+});
+var ib = $("#installBtn");
+if (ib) ib.addEventListener("click", function(){
+  if (!deferredPrompt){ toast("من قايمة المتصفح: إضافة إلى الشاشة الرئيسية"); return; }
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(function(){ deferredPrompt = null; ib.hidden = true; });
+});
 </script>
 </body>
 </html>
