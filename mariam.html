@@ -77,6 +77,15 @@ svg{display:block}
 .icon-btn:hover{background:var(--chip)}
 .icon-btn.on{background:var(--brand-soft);color:var(--brand)}
 .icon-btn:active{transform:scale(.94)}
+.backlink{
+  display:inline-flex;align-items:center;gap:5px;height:38px;padding:0 11px;border-radius:999px;
+  background:var(--brand-soft);color:var(--brand);font-size:12.5px;font-weight:700;
+  white-space:nowrap;text-decoration:none;transition:transform .16s ease;
+}
+.backlink svg{flex:0 0 auto}
+.backlink:active{transform:scale(.95)}
+.cm .sj{font-weight:700;font-size:11px;margin-inline-end:2px}
+@media (max-width:639px){ .avatar{display:none} }
 .avatar{
   width:34px;height:34px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
   font-weight:700;font-size:13px;color:#fff;background:linear-gradient(145deg,var(--brand-2),var(--brand));
@@ -417,6 +426,7 @@ html[data-energy-saver="on"] .thumb img,html[data-energy-saver="on"] .row .rt im
     <button class="sbtn" type="submit">بحث</button>
   </form>
   <div class="tb-actions">
+    <a class="backlink" href="https://missmenna.github.io/videos.html" aria-label="ارجعي لصفحتي" title="ارجعي لصفحتي"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></svg><span>صفحتي</span></a>
     <button class="icon-btn" id="installBtn" type="button" hidden aria-label="تثبيت الصفحة على الجهاز" title="تثبيت الصفحة"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v10.5"/><path d="M8 10.5 12 14.5l4-4"/><path d="M4.5 19h15"/></svg></button>
     <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الليلي" title="الوضع الليلي"></button>
     <button class="icon-btn" id="energyBtn" type="button" aria-pressed="false" aria-label="تشغيل وضع توفير الطاقة" title="وضع توفير الطاقة"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6.5" width="17" height="11" rx="2"/><path d="M21.5 10v4M7 10v4m4-4v4"/></svg></button>
@@ -533,6 +543,31 @@ function norm(s){
     .replace(/\s+/g," ").trim();
 }
 
+var SUBJ_ALIAS = {
+  t:"تاريخ history tareekh",
+  g:"جغرافيا geography geo جيو",
+  e:"انجليزي english انجلش انجليزى",
+  a:"عربي arabic عربى",
+  f:"فرنساوي فرنسي french francais"
+};
+function unitTokens(v){
+  var k = String(v.unit || "");
+  var m = k.match(/^([a-z]+)(\d+)$/i);
+  return m ? (m[1] + " " + m[2] + " " + k) : k;
+}
+function searchHay(v){
+  return norm([v.t || "", v.c || "", LVL[v.subj] || "", SUBJ_ALIAS[v.subj] || "", unitName(v) || "", unitTokens(v)].join(" "));
+}
+function matchVideos(q){
+  var toks = norm(q).split(" ").filter(function(x){ return x.length > 0; });
+  if (!toks.length) return [];
+  return ALL_VIDEOS.filter(function(v){
+    var h = searchHay(v);
+    for (var i = 0; i < toks.length; i++) if (h.indexOf(toks[i]) < 0) return false;
+    return true;
+  });
+}
+
 /* ---- التخزين على الجهاز ---- */
 var K = {theme:"mr.v1.theme", energy:"mr.v1.energy", saved:"mr.v1.saved", pls:"mr.v1.playlists", watch:"mr.v1.watch"};
 function energyOn(){ try{ return localStorage.getItem(K.energy) === "on"; }catch(e){ return false; } }
@@ -639,6 +674,7 @@ function cardHTML(v, opt){
   if (ag) meta.push(ag);
   var rm = opt.removable ? '<button class="rm" data-rm="' + esc(v.id) + '" aria-label="شيل الفيديو">×</button>' : '';
   var badgeText = v.unit ? unitName(v) : (v.subj ? LVL[v.subj] : (v.topic || ""));
+  var subjTag = (opt.showSubj && v.subj) ? '<span class="sj" style="color:' + (LVL_C[v.subj] || "var(--brand)") + '">' + esc(LVL[v.subj]) + '</span>' : '';
   var badge = badgeText ? '<span class="lvl">' + esc(badgeText) + '</span>' : '';
   return '<article class="card">'
     + '<a class="thumb" href="#/watch/' + v.id + '" aria-label="' + esc(v.t) + '">'
@@ -650,7 +686,7 @@ function cardHTML(v, opt){
     + '<div class="cbody">'
     +   '<a class="ct" href="#/watch/' + v.id + '">' + esc(v.t || "فيديو") + '</a>'
     +   (v.c ? '<a class="cc" href="#/search/' + encodeURIComponent(v.c) + '">' + esc(v.c) + '</a>' : '')
-    +   '<div class="cm">' + meta.map(esc).join('<span class="dot">·</span>') + '</div>'
+    +   '<div class="cm">' + subjTag + meta.map(esc).join('<span class="dot">·</span>') + '</div>'
     + '</div>'
     + '</article>';
 }
@@ -735,6 +771,8 @@ function renderSidebar(active){
     return '<a href="' + href + '" class="' + (on ? "on " : "") + (cls || "") + '">' + icon + '<span>' + label + '</span></a>';
   };
   $("#sidebar").innerHTML = '<div class="snav">'
+    + a("https://missmenna.github.io/videos.html", I.home, "ارجعي لصفحتي")
+    + '<div class="sep"></div>'
     + a("#/", I.home, "الرئيسية", active === "home")
     + a("#/saved", I.save, "المحفوظات", active === "saved")
     + '<div class="sep"></div>'
@@ -1151,7 +1189,7 @@ function viewSearch(q){
   q = (q || "").trim();
   var main = $("#main");
   var input = $("#q");
-  if (input) input.value = q;
+  if (input && input.value !== q) input.value = q;
   renderSidebar("search"); renderBnav("search");
 
   if (!q){
@@ -1160,12 +1198,19 @@ function viewSearch(q){
     if (input) input.focus();
     return;
   }
-  var nq = norm(q);
-  var local = ALL_VIDEOS.filter(function(v){ return norm(v.t + " " + v.c + " " + (LVL[v.subj] || "") + " " + unitName(v)).indexOf(nq) > -1; });
+  var local = matchVideos(q);
+  var counts = {};
+  local.forEach(function(v){ counts[v.subj] = (counts[v.subj] || 0) + 1; });
+  var subjLine = local.length
+    ? '<div class="tags">' + SUBJ.filter(function(lv){ return counts[lv]; }).map(function(lv){
+        return '<span>' + esc(LVL[lv]) + ' · ' + counts[lv] + '</span>';
+      }).join("") + '</div>'
+    : '';
   var html = '<div class="shead"><h2>نتايج «' + esc(q) + '»</h2>'
-    + '<span>' + (local.length ? local.length + " فيديو" : "مفيش نتايج") + '</span></div>';
-  html += local.length ? grid(local)
-    : '<div class="state"><b>مفيش نتايج هنا</b>جرّبي كلمة تانية من اسم الدرس أو المدرس، أو الصقي لينك يوتيوب فوق.'
+    + '<span>' + (local.length ? local.length + " فيديو" : "مفيش نتايج") + '</span></div>' + subjLine;
+  html += local.length ? grid(local, {showSubj:true})
+    : '<div class="state"><b>مفيش نتايج هنا</b>جرّبي كلمة تانية من اسم الدرس أو الوحدة أو المدرس، أو الصقي لينك يوتيوب فوق.'
+      + '<div class="tags">' + SUBJ.map(function(lv){ return '<span>' + esc(LVL[lv]) + '</span>'; }).join("") + '</div>'
       + '<a class="link" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=' + encodeURIComponent(q) + '">تدويري على يوتيوب</a></div>';
   html += footHTML();
   main.innerHTML = html;
@@ -1242,6 +1287,23 @@ $("#sform").addEventListener("submit", function(e){
     return;
   }
   go("#/search/" + encodeURIComponent(val));
+});
+var liveT = 0;
+$("#q").addEventListener("input", function(){
+  var el = $("#q");
+  var val = (el.value || "").trim();
+  clearTimeout(liveT);
+  if (val.length < 2) return;
+  if (parseId(val)) return;
+  liveT = setTimeout(function(){
+    if (document.activeElement !== el) return;
+    var target = "#/search/" + encodeURIComponent(val);
+    if (location.hash === target) return;
+    try{ history.replaceState(null, "", target); }catch(e){ location.hash = target; return; }
+    render();
+    var n = $("#q");
+    if (n && document.activeElement !== n) n.focus();
+  }, 230);
 });
 $("#themeBtn").addEventListener("click", function(){
   var cur = document.documentElement.getAttribute("data-theme");
