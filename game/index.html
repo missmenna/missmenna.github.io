@@ -297,10 +297,10 @@
   };
 
   var LEVELS = [
-    { id:'city',   theme:'city',   goal:600,  base:15, accel:0.55, cap:29 },
-    { id:'snow',   theme:'snow',   goal:800,  base:16, accel:0.60, cap:32 },
-    { id:'road',   theme:'road',   goal:1000, base:17, accel:0.65, cap:35 },
-    { id:'desert', theme:'desert', goal:1200, base:18, accel:0.70, cap:38 }
+    { id:'city',   theme:'city',   goal:600,  base:20, accel:0.85, cap:34 },
+    { id:'snow',   theme:'snow',   goal:800,  base:21, accel:0.90, cap:36 },
+    { id:'road',   theme:'road',   goal:1000, base:22, accel:0.95, cap:38 },
+    { id:'desert', theme:'desert', goal:1200, base:23, accel:1.00, cap:40 }
   ];
 
   var lvlIndex = 0;
@@ -601,6 +601,7 @@
     player.rot = 0;
     player.vy = 3.4;
     player.air = true;
+    chaserAlpha = 0;
     shake = 1; flash = 0.9;
     sfxCrash();
     var p = project(player.x, Math.max(0.4, player.y), 0.2);
@@ -670,15 +671,16 @@
     var r0 = Math.random();
     var type0 = r0 < 0.34 ? 'low' : (r0 < 0.60 ? 'high' : (r0 < 0.82 ? 'tall' : 'ride'));
     var n = (type0 === 'tall' || type0 === 'ride') ? 1
-          : (Math.random() < Math.min(0.34, 0.06 + elapsed * 0.008) ? 2 : 1);
+          : (Math.random() < Math.min(0.72, 0.34 + elapsed * 0.012) ? 2 : 1);
 
     for (var k = 0; k < n; k++){
       var lane = pool[k];
       var type = k === 0 ? type0 : (Math.random() < 0.5 ? 'low' : 'high');
       var d = (type === 'tall') ? 4.8 + Math.random() * 1.8 : (type === 'ride' ? 4.2 : 0.5);
       obstacles.push({
-        lane: lane, x: laneX(lane), z: z + (k === 1 ? 3.2 : 0),
+        lane: lane, x: laneX(lane), z: z + (k === 1 ? 2.6 : 0),
         type: type, ride: 0, seed: Math.random(),
+        vs: (TH.id === 'road' && (type === 'tall' || type === 'ride')) ? (0.45 + Math.random() * 0.40) : 0,
         w: (type === 'tall' || type === 'ride') ? 0.96 : 0.9,
         d: d,
         y0: type === 'high' ? 0.92 : 0,
@@ -706,7 +708,7 @@
       });
     }
 
-    var gap = 20 + speed * 0.34 + Math.random() * 10;
+    var gap = 13 + speed * 0.22 + Math.random() * 6;
     spawnTimer = gap / speed;
   }
 
@@ -746,7 +748,7 @@
           o.ride -= dt;
           if (o.ride > 0) continue;
         }
-        o.z -= d;
+        o.z -= d * (1 + (o.vs || 0));
         if (o.z < -4){ obstacles.splice(i, 1); continue; }
         if (Math.abs(o.z) < o.d * 0.5 + 0.42){
           if (Math.abs(player.x - o.x) < o.w * 0.5 + 0.28){
@@ -860,9 +862,7 @@
     player.tilt += ((targetX - player.x) * 1.7 - player.tilt) * (1 - Math.exp(-9 * dt));
 
     chase.lunge = (state === 'crash') ? Math.min(1, player.crashT / 0.30) : Math.max(0, chase.lunge - dt * 3);
-    if (state === 'crash') chaserAlpha = Math.max(0, 1 - player.crashT / 0.40);
-    else if (state === 'over' || state === 'complete') chaserAlpha = 0;
-    else chaserAlpha = 1;
+    chaserAlpha = (state === 'play' || state === 'start') ? 1 : 0;
     chase.cx += (player.x * 0.40 - chase.cx) * (1 - Math.exp(-3.0 * dt));
     dogC.cx  += (player.x * 0.30 - dogC.cx)  * (1 - Math.exp(-2.4 * dt));
     if (state === 'play' || state === 'start'){
@@ -899,7 +899,7 @@
 
   function box3(x0, x1, y0, y1, z1, z2, cf, ct, cs){
     if (z2 < 0.5) return;
-    var camX = player.x * 0.5;
+    var camX = 0;
     var A = project(x0, y1, z1), B = project(x1, y1, z1);
     var C = project(x1, y0, z1), D = project(x0, y0, z1);
     var E = project(x0, y1, z2), F = project(x1, y1, z2);
@@ -1708,7 +1708,7 @@
     var C = project(x1, yb, z1), D = project(x0, yb, z1);
     var G = project(x1, yb, z2), Hh = project(x0, yb, z2);
     poly([A, B, F, E], 'rgba(255,255,255,.22)');
-    var camX = player.x * 0.5;
+    var camX = 0;
     if (camX < x0) poly([A, E, Hh, D], 'rgba(0,0,0,.34)');
     else if (camX > x1) poly([B, F, G, C], 'rgba(0,0,0,.34)');
     rrect(A.x, A.y, B.x - A.x, D.y - A.y, Math.max(2, (B.x - A.x) * 0.18));
@@ -1852,7 +1852,7 @@
       var dz = z - CAM_Z;
       if (dz < 0.35) dz = 0.35;
       var s = f / dz;
-      return { x: W * 0.5 + (x - player.x * 0.5) * s, y: horizonY + (CAM_H - y) * s, s: s };
+      return { x: W * 0.5 + x * s, y: horizonY + (CAM_H - y) * s, s: s };
     }
   
     function poly(pts, fill){
@@ -1948,6 +1948,7 @@
   
     function drawDog(){
       var p = project(dogC.cx + dogC.xOff, 0, dogC.z);
+      p.x = Math.max(W * 0.10, Math.min(W * 0.90, p.x));
       var u = 0.52 * p.s;
       if (u < 8) return;
       var ph = dogC.phase;
@@ -2015,6 +2016,7 @@
       var wx = chase.cx + (player.x - chase.cx) * lunge * 0.55 + chase.xOff * (1 - lunge * 0.35);
       var wz = chase.z + lunge * 1.0;
       var p = project(wx, 0, wz);
+      p.x = Math.max(W * 0.13, Math.min(W * 0.87, p.x));
       var u = 0.86 * p.s;
       if (u < 12) return;
       var ph = chase.phase;
@@ -2749,12 +2751,13 @@
     get dist(){ return dist; },
     get goal(){ return LEVELS[lvlIndex].goal; },
     get player(){ return { lane:player.lane, x:player.x, y:player.y, air:player.air, slide:player.slide, rot:player.rot }; },
-    get obstacles(){ return obstacles.map(function(o){ return { type:o.type, lane:o.lane, z:o.z }; }); },
+    get obstacles(){ return obstacles.map(function(o){ return { type:o.type, lane:o.lane, z:o.z, vs:o.vs||0 }; }); },
     start: function(i){ startLevel(i === undefined ? lvlIndex : i); },
     unlockAll: function(){ unlocked = LEVELS.length; setUnlocked(unlocked); paintLevels(); },
     lane: moveLane, jump: jump, slide: slide,
     spawn: function(type, lane, z){
       obstacles.push({ lane:lane, x:laneX(lane), z:z, type:type, ride:0, seed:Math.random(),
+        vs:(TH.id === 'road' && (type === 'tall' || type === 'ride')) ? 0.65 : 0,
         w:(type === 'tall' || type === 'ride') ? 0.96 : 0.9,
         d:(type === 'tall') ? 5 : (type === 'ride' ? 4.2 : 0.5),
         y0: type === 'high' ? 0.92 : 0,
