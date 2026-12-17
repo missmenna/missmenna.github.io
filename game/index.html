@@ -45,6 +45,21 @@
     box-shadow:0 0 10px rgba(255,190,70,.75)}
   #lvlPill{border-color:rgba(255,255,255,.10);font-size:11.5px;opacity:.92}
   #lvlPill i{font-style:normal;opacity:.6;font-size:10.5px}
+  #flyBtn{pointer-events:auto;position:relative;width:38px;height:38px;border-radius:13px;border:1px solid rgba(255,255,255,.16);
+    background:linear-gradient(180deg,rgba(30,18,58,.74),rgba(16,9,32,.64));color:#fff;font-size:17px;
+    display:flex;align-items:center;justify-content:center;backdrop-filter:blur(10px);padding:0}
+  #flyBtn.on{border-color:#7ee6c0;box-shadow:0 0 0 2px rgba(126,230,192,.5);background:linear-gradient(180deg,rgba(30,90,80,.8),rgba(10,40,36,.7))}
+  #flyBtn b{position:absolute;bottom:-5px;left:-5px;background:#ff4f9a;color:#fff;font-size:9px;border-radius:99px;
+    padding:1px 5px;font-weight:800;font-family:inherit}
+  .shopRow{display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:9px 11px;margin-bottom:7px;text-align:right}
+  .shopRow div{display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+  .shopRow strong{font-size:12.5px;font-weight:800}
+  .shopRow small{font-size:10px;opacity:.6;font-weight:600}
+  .buy{border:0;border-radius:11px;padding:8px 12px;font-size:11.5px;font-weight:800;font-family:inherit;
+    background:linear-gradient(180deg,#ffe3a8,#ffc75a);color:#241305;cursor:pointer;white-space:nowrap}
+  .buy.off{background:rgba(255,255,255,.1);color:#fff;opacity:.55}
+  #shopRows{max-height:44vh;overflow-y:auto;margin-bottom:10px}
   #muteBtn{pointer-events:auto;width:38px;height:38px;border-radius:13px;border:1px solid rgba(255,255,255,.16);
     background:linear-gradient(180deg,rgba(30,18,58,.74),rgba(16,9,32,.64));color:#fff;font-size:16px;
     display:flex;align-items:center;justify-content:center;backdrop-filter:blur(10px);padding:0}
@@ -138,6 +153,7 @@
     </div>
     <div class="hudR">
       <div class="pill"><span class="coinDot"></span><span id="coins">0</span></div>
+      <button id="flyBtn" aria-label="طيران">✈️<b id="flyN">١</b></button>
       <button id="muteBtn" aria-label="الصوت">🔊</button>
     </div>
   </div>
@@ -149,6 +165,7 @@
     <div class="worlds" id="worlds"></div>
     <div class="lvlgrid" id="levels"></div>
     <div class="progTxt" id="progTxt">٠ / ٢٠٠ مرحلة</div>
+    <button class="btn ghost" id="shopBtn" style="max-width:430px;margin:0 0 8px">🛍️ المتجر · <span id="bankTxt">٠</span> عملة</button>
     <div class="picker" id="picker"></div>
     <div class="hints">👉 اسحبي يمين/شمال للحارة · ⬆️ فوق للقفز · ⬇️ تحت للانزلاق</div>
     <div class="keys">كيبورد: الأسهم أو WASD — المسافة للقفز</div>
@@ -167,6 +184,15 @@
       </div>
       <button class="btn" id="nextBtn">المرحلة الجاية</button>
       <button class="btn ghost" id="winBackBtn">المراحل</button>
+    </div>
+  </div>
+
+  <div class="screen hide" id="shopScreen">
+    <div class="card">
+      <div class="cap">المتجر</div>
+      <div class="winline">معاك <strong id="shopBank">٠</strong> عملة</div>
+      <div id="shopRows"></div>
+      <button class="btn ghost" id="shopCloseBtn">رجوع</button>
     </div>
   </div>
 
@@ -208,6 +234,7 @@
   var spawnTimer = 1.8, trailT = 0, runPhase = 0;
   var shake = 0, flash = 0;
   var magnetT = 0, shieldT = 0, invulnT = 0;
+  var flyT = 0, flyCoinT = 0, flyLeft = 1, flyCharge = 0, FLY_MAX = 2, FLY_RECHARGE = 14;
   var catchT = 0;
   var chaserAlpha = 1;
 
@@ -351,9 +378,25 @@
   function getBest(id){ return parseInt(read('runner.best.' + id, '0'), 10) || 0; }
   function setBest(id, v){ if (v > getBest(id)) store('runner.best.' + id, String(Math.floor(v))); }
 
+  /* ================= coin bank & shop ================= */
+  var SPEED_PRICES = [40, 80, 140, 220, 320];
+  var CHAR_PRICES = { salma:120, nour:250, lola:400 };
+  function getBank(){ return parseInt(read('runner.bank', '0'), 10) || 0; }
+  function setBank(v){ store('runner.bank', String(Math.max(0, Math.floor(v)))); }
+  function getSpeedLv(){ return Math.max(0, Math.min(SPEED_PRICES.length, parseInt(read('runner.speedLv', '0'), 10) || 0)); }
+  function speedMult(){ return 1 + 0.05 * getSpeedLv(); }
+  function getShieldOwned(){ return read('runner.shieldOwned', '0') === '1'; }
+  function getOwnedChars(){
+    var arr = read('runner.chars', 'menna').split(',');
+    if (arr.indexOf('menna') < 0) arr.push('menna');
+    return arr;
+  }
+  function ownChar(id){ var a = getOwnedChars(); if (a.indexOf(id) < 0){ a.push(id); store('runner.chars', a.join(',')); } }
+
   function loadChar(){
     var id = read('instinct.runner.char', null);
     for (var i = 0; i < CHARS.length; i++) if (CHARS[i].id === id) CH = CHARS[i];
+    if (getOwnedChars().indexOf(CH.id) < 0) CH = CHARS[0];
   }
   function saveChar(){ store('instinct.runner.char', CH.id); }
 
@@ -471,6 +514,8 @@
   var elWinLine = document.getElementById('winLine');
   var elWinUnlock = document.getElementById('winUnlock');
   var elLevels = document.getElementById('levels');
+  var elShop = document.getElementById('shopScreen');
+  var elFlyN = document.getElementById('flyN');
 
   /* ================= level select ================= */
   function themePreview(t){
@@ -588,6 +633,60 @@
     if (st) st.textContent = arNum(doneCount) + ' / ' + arNum(total) + ' مرحلة';
   }
 
+  function renderShop(){
+    var box = document.getElementById('shopRows');
+    if (!box) return;
+    var bank = getBank();
+    var sb = document.getElementById('shopBank'); if (sb) sb.textContent = arNum(bank);
+    var bt = document.getElementById('bankTxt'); if (bt) bt.textContent = arNum(bank);
+    var sl = getSpeedLv(), html = '';
+    html += '<div class="shopRow"><div><strong>سرعة زيادة</strong><small>' +
+      (sl >= SPEED_PRICES.length ? 'وصلتي لأقصى سرعة' : 'مستوى ' + arNum(sl) + ' من ' + arNum(SPEED_PRICES.length) + ' · +٥٪ سرعة كل مرة') +
+      '</small></div>' + (sl >= SPEED_PRICES.length ? '<span class="buy off">خلص</span>' :
+      '<button class="buy' + (bank < SPEED_PRICES[sl] ? ' off' : '') + '" data-buy="speed">' + arNum(SPEED_PRICES[sl]) + ' 🪙</button>') + '</div>';
+    var sh = getShieldOwned();
+    html += '<div class="shopRow"><div><strong>درع البداية</strong><small>بتحمي من أول خبطة في كل جولة</small></div>' +
+      (sh ? '<span class="buy off">معاك</span>' : '<button class="buy' + (bank < 150 ? ' off' : '') + '" data-buy="shield">' + arNum(150) + ' 🪙</button>') + '</div>';
+    var owned = getOwnedChars();
+    for (var i = 0; i < CHARS.length; i++){
+      var cc2 = CHARS[i], pr = CHAR_PRICES[cc2.id];
+      if (!pr) continue;
+      var has = owned.indexOf(cc2.id) >= 0;
+      html += '<div class="shopRow"><div><strong>شخصية ' + cc2.name + '</strong><small>' + (has ? 'مفتوحة' : 'شكل ولون جديد') + '</small></div>' +
+        (has ? '<span class="buy off">مفتوحة</span>' : '<button class="buy' + (bank < pr ? ' off' : '') + '" data-buy="char:' + cc2.id + '">' + arNum(pr) + ' 🪙</button>') + '</div>';
+    }
+    box.innerHTML = html;
+    var btns = box.querySelectorAll('button[data-buy]');
+    for (var b = 0; b < btns.length; b++){
+      btns[b].addEventListener('click', function(e){
+        e.stopPropagation();
+        buyItem(this.getAttribute('data-buy'));
+      });
+    }
+  }
+
+  function buyItem(key){
+    var bank = getBank();
+    if (key === 'speed'){
+      var sl = getSpeedLv();
+      if (sl >= SPEED_PRICES.length || bank < SPEED_PRICES[sl]){ sfxCrash(); return; }
+      setBank(bank - SPEED_PRICES[sl]); store('runner.speedLv', String(sl + 1));
+    } else if (key === 'shield'){
+      if (getShieldOwned() || bank < 150){ sfxCrash(); return; }
+      setBank(bank - 150); store('runner.shieldOwned', '1');
+    } else if (key.indexOf('char:') === 0){
+      var id = key.slice(5), p = CHAR_PRICES[id];
+      if (!p || getOwnedChars().indexOf(id) >= 0 || bank < p){ sfxCrash(); return; }
+      setBank(bank - p); ownChar(id);
+    } else return;
+    sfxPower();
+    renderShop();
+    buildPicker();
+  }
+
+  function openShop(){ renderShop(); elShop.classList.remove('hide'); elStart.classList.add('hide'); sfxTap(); }
+  function closeShop(){ elShop.classList.add('hide'); elStart.classList.remove('hide'); renderShop(); sfxTap(); }
+
   function selectLevel(i){
     if (i + 1 > unlocked || i < 0 || i >= LEVELS.length) return;
     lvlIndex = i;
@@ -613,6 +712,10 @@
     score = 0; coins = 0; newRecord = false;
     obstacles = []; coinList = []; sparks = []; dust = []; pickups = []; pops = [];
     magnetT = 0; shieldT = 0; invulnT = 0;
+    flyT = 0; flyCoinT = 0; flyLeft = 1; flyCharge = 0;
+    if (elFlyN) elFlyN.textContent = arNum(flyLeft);
+    var fb0 = document.getElementById('flyBtn'); if (fb0) fb0.classList.remove('on');
+    if (getShieldOwned()) shieldT = 6;
     player.lane = 1; player.x = 0; player.y = 0; player.vy = 0;
     player.air = false; player.slide = 0; player.tilt = 0; player.blink = 0;
     player.rot = 0; player.crashT = 0;
@@ -656,6 +759,7 @@
     newRecord = score > hi;
     if (newRecord){ hi = Math.floor(score); setHi(hi); }
     setBest(LEVELS[lvlIndex].id, score);
+    setBank(getBank() + coins);
     elFinal.textContent = String(Math.floor(score));
     elFinalCoins.textContent = String(coins);
     elFinalHi.textContent = String(hi);
@@ -670,6 +774,7 @@
     sfxWin();
     if (score > hi){ hi = Math.floor(score); setHi(hi); }
     setBest(LEVELS[lvlIndex].id, score);
+    setBank(getBank() + coins);
     var gained = false;
     setDone(LEVELS[lvlIndex].id);
     if (lvlIndex + 1 >= unlocked && lvlIndex + 1 < LEVELS.length){
@@ -699,6 +804,17 @@
     elStart.classList.remove('hide');
     paintLevels();
     selectLevel(Math.min(lvlIndex, unlocked - 1));
+  }
+
+  function doFly(){
+    if (state !== 'play' || flyLeft <= 0 || flyT > 0) return;
+    flyLeft--; flyT = 3.6; flyCoinT = 0.18;
+    for (var k = 0; k < 10; k++){
+      coinList.push({ x: laneX(player.lane), y: 2.45, z: 12 + k * 4.2, ph: Math.random() * 6.28 });
+    }
+    if (elFlyN) elFlyN.textContent = arNum(flyLeft);
+    var fb = document.getElementById('flyBtn'); if (fb) fb.classList.add('on');
+    sfxPower();
   }
 
   /* ================= spawning ================= */
@@ -764,11 +880,35 @@
 
     if (state === 'play'){
       elapsed += dt;
-      speed = Math.min(L.cap, L.base + elapsed * L.accel);
+      speed = Math.min(L.cap, L.base + elapsed * L.accel) * speedMult();
       var d = speed * dt;
       dist += d; scroll += d;
       score += d * 0.9;
       runPhase += dt * (5 + speed * 0.40);
+
+      if (flyT > 0){
+        flyT -= dt;
+        player.y += (2.45 - player.y) * Math.min(1, dt * 7);
+        player.vy = 0; player.air = true;
+        flyCoinT -= dt;
+        if (flyCoinT <= 0){
+          flyCoinT = 0.34;
+          coinList.push({ x: laneX(player.lane), y: 2.45, z: 34, ph: Math.random() * 6.28 });
+        }
+        if (flyT <= 0){
+          var fb1 = document.getElementById('flyBtn'); if (fb1) fb1.classList.remove('on');
+          player.vy = -0.5;
+        }
+      }
+
+      if (flyLeft < FLY_MAX){
+        flyCharge += dt;
+        if (flyCharge >= FLY_RECHARGE){
+          flyCharge = 0; flyLeft++;
+          if (elFlyN) elFlyN.textContent = arNum(flyLeft);
+          sfxCoin();
+        }
+      } else flyCharge = 0;
 
       if (magnetT > 0) magnetT = Math.max(0, magnetT - dt);
       if (shieldT > 0) shieldT = Math.max(0, shieldT - dt);
@@ -806,6 +946,7 @@
                 player.y = o.y1; player.vy = 0; player.air = false; clear = true;
               }
             }
+            if (flyT > 0 && player.y > 2.0) clear = true;
             if (!clear && invulnT <= 0){
               if (shieldT > 0){
                 shieldT = 0; invulnT = 1.1; shake = 0.5; flash = 0.45;
@@ -859,6 +1000,9 @@
         }
       }
 
+      if (flyT > 0){
+        /* flying: altitude held, no gravity */
+      } else {
       if (!player.air && player.y > support + 0.03) player.air = true;
       if (player.air || player.y > support){
         player.vy -= GRAV * dt;
@@ -868,6 +1012,7 @@
         }
       } else if (player.y < support){
         player.y = support; player.vy = 0;
+      }
       }
       if (player.slide > 0){
         player.slide -= dt;
@@ -2583,10 +2728,11 @@
           drawAvatar(cv.getContext('2d'), 100, 124, c);
           d.appendChild(cv);
           var sp = document.createElement('span');
-          sp.textContent = c.name;
+          sp.textContent = (getOwnedChars().indexOf(c.id) < 0) ? ('🔒' + arNum(CHAR_PRICES[c.id])) : c.name;
           d.appendChild(sp);
           d.addEventListener('click', function(e){
             e.stopPropagation();
+            if (getOwnedChars().indexOf(c.id) < 0){ openShop(); return; }
             CH = c; saveChar();
             var kids = box.children;
             for (var k = 0; k < kids.length; k++) kids[k].classList.remove('sel');
@@ -2731,6 +2877,7 @@
     }
     else if (k === 'ArrowDown' || k === 's' || k === 'S'){ slide(); e.preventDefault(); }
     else if (k === 'Enter'){ if (state !== 'play') startLevel(lvlIndex); }
+    else if (k === 'f' || k === 'F'){ doFly(); e.preventDefault(); }
   }, { passive: false });
 
   document.getElementById('startBtn').addEventListener('click', function(e){
@@ -2749,6 +2896,15 @@
   });
   document.getElementById('winBackBtn').addEventListener('click', function(e){
     e.stopPropagation(); showStart();
+  });
+  document.getElementById('flyBtn').addEventListener('click', function(e){
+    e.stopPropagation(); doFly();
+  });
+  document.getElementById('shopBtn').addEventListener('click', function(e){
+    e.stopPropagation(); openShop();
+  });
+  document.getElementById('shopCloseBtn').addEventListener('click', function(e){
+    e.stopPropagation(); closeShop();
   });
   document.getElementById('muteBtn').addEventListener('click', function(e){
     e.stopPropagation();
@@ -2771,6 +2927,7 @@
   buildLevelGrid();
   buildPicker();
   selectLevel(Math.min(unlocked - 1, LEVELS.length - 1));
+  renderShop();
   showStart();
 
   requestAnimationFrame(function(now){
@@ -2812,6 +2969,11 @@
     clearWorld: function(){ obstacles.length = 0; coinList.length = 0; pickups.length = 0; },
     setDist: function(v){ dist = v; },
     theme: function(){ return TH.id; },
+    get bank(){ return getBank(); },
+    get flyLeft(){ return flyLeft; },
+    get flyT(){ return flyT; },
+    get speedLv(){ return getSpeedLv(); },
+    fly: doFly, shop: openShop, buy: buyItem, addBank: function(n){ setBank(getBank() + n); renderShop(); },
     win: function(){ winLevel(); }
   };
 })();
@@ -2820,7 +2982,7 @@
 /* ---------- PWA: offline ---------- */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js?v=7', { scope: './' }).then(function (reg) {
+    navigator.serviceWorker.register('sw.js?v=8', { scope: './' }).then(function (reg) {
       window.__swReady = true;
       reg.addEventListener('updatefound', function () {
         var w = reg.installing;
