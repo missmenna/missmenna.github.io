@@ -609,7 +609,7 @@ function renderSidebar(active){
     + '<button type="button" id="newPlSide" style="color:var(--brand)">+ قايمة جديدة</button>'
     + '</div>';
   var nb = $("#newPlSide");
-  if (nb) nb.addEventListener("click", function(){ openSheet("new"); });
+  if (nb) nb.addEventListener("click", function(){ openSheet(null); });
 }
 
 /* ---- الشريط السفلي ---- */
@@ -701,7 +701,9 @@ function viewSaved(){
 function viewPls(){
   var pls = getPls();
   var main = $("#main");
-  main.innerHTML = secHead("قوايم التشغيل", pls.length ? pls.length + " قايمة" : "")
+  main.innerHTML = '<div class="shead"><h2>قوايم التشغيل</h2>'
+    + (pls.length ? '<span>' + pls.length + ' قايمة</span>' : '')
+    + '<button class="more" type="button" id="plsNew">+ قايمة جديدة</button></div>'
     + (pls.length ? '<div class="rows">' + pls.map(function(p){
         var first = p.items[0];
         return '<a class="row" href="#/pl/' + p.id + '">'
@@ -713,6 +715,7 @@ function viewPls(){
       : '<div class="state"><b>مفيش قوايم لسه</b>اعملي قايمة من أي فيديو: «حفظ» ← «قايمة جديدة».<div class="tags"><span>على تليفونك بس</span></div></div>')
     + footHTML();
   hydrate(main);
+  var pn = $("#plsNew"); if (pn) pn.addEventListener("click", function(){ openSheet(null); });
   renderSidebar("pls"); renderBnav("pls");
   window.scrollTo(0, 0);
 }
@@ -1044,7 +1047,7 @@ document.addEventListener("click", function(e){
   var dp = e.target.closest("[data-delpl]");
   if (dp){
     e.preventDefault();
-    delPl(dp.dataset.delp);
+    delPl(dp.getAttribute("data-delpl"));
     toast("القايمة اتمسحت");
     go("#/pls");
     return;
