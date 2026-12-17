@@ -796,7 +796,9 @@
     elWinLine.textContent = 'خلصتي ' + levelLabel(lvlIndex) + ' — ' + arNum(LEVELS[lvlIndex].goal) + ' متر';
     elWinUnlock.classList.toggle('hide', !gained);
     if (gained) elWinUnlock.textContent = '🔓 اتفتحت ' + levelLabel(lvlIndex + 1);
-    document.getElementById('nextBtn').textContent = (lvlIndex + 1 < LEVELS.length) ? 'المرحلة الجاية' : 'المراحل';
+    var nb = document.getElementById('nextBtn');
+    nb.textContent = 'المرحلة الجاية';
+    nb.style.display = (lvlIndex + 1 < LEVELS.length) ? '' : 'none';
     paintLevels();
     document.body.classList.remove('playing');
     elWin.classList.remove('hide');
@@ -3011,7 +3013,7 @@
 /* ---------- PWA: offline ---------- */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js?v=9', { scope: './' }).then(function (reg) {
+    navigator.serviceWorker.register('sw.js?v=10', { scope: './' }).then(function (reg) {
       window.__swReady = true;
       reg.addEventListener('updatefound', function () {
         var w = reg.installing;
