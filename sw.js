@@ -1,10 +1,11 @@
 /* Offline shell and thumbnail cache for the videos page. Bump VERSION when its shell changes. */
-const VERSION = 'videos-pwa-v2';
+const VERSION = 'videos-pwa-v3';
 const CACHE_NAME = 'em-videos-' + VERSION;
 const PAGE_URL = new URL('/videos.html', self.location.origin).href;
 const ASSET_URLS = [
   PAGE_URL,
   new URL('/videos-manifest.json', self.location.origin).href,
+  new URL('/videos-catalog.json', self.location.origin).href,
   new URL('/videos-icon-192.png', self.location.origin).href,
   new URL('/videos-icon-512.png', self.location.origin).href,
   new URL('/videos-icon-maskable-512.png', self.location.origin).href,
@@ -19,7 +20,10 @@ async function cacheResponse(cache, key, request) {
 }
 
 async function cacheCatalogThumbnails(cache, html) {
-  const ids = Array.from(new Set(Array.from(html.matchAll(/"id":"([A-Za-z0-9_-]{11})"/g), function (m) { return m[1]; })));
+  let catalogText = "";
+  try { catalogText = await (await fetch(new URL("/videos-catalog.json", self.location.origin))).text(); } catch (error) {}
+  const sourceText = html + catalogText;
+  const ids = Array.from(new Set(Array.from(sourceText.matchAll(/"id":"([A-Za-z0-9_-]{11})"/g), function (m) { return m[1]; })));
   const urls = ids.map(function (id) { return 'https://i.ytimg.com/vi/' + id + '/default.jpg'; });
   for (let i = 0; i < urls.length; i += 4) {
     await Promise.all(urls.slice(i, i + 4).map(async function (url) {

@@ -1,17 +1,21 @@
 {
   "id": "/videos.html",
-  "name": "العماد — فيديوهات",
-  "short_name": "العماد",
-  "description": "مكتبة فيديوهات الرياضيات وفيديوهات عادية للمشاهدة والتعلّم.",
+  "name": "مكتبة منة — فيديوهات",
+  "short_name": "مكتبة منة",
+  "description": "مكتبة منة للفيديوهات: دروس رياضيات، ترفيه، ودورات إنجليزية.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "/videos.html",
   "scope": "/videos.html",
   "display": "standalone",
-  "display_override": ["standalone"],
-  "background_color": "#0b0714",
-  "theme_color": "#0b0714",
-  "categories": ["education"],
+  "display_override": [
+    "standalone"
+  ],
+  "background_color": "#FBFEFA",
+  "theme_color": "#23865A",
+  "categories": [
+    "education"
+  ],
   "icons": [
     {
       "src": "/videos-icon-192.png",

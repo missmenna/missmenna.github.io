@@ -1,0 +1,179 @@
+{
+  "entertainment": [
+    {
+      "id": "trqKyfp-mGk",
+      "t": "Haul vlog للسيارة وغرفتي",
+      "c": "Jojo Abdul Latif",
+      "pd": "2026-12-11",
+      "d": "13:31",
+      "tags": [
+        "ترفيه",
+        "جوجو",
+        "jojo"
+      ],
+      "pt": "13:31"
+    },
+    {
+      "id": "cgSRKxfsuik",
+      "t": "مفيش وقت للملل اليومين دول",
+      "c": "Sara Edris",
+      "pd": "2026-12-11",
+      "d": "20:55",
+      "tags": [
+        "ترفيه",
+        "سارة",
+        "sara"
+      ],
+      "pt": "20:55"
+    },
+    {
+      "id": "zJ-OGmA837M",
+      "t": "دا انا كنت عيل من يومين",
+      "c": "Elbobo / Habiba",
+      "pd": "2026-12-11",
+      "d": "21:49",
+      "tags": [
+        "ترفيه",
+        "حبيبة",
+        "elbobo"
+      ],
+      "pt": "21:49"
+    },
+    {
+      "id": "9OjfPSzUamg",
+      "t": "يوميات بنت بتحاول تبدأ حياتي من الصفر في القاهرة",
+      "c": "Kholoud Yousry",
+      "pd": "2026-12-11",
+      "d": "15:42",
+      "tags": [
+        "ترفيه",
+        "خلود",
+        "kholoud"
+      ],
+      "pt": "15:42"
+    },
+    {
+      "id": "kNkf3ps1lSE",
+      "t": "ليش وقفت جامعة؟ وكيف عم عيش هالمرحلة؟ | VLOG",
+      "c": "Marria",
+      "pd": "2026-12-15",
+      "d": "27:15",
+      "tags": [
+        "ترفيه",
+        "ماريا",
+        "marria"
+      ],
+      "pt": "00:00"
+    },
+    {
+      "id": "rQf6Rj5-guc",
+      "t": "الصف الأول بكالوريا_مراجعة الدرس الخامس والسادس فرع حساب المثلثات _عام وأزهر |رياضيات",
+      "c": "مستر لطفي زهران",
+      "pd": "2026-12-16",
+      "d": "31:09",
+      "tags": [
+        "ترفيه",
+        "لطفي",
+        "lotfy"
+      ],
+      "pt": "00:00"
+    }
+  ],
+  "secondary": [
+    {
+      "id": "vQomP0cxAwM",
+      "t": "الصف الثاني الثانوي_مراجعة الدرس الأول والثاني _فرع التفاضل _نظام قديم |رياضيات",
+      "c": "مستر لطفي زهران",
+      "pd": "2026-12-15",
+      "d": "37:20",
+      "lvl": "h",
+      "tags": [
+        "ثانوي",
+        "لطفي",
+        "تفاضل",
+        "رياضيات"
+      ]
+    }
+  ],
+  "gulf": {
+    "9": {
+      "label": "قطر · الصف التاسع",
+      "items": []
+    },
+    "5": {
+      "label": "قطر · الصف الخامس",
+      "items": []
+    }
+  },
+  "english": [
+    {
+      "level": "A1",
+      "title": "Easy English: 10 Easy English Words",
+      "provider": "BBC Learning English",
+      "url": "https://www.youtube.com/playlist?list=PLcetZ6gSk96_v8DuzMpodqeUzAj2JkbHE",
+      "description": "مفردات سهلة للمبتدئين؛ BBC لا يحدد تصنيف CEFR رسميًا لهذه السلسلة.",
+      "terms": [
+        "beginner",
+        "مبتدئ",
+        "مفردات",
+        "vocabulary"
+      ]
+    },
+    {
+      "level": "A2",
+      "title": "Starting Out",
+      "provider": "British Council LearnEnglish",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/general/video-series/starting-out",
+      "description": "سلسلة فيديو بمستوى A1–A2 مع أنشطة تعليمية.",
+      "terms": [
+        "a1",
+        "a2",
+        "beginner",
+        "مبتدئ",
+        "محادثة",
+        "conversation"
+      ]
+    },
+    {
+      "level": "B1",
+      "title": "Word on the Street",
+      "provider": "British Council LearnEnglish",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/general/video-series/word-street",
+      "description": "سلسلة فيديو بمستوى B1–B2 مع أنشطة تعليمية.",
+      "terms": [
+        "b1",
+        "b2",
+        "intermediate",
+        "متوسط",
+        "محادثة"
+      ]
+    },
+    {
+      "level": "B2",
+      "title": "You're Hired",
+      "provider": "British Council LearnEnglish",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/business/youre-hired",
+      "description": "سلسلة إنجليزية للأعمال بمستوى B1–B2.",
+      "terms": [
+        "b1",
+        "b2",
+        "business",
+        "عمل",
+        "interview"
+      ]
+    },
+    {
+      "level": "B2",
+      "title": "6 Minute English",
+      "provider": "BBC Learning English",
+      "url": "https://www.bbc.co.uk/learningenglish/features/6-minute-english",
+      "description": "حلقات مدتها 6 دقائق، يصفها المصدر بأنها للمستوى المتوسط.",
+      "terms": [
+        "intermediate",
+        "متوسط",
+        "listening",
+        "استماع"
+      ]
+    }
+  ]
+}
