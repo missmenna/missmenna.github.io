@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#6C4AB6">
+<link rel="manifest" href="/videos-manifest.json">
+<link rel="apple-touch-icon" href="/videos-apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/videos-icon-192.png">
 <meta name="description" content="مكتبة فيديوهات رياضيات وفيديوهات عادية، من غير شورتس ولا أغاني ولا تعليقات.">
 <title>العماد — فيديوهات</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -97,6 +100,10 @@ svg{display:block}
 .sbtn:hover{filter:brightness(1.07)}
 .sbtn:active{transform:scale(.97)}
 
+/* ---------- offline notice ---------- */
+.offline-note{padding:8px 12px;background:var(--brand-soft);color:var(--brand-ink);border-bottom:1px solid var(--line);font-size:12px;font-weight:600;text-align:center;line-height:1.5}
+.offline-note[hidden]{display:none}
+
 /* ---------- chips ---------- */
 .chips{
   display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
@@ -152,6 +159,9 @@ main{display:block;min-width:0;padding:0 0 24px}
   background:rgba(10,8,16,.82);color:#fff;font-size:10.5px;font-weight:600;
   padding:1px 7px;border-radius:5px
 }
+.thumb .watch-progress-label,.row .watch-progress-label{position:absolute;inset-block-end:12px;inset-inline-start:6px;z-index:2;max-width:calc(100% - 44px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:rgba(10,8,16,.84);color:#fff;font-size:9px;font-weight:600;padding:1px 5px;border-radius:4px}
+.thumb .watch-progress,.row .watch-progress{position:absolute;inset-inline:6px;inset-block-end:2px;z-index:2;height:3px;border-radius:999px;background:rgba(255,255,255,.42);overflow:hidden}
+.thumb .watch-progress span,.row .watch-progress span{display:block;height:100%;background:var(--brand-2);border-radius:inherit}
 .cbody{padding:8px 2px 0;min-width:0}
 .ct{
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
@@ -375,6 +385,7 @@ html[data-energy-saver="on"] .thumb img,html[data-energy-saver="on"] .row .rt im
     <span class="avatar" aria-hidden="true">م</span>
   </div>
 </header>
+<div class="offline-note" id="offlineNotice" role="status" hidden>المكتبة والبحث شغالين أوفلاين، لكن تشغيل الفيديو نفسه محتاج إنترنت.</div>
 <div class="shell">
   <aside class="sidebar" id="sidebar"></aside>
   <main id="main"></main>
@@ -455,7 +466,7 @@ function norm(s){
 }
 
 /* ---- التخزين على الجهاز ---- */
-var K = {theme:"em.v1.theme", energy:"em.v1.energy", saved:"em.v1.saved", pls:"em.v1.playlists"};
+var K = {theme:"em.v1.theme", energy:"em.v1.energy", saved:"em.v1.saved", pls:"em.v1.playlists", watch:"em.v1.watch"};
 function energyOn(){ try{ return localStorage.getItem(K.energy) === "on"; }catch(e){ return false; } }
 function readJSON(k, def){
   try{ var s = localStorage.getItem(k); return s ? JSON.parse(s) : def; }catch(e){ return def; }
@@ -499,6 +510,48 @@ function removeFromPl(plId, vid){
   p.items = p.items.filter(function(x){ return x.id !== vid; });
   setPls(a);
 }
+function getWatchProgressMap(){
+  var m = readJSON(K.watch, {});
+  return m && typeof m === "object" && !Array.isArray(m) ? m : {};
+}
+function getWatchProgress(id){
+  var p = getWatchProgressMap()[id];
+  if (!p || !isFinite(Number(p.seconds)) || !isFinite(Number(p.duration)) || Number(p.duration) <= 0 || Number(p.seconds) < 3) return null;
+  if (Number(p.duration) - Number(p.seconds) <= 15) return null;
+  return p;
+}
+function clearWatchProgress(id){
+  var m = getWatchProgressMap();
+  delete m[id];
+  writeJSON(K.watch, m);
+}
+function saveWatchProgress(id, seconds, duration){
+  seconds = Number(seconds); duration = Number(duration);
+  if (!id || !isFinite(seconds) || !isFinite(duration) || duration <= 0) return;
+  if (duration - seconds <= 15){ clearWatchProgress(id); return; }
+  if (seconds < 3) return;
+  var m = getWatchProgressMap();
+  m[id] = {seconds:Math.floor(seconds), duration:Math.floor(duration), updatedAt:Date.now()};
+  writeJSON(K.watch, m);
+}
+function progressTime(sec){
+  sec = Math.max(0, Math.floor(Number(sec) || 0));
+  var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  var t = h ? h + ":" + String(m).padStart(2,"0") + ":" + String(s).padStart(2,"0") : m + ":" + String(s).padStart(2,"0");
+  return t.replace(/\d/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[Number(d)]; });
+}
+function progressOverlay(id){
+  var p = getWatchProgress(id);
+  if (!p) return "";
+  var percent = Math.max(0, Math.min(100, Number(p.seconds) / Number(p.duration) * 100));
+  return '<span class="watch-progress-label">وقفت عند ' + progressTime(p.seconds) + '</span>'
+    + '<span class="watch-progress" aria-hidden="true"><span style="width:' + percent.toFixed(1) + '%"></span></span>';
+}
+function continueWatching(items){
+  var map = getWatchProgressMap();
+  return items.filter(function(v){ return !!getWatchProgress(v.id); })
+    .sort(function(a,b){ return (Number(map[b.id].updatedAt)||0) - (Number(map[a.id].updatedAt)||0); });
+}
 
 /* ---- أيقونات ---- */
 var I = {
@@ -529,6 +582,7 @@ function cardHTML(v, opt){
     + '<a class="thumb" href="#/watch/' + v.id + '" aria-label="' + esc(v.t) + '">'
     +   rm
     +   '<img loading="lazy" decoding="async" src="' + thumb(v.id) + '" alt="" onload="this.classList.add(\'in\')" onerror="this.style.visibility=\'hidden\'">'
+    +   progressOverlay(v.id)
     +   (v.d ? '<span class="dur">' + esc(v.d) + '</span>' : '')
     +   badge
     + '</a>'
@@ -550,6 +604,7 @@ function rowHTML(v, opt){
   var rm = opt.removable ? '<button class="rm" data-rm="' + esc(v.id) + '" aria-label="شيل الفيديو">×</button>' : '';
   return '<a class="row" href="#/watch/' + v.id + '">'
     + '<span class="rt"><img loading="lazy" decoding="async" src="' + thumb(v.id) + '" alt="" onload="this.classList.add(\'in\')" onerror="this.style.visibility=\'hidden\'">'
+    + progressOverlay(v.id)
     + (v.d ? '<span class="dur">' + esc(v.d) + '</span>' : '') + rm + '</span>'
     + '<span class="rmeta"><span class="rtitle">' + esc(v.t || "فيديو") + '</span>'
     + '<span class="rsub">' + esc(sub.join(" · ")) + '</span></span>'
@@ -668,7 +723,7 @@ function chipsHTML(active){
 function footHTML(){
   return '<footer class="foot"><b>العماد × الرياضيات</b><br>'
     + 'الفيديوهات بتشتغل بمشغل يوتيوب الرسمي. الإعلانات واقتراحات آخر الفيديو بتيجي من يوتيوب نفسه ومش بتتشال من هنا.<br>'
-    + 'مفيش شورتس ولا أغاني ولا تعليقات في الصفحة. المشاهدات والتواريخ زي ما يوتيوب قالها وقت بناء الصفحة.'
+    + 'الفيديو نفسه محتاج إنترنت للتشغيل. مفيش شورتس ولا أغاني ولا تعليقات في الصفحة. المشاهدات والتواريخ زي ما يوتيوب قالها وقت بناء الصفحة.'
     + '</footer>';
 }
 function secHead(title, count, moreHref, moreLabel){
@@ -682,6 +737,11 @@ function secHead(title, count, moreHref, moreLabel){
 function viewHome(){
   var main = $("#main");
   var html = chipsHTML("all");
+  var continuing = continueWatching(ALL_VIDEOS);
+  if (continuing.length){
+    html += secHead("كمّلي مشاهدة", continuing.length + " فيديو");
+    html += grid(continuing.slice(0, 4));
+  }
   var saved = getSaved();
   if (saved.length){
     html += secHead("محفوظ للمشاهدة لاحقًا", saved.length + " فيديو", "#/saved");
@@ -780,9 +840,57 @@ function viewPl(id){
   window.scrollTo(0, 0);
 }
 
+/* ---- حفظ موضع المشاهدة على الجهاز ---- */
+var watchId = null, progressPlayerId = null, progressPlayer = null, progressTimer = 0, youtubeApiPromise = null;
+function saveCurrentWatchProgress(){
+  if (!progressPlayer || !progressPlayerId) return;
+  try{ saveWatchProgress(progressPlayerId, progressPlayer.getCurrentTime(), progressPlayer.getDuration()); }catch(e){}
+}
+function stopWatchProgress(){
+  saveCurrentWatchProgress();
+  clearInterval(progressTimer);
+  progressTimer = 0;
+  progressPlayer = null;
+  progressPlayerId = null;
+}
+function loadYouTubeApi(done){
+  if (window.YT && window.YT.Player){ done(); return; }
+  if (!youtubeApiPromise){
+    youtubeApiPromise = new Promise(function(resolve){
+      var previous = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = function(){
+        if (typeof previous === "function") previous();
+        resolve();
+      };
+      var script = document.createElement("script");
+      script.src = "https://www.youtube.com/iframe_api";
+      script.async = true;
+      script.onerror = function(){ resolve(); };
+      document.head.appendChild(script);
+    });
+  }
+  youtubeApiPromise.then(function(){ if (window.YT && window.YT.Player) done(); });
+}
+function startWatchProgress(id, resumeAt){
+  progressPlayerId = id;
+  loadYouTubeApi(function(){
+    if (watchId !== id || !$("#ytPlayer")) return;
+    try{
+      progressPlayer = new window.YT.Player("ytPlayer", {events:{
+        onReady:function(){
+          if (resumeAt > 3){ try{ progressPlayer.seekTo(resumeAt, true); }catch(e){} toast("كمّلي من " + progressTime(resumeAt)); }
+          clearInterval(progressTimer);
+          progressTimer = setInterval(saveCurrentWatchProgress, 5000);
+        },
+        onStateChange:function(e){ if (e.data === 0) clearWatchProgress(id); }
+      }});
+    }catch(e){}
+  });
+}
+
 /* ---- صفحة المشاهدة ---- */
-var watchId = null;
 function viewWatch(id){
+  stopWatchProgress();
   watchId = id;
   var v = BYID[id] || {id:id, t:"", c:"", d:"", desc:"", pd:"", v:0, lvl:""};
   var main = $("#main");
@@ -791,6 +899,8 @@ function viewWatch(id){
   var vw = fmtViews(v.v); if (vw) stats.push(vw);
   var ag = ago(v.pd); if (ag) stats.push(ag);
   if (v.d) stats.push("المدة " + v.d);
+  var savedProgress = getWatchProgress(id);
+  var resumeAt = savedProgress ? Number(savedProgress.seconds) : 0;
 
   var up = ALL_VIDEOS.filter(function(x){ return x.id !== id; });
   var same = v.topic ? up.filter(function(x){ return x.topic === v.topic; }) : (v.lvl ? up.filter(function(x){ return x.lvl === v.lvl; }) : []);
@@ -799,8 +909,8 @@ function viewWatch(id){
 
   main.innerHTML = '<div class="watch">'
     + '<div class="wmain">'
-    +   '<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/' + id
-    +     '?autoplay=1&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3" title="' + esc(v.t || "مشغل الفيديو")
+    +   '<div class="player"><iframe id="ytPlayer" src="https://www.youtube-nocookie.com/embed/' + id
+    +     '?autoplay=1&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&enablejsapi=1&origin=' + encodeURIComponent(location.origin) + (resumeAt > 3 ? '&start=' + resumeAt : '') + '" title="' + esc(v.t || "مشغل الفيديو")
     +     '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="eager"></iframe></div>'
     +   '<div class="wpad">'
     +     '<h1 class="wtitle" id="wtitle">' + esc(v.t || "فيديو من يوتيوب") + '</h1>'
@@ -826,6 +936,7 @@ function viewWatch(id){
     + '</div>' + footHTML();
 
   hydrate(main);
+  startWatchProgress(id, resumeAt);
   renderSidebar(""); renderBnav("");
   window.scrollTo(0, 0);
 
@@ -1125,7 +1236,16 @@ $("#energyBtn").addEventListener("click", function(){
   applyEnergy();
   toast(energyOn() ? "وضع توفير الطاقة شغال" : "وضع توفير الطاقة متوقف");
 });
-window.addEventListener("hashchange", render);
+function updateNetworkNotice(){
+  var note = $("#offlineNotice");
+  if (note) note.hidden = navigator.onLine !== false;
+}
+window.addEventListener("online", updateNetworkNotice);
+window.addEventListener("offline", updateNetworkNotice);
+updateNetworkNotice();
+window.addEventListener("hashchange", function(){ stopWatchProgress(); render(); });
+window.addEventListener("pagehide", saveCurrentWatchProgress);
+document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "hidden") saveCurrentWatchProgress(); });
 window.addEventListener("keydown", function(e){
   if (e.key === "/" && document.activeElement !== $("#q")){
     e.preventDefault(); $("#q").focus(); $("#q").select();
@@ -1142,6 +1262,9 @@ window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").addEventL
 applyTheme();
 applyEnergy();
 render();
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  navigator.serviceWorker.register("/sw.js", {scope:"/videos.html"}).catch(function(err){ console.warn("تعذر تشغيل التخزين أوفلاين", err); });
+}
 </script>
 </body>
 </html>
