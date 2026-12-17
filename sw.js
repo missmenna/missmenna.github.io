@@ -1,5 +1,5 @@
 /* Offline shell and thumbnail cache for the videos page. Bump VERSION when its shell changes. */
-const VERSION = 'videos-pwa-v8';
+const VERSION = 'videos-pwa-v9';
 const CACHE_NAME = 'em-videos-' + VERSION;
 const PAGE_URL = new URL('/videos.html', self.location.origin).href;
 const ASSET_URLS = [

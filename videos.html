@@ -160,7 +160,7 @@ main{display:block;min-width:0;padding:0 0 24px}
   background:rgba(10,8,16,.82);color:#fff;font-size:10.5px;font-weight:600;
   padding:1px 7px;border-radius:5px
 }
-.thumb .watch-progress-label,.row .watch-progress-label{position:absolute;inset-block-end:12px;inset-inline-start:6px;z-index:2;max-width:calc(100% - 44px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:rgba(10,8,16,.84);color:#fff;font-size:9px;font-weight:600;padding:1px 5px;border-radius:4px}
+.thumb .watch-progress-label,.row .watch-progress-label{position:absolute;inset-block-end:12px;inset-inline-start:auto;inset-inline-end:6px;z-index:3;max-width:calc(100% - 52px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:rgba(10,8,16,.84);color:#fff;font-size:9px;font-weight:600;padding:1px 5px;border-radius:4px}
 .thumb .watch-progress,.row .watch-progress{position:absolute;inset-inline:6px;inset-block-end:2px;z-index:2;height:3px;border-radius:999px;background:rgba(255,255,255,.42);overflow:hidden}
 .thumb .watch-progress span,.row .watch-progress span{display:block;height:100%;background:var(--brand-2);border-radius:inherit}
 .cbody{padding:8px 2px 0;min-width:0}
@@ -382,6 +382,7 @@ html[data-energy-saver="on"] .thumb img,html[data-energy-saver="on"] .row .rt im
 
 /* واجهة خضراء وبطاقات بأطراف ورقية */
 .card{padding:5px 5px 9px;background:linear-gradient(145deg,#f5fbf1,#e9f5e8);border:1px solid #d8ead8;border-radius:22px 8px 22px 8px;box-shadow:0 5px 14px rgba(35,105,63,.07)}
+html[data-theme="dark"] .card{background:linear-gradient(145deg,#1F3025,#17241B);border-color:#2E4033;box-shadow:0 5px 14px rgba(0,0,0,.38)}
 .thumb{border-radius:20px 7px 20px 7px}
 .cbody{padding:8px 4px 0}
 .category-tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 12px 8px;scrollbar-width:none;background:var(--bg-soft);border-bottom:1px solid var(--line)}
@@ -620,6 +621,20 @@ function progressOverlay(id){
   var percent = Math.max(0, Math.min(100, Number(p.seconds) / Number(p.duration) * 100));
   return '<span class="watch-progress-label">وقفت عند ' + progressTime(p.seconds) + '</span>'
     + '<span class="watch-progress" aria-hidden="true"><span style="width:' + percent.toFixed(1) + '%"></span></span>';
+}
+function refreshProgressMarkers(root){
+  $$(".thumb, .rt", root || document).forEach(function(box){
+    var link = box.classList.contains("thumb") ? box : box.closest("a.row");
+    var href = link ? (link.getAttribute("href") || "") : "";
+    var id = href.indexOf("#/watch/") === 0 ? href.slice(8) : "";
+    if (!id) return;
+    var old = box.querySelector(".watch-progress-label"), bar = box.querySelector(".watch-progress");
+    var want = progressOverlay(id);
+    if (want === "" && !old) return;
+    if (bar) bar.remove();
+    if (old) old.remove();
+    if (want) box.insertAdjacentHTML("beforeend", want);
+  });
 }
 function continueWatching(items){
   var map = getWatchProgressMap();
@@ -1110,9 +1125,31 @@ function viewPl(id){
 
 /* ---- حفظ موضع المشاهدة على الجهاز ---- */
 var watchId = null, progressPlayerId = null, progressPlayer = null, progressTimer = 0, youtubeApiPromise = null;
+function durationFromCard(id){
+  var v = BYID[id], parts = String(v && v.d || "").split(":");
+  if (!v || parts.length < 2) return 0;
+  var total = 0;
+  for (var i = 0; i < parts.length; i++){
+    var n = Number(parts[i]);
+    if (!isFinite(n)) return 0;
+    total = total * 60 + n;
+  }
+  return total;
+}
 function saveCurrentWatchProgress(){
   if (!progressPlayer || !progressPlayerId) return;
-  try{ saveWatchProgress(progressPlayerId, progressPlayer.getCurrentTime(), progressPlayer.getDuration()); }catch(e){}
+  try{
+    var seconds = progressPlayer.getCurrentTime(), duration = progressPlayer.getDuration();
+    // The player sometimes has no duration yet (not buffered, or the API did not attach).
+    // Fall back to the last known duration, then to the card's own length, so the
+    // "وقفت عند" mark is not silently lost.
+    if (!(duration > 0)){
+      var known = getWatchProgressMap()[progressPlayerId];
+      duration = known ? Number(known.duration) : 0;
+    }
+    if (!(duration > 0)) duration = durationFromCard(progressPlayerId);
+    saveWatchProgress(progressPlayerId, seconds, duration);
+  }catch(e){}
 }
 function stopWatchProgress(){
   saveCurrentWatchProgress();
@@ -1512,7 +1549,11 @@ window.addEventListener("offline", updateNetworkNotice);
 updateNetworkNotice();
 window.addEventListener("hashchange", function(){ stopWatchProgress(); render(); });
 window.addEventListener("pagehide", saveCurrentWatchProgress);
-document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "hidden") saveCurrentWatchProgress(); });
+document.addEventListener("visibilitychange", function(){
+  if (document.visibilityState === "hidden"){ saveCurrentWatchProgress(); return; }
+  // back from the player (or from another app): refresh the marks in place
+  if (segs()[0] !== "watch") refreshProgressMarkers();
+});
 window.addEventListener("keydown", function(e){
   if (e.key === "/" && document.activeElement !== $("#q")){
     e.preventDefault(); $("#q").focus(); $("#q").select();
