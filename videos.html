@@ -474,6 +474,7 @@ function refreshCatalog(){
   CHANNELS=curated.concat(math,selfdev,islamic,gulf);
   CHANNELS.forEach(function(ch){(ch.videos||[]).forEach(function(v){if(!BYID[v.id]) BYID[v.id]=Object.assign({v:0},v);});});
 }
+refreshCatalog();
 fetch("./videos-catalog.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error("catalog");return r.json();}).then(function(d){CATALOG=d;refreshCatalog();render();}).catch(function(){ console.warn("تعذر تحميل الأقسام الإضافية"); });
 
 const $ = function(s, r){ return (r||document).querySelector(s); };
@@ -739,6 +740,26 @@ function segs(){
   });
 }
 function go(hash){ if (location.hash === hash) render(); else location.hash = hash; }
+/* ---- فحص اللينك أو الآي دي اللي في خانة البحث ---- */
+function parseId(val){
+  var s = String(val == null ? "" : val).trim();
+  if (!s) return null;
+  if (/^[A-Za-z0-9_-]{11}$/.test(s)) return {id:s};
+  var u;
+  try{ u = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(s) ? s : "https://" + s); }catch(e){ return null; }
+  var host = String(u.hostname || "").replace(/^www\./i, "").toLowerCase();
+  var path = u.pathname || "";
+  if (host === "youtu.be"){
+    var seg = path.split("/").filter(Boolean)[0] || "";
+    return /^[A-Za-z0-9_-]{11}$/.test(seg) ? {id:seg} : null;
+  }
+  if (["youtube.com","m.youtube.com","music.youtube.com","youtube-nocookie.com"].indexOf(host) < 0) return null;
+  if (/^\/shorts\//.test(path)) return {short:true};
+  var v = u.searchParams.get("v") || "";
+  if (/^[A-Za-z0-9_-]{11}$/.test(v)) return {id:v};
+  var m = path.match(/^\/(?:embed|live|v)\/([A-Za-z0-9_-]{11})/);
+  return m ? {id:m[1]} : null;
+}
 
 /* ---- الشريط الجانبي ---- */
 function renderSidebar(active){
