@@ -77,13 +77,17 @@ svg{display:block}
 .icon-btn:hover{background:var(--chip)}
 .icon-btn.on{background:var(--brand-soft);color:var(--brand)}
 .icon-btn:active{transform:scale(.94)}
-.ytbtn{
-  display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 16px 6px;
-  height:46px;border-radius:14px;background:var(--brand);color:#fff;font-size:13.5px;font-weight:700;
-  text-decoration:none;box-shadow:0 8px 20px -10px color-mix(in srgb, var(--brand) 75%, transparent);
+.ytlink{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;margin:18px auto 4px;
+  padding:7px 12px;border-radius:999px;background:transparent;color:var(--muted);
+  font-size:11.5px;font-weight:600;text-decoration:none;border:1px solid var(--line);
 }
-.ytbtn:active{transform:scale(.985)}
-.ytbtn svg{flex:0 0 auto}
+.ytlink:hover{color:var(--brand);border-color:var(--brand)}
+.ytlink svg{flex:0 0 auto;opacity:.75}
+.ytwrap{display:flex;justify-content:center;padding:0 16px 6px}
+.nearhead{padding:18px 18px 4px}
+.nearhead h2{font-size:14.5px;font-weight:700;margin:0 0 2px}
+.nearhead span{font-size:11.5px;color:var(--muted)}
 .backlink{
   display:inline-flex;align-items:center;gap:5px;height:38px;padding:0 11px;border-radius:999px;
   background:var(--brand-soft);color:var(--brand);font-size:12.5px;font-weight:700;
@@ -611,6 +615,37 @@ function queryGroups(q){
     var g = SYNIDX[t];
     return g ? g : [t];
   });
+}
+function subjectsInQuery(q){
+  var groups = queryGroups(q);
+  var out = [];
+  SUBJ.forEach(function(lv){
+    var subjHay = norm([LVL[lv] || "", SUBJ_ALIAS[lv] || ""].join(" "));
+    groups.forEach(function(g){
+      for (var j = 0; j < g.length; j++){
+        if (hit(subjHay, g[j])){ if (out.indexOf(lv) < 0) out.push(lv); break; }
+      }
+    });
+  });
+  return out;
+}
+function nearVideos(q, shown, subs, limit){
+  var groups = queryGroups(q);
+  var seen = {};
+  shown.forEach(function(v){ seen[v.id] = 1; });
+  var pool = [];
+  subs = subs || [];
+  ALL_VIDEOS.forEach(function(v){
+    if (seen[v.id]) return;
+    if (subs.length && subs.indexOf(v.subj) < 0) return;
+    pool.push({v:v, s:scoreVideo(v, groups)});
+  });
+  pool.sort(function(a, b){
+    if (a.s !== b.s) return b.s - a.s;
+    var x = a.v.pd || "", y = b.v.pd || "";
+    return x < y ? 1 : (x > y ? -1 : 0);
+  });
+  return pool.slice(0, limit || 30).map(function(x){ return x.v; });
 }
 function scoreVideo(v, groups){
   var titleHay = norm([v.t || "", v.c || ""].join(" "));
@@ -1313,15 +1348,28 @@ function viewSearch(q){
       }).join("") + '</div>'
     : '';
   var ytUrl = "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
-  var ytBtn = '<a class="ytbtn" target="_blank" rel="noopener" href="' + ytUrl + '">'
-    + '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5A2.7 2.7 0 0 0 2.4 7.2C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8zM10 15.2V8.8l5.5 3.2-5.5 3.2z"/></svg>'
-    + '<span>دوّري على «' + esc(q) + '» على يوتيوب</span></a>';
-  var html = '<div class="shead"><h2>' + (loose ? "أقرب نتايج «" : "نتايج «") + esc(q) + '»</h2>'
-    + '<span>' + (local.length ? local.length + " فيديو" : "مفيش نتايج") + '</span></div>' + subjLine;
-  html += local.length ? grid(local, {showSubj:true})
-    : '<div class="state"><b>مفيش نتايج هنا</b>جرّبي كلمة تانية من اسم الدرس أو الوحدة أو المدرس، أو دوري على يوتيوب بنفس الكلمة.'
-      + '<div class="tags">' + SUBJ.map(function(lv){ return '<span>' + esc(LVL[lv]) + '</span>'; }).join("") + '</div></div>';
-  html += ytBtn;
+  var ytLink = '<div class="ytwrap"><a class="ytlink" target="_blank" rel="noopener" href="' + ytUrl + '">'
+    + '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5A2.7 2.7 0 0 0 2.4 7.2C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8zM10 15.2V8.8l5.5 3.2-5.5 3.2z"/></svg>'
+    + '<span>أو دوري «' + esc(q) + '» على يوتيوب</span></a></div>';
+  var nearSubs = subjectsInQuery(q);
+  if (!nearSubs.length && local.length) nearSubs = [local[0].subj];
+  var near = local.length < 5 ? nearVideos(q, local, nearSubs, 12) : [];
+  var nearTitle = nearSubs.length
+    ? "قريب من بحثك — " + nearSubs.map(function(lv){ return LVL[lv]; }).join(" · ")
+    : "قريب من بحثك";
+  var html = '';
+  if (local.length){
+    html += '<div class="shead"><h2>' + (loose ? "أقرب نتايج «" : "نتايج «") + esc(q) + '»</h2>'
+      + '<span>' + local.length + " فيديو" + '</span></div>' + subjLine + grid(local, {showSubj:true});
+  } else {
+    html += '<div class="shead"><h2>نتايج «' + esc(q) + '»</h2><span>مفيش تطابق في المكتبة</span></div>'
+      + '<div class="state" style="margin-top:0"><b>مفيش نتايج مطابقة</b>بس تحت كل اللي عندنا في المكتبة القريب من كلامك.</div>';
+  }
+  if (near.length){
+    html += '<div class="nearhead"><h2>' + esc(nearTitle) + '</h2>'
+      + '<span>' + near.length + ' فيديو من المكتبة</span></div>' + grid(near, {showSubj:true});
+  }
+  html += ytLink;
   html += footHTML();
   main.innerHTML = html;
   hydrate(main);
