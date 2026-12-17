@@ -1,5 +1,5 @@
 /* Instinct runner — offline service worker */
-const VERSION = 'instinct-runner-v4';
+const VERSION = 'instinct-runner-v5';
 const ASSETS = [
   './',
   './index.html',
