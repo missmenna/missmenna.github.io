@@ -77,6 +77,13 @@ svg{display:block}
 .icon-btn:hover{background:var(--chip)}
 .icon-btn.on{background:var(--brand-soft);color:var(--brand)}
 .icon-btn:active{transform:scale(.94)}
+.ytbtn{
+  display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 16px 6px;
+  height:46px;border-radius:14px;background:var(--brand);color:#fff;font-size:13.5px;font-weight:700;
+  text-decoration:none;box-shadow:0 8px 20px -10px color-mix(in srgb, var(--brand) 75%, transparent);
+}
+.ytbtn:active{transform:scale(.985)}
+.ytbtn svg{flex:0 0 auto}
 .backlink{
   display:inline-flex;align-items:center;gap:5px;height:38px;padding:0 11px;border-radius:999px;
   background:var(--brand-soft);color:var(--brand);font-size:12.5px;font-weight:700;
@@ -550,22 +557,120 @@ var SUBJ_ALIAS = {
   a:"عربي arabic عربى",
   f:"فرنساوي فرنسي french francais"
 };
+var SYN = [
+  ["تاسيس","تمهيدي","تمهيديه","تاسيسي","اساسيات","basics","foundation","prep"],
+  ["مراجعه","ملخص","خلاصه","تلخيص","review","revision","summary"],
+  ["شرح","درس","حصة","حصه","محاضرة","محاضره","lesson","explained"],
+  ["وحدة","وحده","unit","units"],
+  ["فصل","chapter"],
+  ["قصه","story","novel","روايه"],
+  ["امتحان","اختبار","اسئلة","أسئلة","questions","exam","test","quiz"],
+  ["انجليزي","english"],
+  ["فرنساوي","فرنسي","french","francais"],
+  ["جغرافيا","geography"],
+  ["تاريخ","history"],
+  ["عربي","arabic"],
+  ["نحو"],
+  ["ادب","literature"],
+  ["بلاغة","بلاغه","rhetoric"],
+  ["قراءة","قراءه","reading"],
+  ["كلمات","مفردات","vocabulary","words"],
+  ["جرامر","grammar"],
+  ["2027","٢٠٢٧"],
+  ["2026","٢٠٢٦"]
+];
+var SYNIDX = {};
+(function(){
+  SYN.forEach(function(group){
+    var g = [];
+    group.forEach(function(w){
+      var n = norm(w);
+      if (!n) return;
+      if (g.indexOf(n) < 0) g.push(n);
+    });
+    g.forEach(function(w){
+      if (!SYNIDX[w]) SYNIDX[w] = g;
+      else SYNIDX[w] = SYNIDX[w].concat(g).filter(function(x, k, a){ return a.indexOf(x) === k; });
+    });
+  });
+})();
 function unitTokens(v){
   var k = String(v.unit || "");
   var m = k.match(/^([a-z]+)(\d+)$/i);
   return m ? (m[1] + " " + m[2] + " " + k) : k;
 }
 function searchHay(v){
-  return norm([v.t || "", v.c || "", LVL[v.subj] || "", SUBJ_ALIAS[v.subj] || "", unitName(v) || "", unitTokens(v)].join(" "));
+  return norm([v.t || "", v.c || "", LVL[v.subj] || "", SUBJ_ALIAS[v.subj] || "", unitName(v) || "", unitTokens(v), v.desc || ""].join(" "));
+}
+function hit(h, t){
+  if (/^[0-9]+$/.test(t)) return new RegExp("(^|[^0-9])" + t + "([^0-9]|$)").test(h);
+  return h.indexOf(t) > -1;
+}
+function queryGroups(q){
+  return norm(q).split(" ").filter(function(x){ return x.length > 0; }).map(function(t){
+    var g = SYNIDX[t];
+    return g ? g : [t];
+  });
+}
+function scoreVideo(v, groups){
+  var titleHay = norm([v.t || "", v.c || ""].join(" "));
+  var subjHay = norm([LVL[v.subj] || "", SUBJ_ALIAS[v.subj] || ""].join(" "));
+  var unitHay = norm([unitName(v) || "", unitTokens(v)].join(" "));
+  var s = 0;
+  groups.forEach(function(g){
+    var best = 0;
+    g.forEach(function(w){
+      if (hit(titleHay, w)) best = Math.max(best, 4);
+      else if (hit(subjHay, w)) best = Math.max(best, 2);
+      else if (hit(unitHay, w)) best = Math.max(best, 1);
+    });
+    s += best;
+  });
+  return s;
 }
 function matchVideos(q){
-  var toks = norm(q).split(" ").filter(function(x){ return x.length > 0; });
-  if (!toks.length) return [];
-  return ALL_VIDEOS.filter(function(v){
+  var groups = queryGroups(q);
+  if (!groups.length) return [];
+  var strict = ALL_VIDEOS.filter(function(v){
     var h = searchHay(v);
-    for (var i = 0; i < toks.length; i++) if (h.indexOf(toks[i]) < 0) return false;
+    for (var i = 0; i < groups.length; i++){
+      var ok = false;
+      for (var j = 0; j < groups[i].length; j++){ if (hit(h, groups[i][j])){ ok = true; break; } }
+      if (!ok) return false;
+    }
     return true;
   });
+  strict.sort(function(a, b){
+    var sa = scoreVideo(a, groups), sb = scoreVideo(b, groups);
+    if (sa !== sb) return sb - sa;
+    var x = a.pd || "", y = b.pd || "";
+    return x < y ? 1 : (x > y ? -1 : 0);
+  });
+  if (strict.length || groups.length < 2) return strict;
+  var scored = [];
+  ALL_VIDEOS.forEach(function(v){
+    var h = searchHay(v), n = 0;
+    groups.forEach(function(g){
+      for (var j = 0; j < g.length; j++){ if (hit(h, g[j])){ n++; break; } }
+    });
+    if (n > 0) scored.push({v:v, n:n});
+  });
+  scored.sort(function(a, b){ return b.n - a.n; });
+  return scored.slice(0, 24).map(function(x){ return x.v; });
+}
+function isLooseMatch(q){
+  var groups = queryGroups(q);
+  if (!groups.length) return false;
+  var anyHit = ALL_VIDEOS.some(function(v){
+    var h = searchHay(v);
+    for (var i = 0; i < groups.length; i++){
+      var ok = false;
+      for (var j = 0; j < groups[i].length; j++){ if (hit(h, groups[i][j])){ ok = true; break; } }
+      if (!ok) return false;
+    }
+    return true;
+  });
+  return !anyHit && groups.length > 1;
 }
 
 /* ---- التخزين على الجهاز ---- */
@@ -1199,6 +1304,7 @@ function viewSearch(q){
     return;
   }
   var local = matchVideos(q);
+  var loose = isLooseMatch(q);
   var counts = {};
   local.forEach(function(v){ counts[v.subj] = (counts[v.subj] || 0) + 1; });
   var subjLine = local.length
@@ -1206,12 +1312,16 @@ function viewSearch(q){
         return '<span>' + esc(LVL[lv]) + ' · ' + counts[lv] + '</span>';
       }).join("") + '</div>'
     : '';
-  var html = '<div class="shead"><h2>نتايج «' + esc(q) + '»</h2>'
+  var ytUrl = "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
+  var ytBtn = '<a class="ytbtn" target="_blank" rel="noopener" href="' + ytUrl + '">'
+    + '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5A2.7 2.7 0 0 0 2.4 7.2C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8zM10 15.2V8.8l5.5 3.2-5.5 3.2z"/></svg>'
+    + '<span>دوّري على «' + esc(q) + '» على يوتيوب</span></a>';
+  var html = '<div class="shead"><h2>' + (loose ? "أقرب نتايج «" : "نتايج «") + esc(q) + '»</h2>'
     + '<span>' + (local.length ? local.length + " فيديو" : "مفيش نتايج") + '</span></div>' + subjLine;
   html += local.length ? grid(local, {showSubj:true})
-    : '<div class="state"><b>مفيش نتايج هنا</b>جرّبي كلمة تانية من اسم الدرس أو الوحدة أو المدرس، أو الصقي لينك يوتيوب فوق.'
-      + '<div class="tags">' + SUBJ.map(function(lv){ return '<span>' + esc(LVL[lv]) + '</span>'; }).join("") + '</div>'
-      + '<a class="link" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=' + encodeURIComponent(q) + '">تدويري على يوتيوب</a></div>';
+    : '<div class="state"><b>مفيش نتايج هنا</b>جرّبي كلمة تانية من اسم الدرس أو الوحدة أو المدرس، أو دوري على يوتيوب بنفس الكلمة.'
+      + '<div class="tags">' + SUBJ.map(function(lv){ return '<span>' + esc(LVL[lv]) + '</span>'; }).join("") + '</div></div>';
+  html += ytBtn;
   html += footHTML();
   main.innerHTML = html;
   hydrate(main);
