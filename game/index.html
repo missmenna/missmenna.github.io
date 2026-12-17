@@ -63,6 +63,11 @@
   #muteBtn{pointer-events:auto;width:38px;height:38px;border-radius:13px;border:1px solid rgba(255,255,255,.16);
     background:linear-gradient(180deg,rgba(30,18,58,.74),rgba(16,9,32,.64));color:#fff;font-size:16px;
     display:flex;align-items:center;justify-content:center;backdrop-filter:blur(10px);padding:0}
+  #toast{position:absolute;left:50%;top:calc(88px + env(safe-area-inset-top));transform:translateX(-50%) translateY(-6px);
+    background:linear-gradient(180deg,rgba(40,22,74,.92),rgba(18,10,36,.9));border:1px solid rgba(255,255,255,.18);
+    color:#fff;font-size:12.5px;font-weight:800;padding:7px 15px;border-radius:99px;opacity:0;pointer-events:none;
+    transition:opacity .2s,transform .2s;white-space:nowrap;box-shadow:0 8px 22px rgba(0,0,0,.45)}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   #progWrap{position:absolute;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));height:6px;
     border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;opacity:0;transition:opacity .3s}
   body.playing #progWrap{opacity:1}
@@ -157,6 +162,7 @@
       <button id="muteBtn" aria-label="الصوت">🔊</button>
     </div>
   </div>
+  <div id="toast"></div>
   <div id="progWrap"><i id="progBar"></i></div>
 
   <div class="screen" id="startScreen">
@@ -235,6 +241,7 @@
   var shake = 0, flash = 0;
   var magnetT = 0, shieldT = 0, invulnT = 0;
   var flyT = 0, flyCoinT = 0, flyLeft = 1, flyCharge = 0, FLY_MAX = 2, FLY_RECHARGE = 14;
+  var zoneIdx = 0, denseT = 0, rushT = 0, toastT = 0, toastTxt = '';
   var catchT = 0;
   var chaserAlpha = 1;
 
@@ -339,11 +346,11 @@
         n: li2 + 1,
         id: WORLDS[wi].theme + '-' + (li2 + 1),
         theme: WORLDS[wi].theme,
-        goal: 420 + wi * 90 + li2 * 34,
-        base: 17 + wi * 1.6 + tw * 8.5,
-        accel: 0.55 + wi * 0.10 + tw * 0.55,
-        cap: 30 + wi * 2.5 + tw * 12,
-        density: 1 + wi * 0.12 + tw * 0.95
+        goal: 650 + wi * 900 + tw * 1000,
+        base: 17 + wi * 2.0 + tw * 10,
+        accel: 0.60 + wi * 0.12 + tw * 0.70,
+        cap: 31 + wi * 3.0 + tw * 14,
+        density: 1 + wi * 0.15 + tw * 1.20
       });
     }
   }
@@ -713,6 +720,7 @@
     obstacles = []; coinList = []; sparks = []; dust = []; pickups = []; pops = [];
     magnetT = 0; shieldT = 0; invulnT = 0;
     flyT = 0; flyCoinT = 0; flyLeft = 1; flyCharge = 0;
+    zoneIdx = 0; denseT = 0; rushT = 0; toastT = 0; toastTxt = '';
     if (elFlyN) elFlyN.textContent = arNum(flyLeft);
     var fb0 = document.getElementById('flyBtn'); if (fb0) fb0.classList.remove('on');
     if (getShieldOwned()) shieldT = 6;
@@ -806,6 +814,20 @@
     selectLevel(Math.min(lvlIndex, unlocked - 1));
   }
 
+  function coinRush(){
+    for (var k = 0; k < 18; k++){
+      coinList.push({ x: laneX(1) + Math.sin(k * 0.7) * 0.9, y: 0.85, z: 16 + k * 3.4, ph: Math.random() * 6.28 });
+    }
+  }
+
+  function showToast(t){
+    var el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = t;
+    el.classList.toggle('show', !!t);
+    if (t) toastT = 1.8;
+  }
+
   function doFly(){
     if (state !== 'play' || flyLeft <= 0 || flyT > 0) return;
     flyLeft--; flyT = 3.6; flyCoinT = 0.18;
@@ -869,7 +891,7 @@
       });
     }
 
-    var gap = (13 + speed * 0.22 + Math.random() * 6) / (LEVELS[lvlIndex].density || 1);
+    var gap = (13 + speed * 0.22 + Math.random() * 6) / ((LEVELS[lvlIndex].density || 1) * (denseT > 0 ? 1.85 : 1));
     spawnTimer = gap / speed;
   }
 
@@ -880,7 +902,14 @@
 
     if (state === 'play'){
       elapsed += dt;
-      speed = Math.min(L.cap, L.base + elapsed * L.accel) * speedMult();
+      speed = Math.min(L.cap, L.base + elapsed * L.accel) * speedMult() * (rushT > 0 ? 1.22 : 1);
+      var zf = dist / L.goal;
+      if (zoneIdx === 0 && zf > 0.26){ zoneIdx = 1; coinRush(); showToast('كوينز كتير 🪙'); }
+      else if (zoneIdx === 1 && zf > 0.52){ zoneIdx = 2; denseT = 5.5; sfxPower(); showToast('منطقة عوائق ⚠️'); }
+      else if (zoneIdx === 2 && zf > 0.78){ zoneIdx = 3; rushT = 4; sfxPower(); showToast('جري سريع ⚡'); }
+      if (denseT > 0) denseT = Math.max(0, denseT - dt);
+      if (rushT > 0) rushT = Math.max(0, rushT - dt);
+      if (toastT > 0){ toastT = Math.max(0, toastT - dt); if (toastT === 0) showToast(''); }
       var d = speed * dt;
       dist += d; scroll += d;
       score += d * 0.9;
@@ -2982,7 +3011,7 @@
 /* ---------- PWA: offline ---------- */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js?v=8', { scope: './' }).then(function (reg) {
+    navigator.serviceWorker.register('sw.js?v=9', { scope: './' }).then(function (reg) {
       window.__swReady = true;
       reg.addEventListener('updatefound', function () {
         var w = reg.installing;
