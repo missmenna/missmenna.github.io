@@ -1,5 +1,5 @@
 /* Offline shell and thumbnail cache for the videos page. Bump VERSION when its shell changes. */
-const VERSION = 'videos-pwa-v5';
+const VERSION = 'videos-pwa-v6';
 const CACHE_NAME = 'em-videos-' + VERSION;
 const PAGE_URL = new URL('/videos.html', self.location.origin).href;
 const ASSET_URLS = [
@@ -73,6 +73,10 @@ self.addEventListener('fetch', function (event) {
       const cache = await caches.open(CACHE_NAME);
       const key = url.pathname === '/videos.html' ? PAGE_URL : url.href;
       const cached = await cache.match(key, { ignoreSearch: true });
+      if (url.pathname === '/videos-catalog.json') {
+        try { return await cacheResponse(cache, key, new Request(url.href, { cache: 'no-cache' })); }
+        catch (error) { if (cached) return cached; throw error; }
+      }
       if (cached) {
         event.waitUntil(cacheResponse(cache, key, new Request(url.href, { cache: 'no-cache' })).catch(function () {}));
         return cached;
