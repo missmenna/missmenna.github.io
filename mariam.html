@@ -208,6 +208,23 @@ main{display:block;min-width:0;padding:0 0 24px}
   border-radius:0;
 }
 .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player .fsbtn{
+  position:absolute;left:8px;top:8px;z-index:4;width:36px;height:36px;border-radius:11px;
+  display:grid;place-items:center;border:0;cursor:pointer;color:#fff;
+  background:rgba(12,8,14,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  transition:transform .16s ease, opacity .2s ease;
+}
+.player .fsbtn:active{transform:scale(.92)}
+.player:fullscreen,.player:-webkit-full-screen{
+  width:100vw;height:100vh;aspect-ratio:auto;border-radius:0;background:#000;
+}
+.player:fullscreen iframe,.player:-webkit-full-screen iframe{width:100%;height:100%}
+@media (orientation:landscape) and (max-height:560px){
+  body[data-view="watch"] .topbar{display:none}
+  body[data-view="watch"] .player{height:100vh;height:100dvh;aspect-ratio:auto;border-radius:0}
+  body[data-view="watch"] .bnav{display:none}
+  body[data-view="watch"]{padding-bottom:0}
+}
 .wpad{padding:12px 14px 0}
 .wtitle{font-size:16px;font-weight:700;line-height:1.45;margin:0 0 8px;letter-spacing:-.2px}
 .wstats{display:flex;flex-wrap:wrap;gap:4px 6px;font-size:12.5px;color:var(--muted);align-items:center}
@@ -1097,7 +1114,9 @@ function viewWatch(id){
   main.innerHTML = '<div class="watch">'
     + '<div class="wmain">'
     +   '<div class="player"><iframe id="pl" src="' + src + '" title="' + esc(v.t || "مشغل الفيديو")
-    +     '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="eager"></iframe></div>'
+    +     '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="eager"></iframe>'
+    +     '<button class="fsbtn" id="fsBtn" type="button" aria-label="عرض كامل بالعرض" title="عرض كامل"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></svg></button>'
+    +   '</div>'
     +   '<div class="wpad">'
     +     '<h1 class="wtitle" id="wtitle">' + esc(v.t || "فيديو من يوتيوب") + '</h1>'
     +     '<div class="wstats" id="wstats">' + stats.map(esc).join('<span class="dot">·</span>') + '</div>'
@@ -1397,6 +1416,7 @@ function render(){
   curWatch = null;
   if ((s[0] || "") !== "search"){ var qi = $("#q"); if (qi) qi.value = ""; }
   var k = s[0] || "";
+  try{ document.body.setAttribute("data-view", k || "home"); }catch(e){}
   closeSheet();
   if (k === "lvl") return viewLevel(LVL[s[1]] ? s[1] : SUBJ[0]);
   if (k === "saved") return viewSaved();
@@ -1407,8 +1427,39 @@ function render(){
   return viewHome();
 }
 
+/* ---- عرض كامل بالعرض ---- */
+function inFS(){ return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+function toggleFS(){
+  var p = document.querySelector(".player");
+  if (!p) return;
+  if (inFS()){
+    var ex = document.exitFullscreen || document.webkitExitFullscreen;
+    if (ex) { try{ ex.call(document); }catch(e){} }
+    return;
+  }
+  var req = p.requestFullscreen || p.webkitRequestFullscreen;
+  if (!req){ toast("متصفحك مش بيدعم العرض الكامل — استخدمي علامة العرض الكامل في الفيديو"); return; }
+  var res = null;
+  try{ res = req.call(p); }catch(err){ res = null; }
+  Promise.resolve(res).then(function(){
+    try{
+      if (screen.orientation && screen.orientation.lock){
+        screen.orientation.lock("landscape").catch(function(){});
+      }
+    }catch(e){}
+    if (window.innerHeight > window.innerWidth) toast("لفّي الموبايل بالعرض");
+  }).catch(function(){
+    toast("مش قادر أفتح العرض الكامل هنا — جرّبي علامة العرض الكامل في الفيديو");
+  });
+}
+
 /* ---- أحداث عامة ---- */
 document.addEventListener("click", function(e){
+  if (e.target.closest("#fsBtn")){
+    e.preventDefault();
+    toggleFS();
+    return;
+  }
   var rm = e.target.closest("[data-rm]");
   if (rm){
     e.preventDefault(); e.stopPropagation();
