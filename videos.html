@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#6C4AB6">
-<meta name="description" content="مكتبة فيديوهات رياضيات — مشاهدة من غير شورتس ولا أغاني ولا تعليقات.">
+<meta name="description" content="مكتبة فيديوهات رياضيات وفيديوهات عادية، من غير شورتس ولا أغاني ولا تعليقات.">
 <title>العماد — فيديوهات</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -70,6 +70,7 @@ svg{display:block}
   transition:background .18s ease, transform .18s ease;
 }
 .icon-btn:hover{background:var(--chip)}
+.icon-btn.on{background:var(--brand-soft);color:var(--brand)}
 .icon-btn:active{transform:scale(.94)}
 .avatar{
   width:34px;height:34px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
@@ -230,6 +231,8 @@ main{display:block;min-width:0;padding:0 0 24px}
 .sk .sl i{display:block;height:11px;border-radius:6px}
 .sk .st,.sk .sl i{background:linear-gradient(100deg,var(--chip) 30%,var(--chip-h) 50%,var(--chip) 70%);background-size:220% 100%;animation:sh 1.3s linear infinite}
 @keyframes sh{from{background-position:120% 0}to{background-position:-120% 0}}
+html[data-energy-saver="on"] *,html[data-energy-saver="on"] *::before,html[data-energy-saver="on"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html[data-energy-saver="on"] .thumb img,html[data-energy-saver="on"] .row .rt img{opacity:1!important;transform:none!important}
 
 /* ---------- bottom nav ---------- */
 .bnav{
@@ -368,6 +371,7 @@ main{display:block;min-width:0;padding:0 0 24px}
   </form>
   <div class="tb-actions">
     <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الليلي" title="الوضع الليلي"></button>
+    <button class="icon-btn" id="energyBtn" type="button" aria-pressed="false" aria-label="تشغيل وضع توفير الطاقة" title="وضع توفير الطاقة"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6.5" width="17" height="11" rx="2"/><path d="M21.5 10v4M7 10v4m4-4v4"/></svg></button>
     <span class="avatar" aria-hidden="true">م</span>
   </div>
 </header>
@@ -383,16 +387,18 @@ main{display:block;min-width:0;padding:0 0 24px}
 <script>
 /* ====== المكتبة: بيانات حقيقية من يوتيوب (عنوان، قناة، مشاهدات، تاريخ، وصف) ====== */
 const LIB = [{"id":"a6nNM_neRUU","lvl":"p","t":"الدرس الاول رياضيات الصف الأول الابتدائي المنهج الجديد | كم العدد | مستر محمد ابراهيم ٢٠٢٦","c":"مستر محمد ابراهيم","v":156984,"pd":"2025-09-05","d":"19:04","desc":"الدرس الاول رياضيات الصف الأول الابتدائي المنهج الجديد | كم العدد | مستر محمد ابراهيم ٢٠٢٦ الدرس الاول رياضيات اولي ابتدائي المنهج الجديد | كم العدد | مستر محمد ابراهيم ٢٠٢٦ الدرس الاول رياضيات أولي ابتدائي المنهج الجديد | كم العدد | مستر محمد ابراهيم ٢٠٢٦ الدرس الاول رياضيات الصف الاول الابتدائي المنهج الجديد | كم العدد | مستر محمد ابراهيم ٢٠٢٦ #الدرس_الاول_رياضيات_الصف_الأول_الابتدائي_المنهج_الجديد_كم_العدد_مستر_محمد_ابراهيم_٢٠٢٦ #مستر_محمد_ابراهيم #رياضيات جروب التيليجرام https://t.me/mstrmhmdebr235"},{"id":"9VQyLoiYHnE","lvl":"p","t":"الرياضيات للصف الثالث الابتدائي - الدرس الأول: القيمة المكانية","c":"مدرسة بلادي الابتدائية الأهلية المختلطة","v":359882,"pd":"2020-12-29","d":"10:38","desc":"مدرسة بلادي الابتدائية الاهلية المختلطة تباشر بنشر الدروس التعليمية لتلاميذها الأعزاء كتجربة لإنطلاق مشروع التعليم الإلكتروني -------------------------------------------------- ابتداءً من حيث انتهى الاخرون نساهم في رفع مستوى التعليم في بلدنا الحبيب العنوان بغداد_البنوك_حي التربية_ قرب جامع السادة النعيم للاستفسار : 📞 ٠٧٧١٠٦٧٩٤٤٤"},{"id":"olM6JYHHiEQ","lvl":"p","t":"#الكسور","c":"ابسط الطرق للتعلم","v":1123645,"pd":"2021-06-04","d":"19:21","desc":"@ابسط الطرق للتعلم محتوى القناة دروس لكافة المراحل الابتدائية #الكسور #المتكافئة #رياضيات #الصف #الثالث #الابتدائي #اتاكد ص ١١٩رياضيات الصف الثالث الابتدائي #رياضيات الثالث الكسور المكافئة #صف #ثالث الكسور ص ١١٩ #رياضيات الثالث ابتدائي #ثالث رياضيات الكسور المكافئة ست مريم"},{"id":"Z-lzkdZg1o4","lvl":"p","t":"الرياضيات للصف الخامس الابتدائي - الدرس الأول: مراتب الألوف","c":"مدرسة بلادي الابتدائية الأهلية المختلطة","v":240864,"pd":"2020-12-29","d":"11:55","desc":"مدرسة بلادي الابتدائية الاهلية المختلطة تباشر بنشر الدروس التعليمية لتلاميذها الأعزاء كتجربة لإنطلاق مشروع التعليم الإلكتروني -------------------------------------------------- ابتداءً من حيث انتهى الاخرون نساهم في رفع مستوى التعليم في بلدنا الحبيب العنوان بغداد_البنوك_حي التربية_ قرب جامع السادة النعيم للاستفسار : 📞 ٠٧٧١٠٦٧٩٤٤٤"},{"id":"4hQ7MqP6oOQ","lvl":"p","t":"الصف الخامس الإبتدائي ||رياضيات||الوحدة الأولى-الأعداد الطبيعية||الدرس الأول||مفهوم الأعداد الطبيعية","c":"د.صلاح عمر التعليمية[Math]","v":43783,"pd":"2022-11-21","d":"23:44","desc":"▼▼ لا تنسوا الاشتراك بالقناة بالضغط على زر \"اشتراك\" أو \"Subscribe\" لمتابعة كل جديد ▼▼ ولا تنسوا مشاركته مع أصدقائكم ... ▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼ -- أضغط الرابط لمشاهدة جميع دروس المقرر -- https://cutt.us/2dyuv ------------------------------------------------------------------------- ----- أضغط الرابط لمشاهدة دروس الوحدة الأولى ( الأعداد الطبيعية) ---- الدرس الأول: • الصف الخامس الإبتدائي ||رياضيات||الوحدة ال... الدرس الثاني: قابلية القسمة على 9 • الصف الخامس الإبتدائي ||رياضيات|| الوحدة ا... الدرس الثالث: قابلية القسمة على 4 • الصف الخامس الإبتدائي ||رياضيات||الوحدة ال... الدرس الرابع: قابلية القسمة "},{"id":"tkRGcMMRzi8","lvl":"p","t":"جمع الكسور ذات المقامات المختلفة وطرحها رياضيات الخامس الابتدائي ص ١٠٣.ست مريم","c":"ابسط الطرق للتعلم","v":3850903,"pd":"2021-05-09","d":"26:17","desc":"@ابسط الطرق للتعلم محتوى القناة دروس لكافة المراحل الابتدائية #جمع الكسور ذات المقامات المختلفة وطرحها #رياضيات الصف الخامس الابتدائي #حل تمارين رياضيات الخامس ص ١٠٣ #جمع #الكسور #طرح #الكسور #طرح وجمع الكسور ذات المقامات مختلفة #فقره أتأكد ص ١٠٣ رياضيات الخامس #رياضيات الخامس جمع الكسور #رياضيات الخامس ص ١٠٢ ست مريم"},{"id":"L2DZCKNJhMo","lvl":"m","t":"التناسب الدرس الأول رياضيات للصف الأول الإعدادي 2027 | الترم الأول اولي اعدادي مع مستر محمد هاني","c":"الرياضيات ببساطة - مستر محمد هاني","v":19961,"pd":"2026-08-14","d":"25:12","desc":"شرح التناسب أولى إعدادي 2027 | رياضيات أولى إعدادي الترم الأول 2027 مع مستر محمد هاني. في أول درس رياضيات لأولى إعدادي 2027 هنبدأ شرح النسبة والمعدل والتناسب بطريقة سهلة، مع حل التدريبات وإيجاد الحد المجهول باستخدام الضرب التبادلي. لكل طلاب أولى إعدادي 2027 في جميع أنحاء مصر النهاردة ميعادنا مع أول محاضرة من شرح منهج الرياضيات لأولى اعدادي الترم الأول 2027 واللي هنبدأها بشرح درس التناسب... في المحاضرة دي مع مستر محمد هاني هتساعدك تفهم أساسيات النسبة والتناسب من البداية، وتعرف الفرق بين النسبة والمعدل، وإزاي تتعامل مع النسب المتكافئة وتحل التناسبات وتوجد الحد المجهول باستخدام الضرب التبادلي بطر"},{"id":"MnJ24ZhgQ2A","lvl":"m","t":"الحصة الأولى | النسبة والتناسب | رياضيات أولى إعدادي 2027 🔥","c":"مستر محمد علاء | Mr. Mohamed Alaa","v":453,"pd":"2026-08-22","d":"49:03","desc":"أولى إعدادي.. البداية الحقيقية بدأت! في الفيديو ده هنشرح مع بعض درس النسبة والتناسب بطريقة سهلة وبسيطة، وهنفهم الفكرة من أساسها مع أهم الأفكار والتطبيقات اللي محتاج تعرفها من أول درس. 💪🧠 📌 محتوى الحصة: مفهوم النسبة خواص النسبة التناسب أهم الأفكار والتطبيقات تدريبات وأسئلة على الدرس 🎯 ركّز في الحصة، حل معايا خطوة بخطوة، واستعد إن مستواك في الرياضيات يتغير من أولها. 🔥 مستر محمد علاء | الفارس في الرياضيات 🐎❤️ #أولى_إعدادي #النسبة_والتناسب #رياضيات #مستر_محمد_علاء #الفارس_في_الرياضيات"},{"id":"PJy5n_2lFAY","lvl":"m","t":"الدرس الأول | مجموعة الأعداد الحقيقية - رياضيات تانية إعدادي 2025 منهج جديد بأسلوب سهل وواضح","c":"عبدالغني دويب","v":6828,"pd":"2025-07-29","d":"35:34","desc":"في الدرس الأول من منهج الرياضيات الجديد للصف الثاني الإعدادي 2025، هنتعرف على مجموعة الأعداد الحقيقية، ونعرف الفرق بين المجموعات المختلفة بطريقة مبسطة وسهلة. 📌 اللي هتتعلمه في الحصة: يعني إيه أعداد حقيقية؟ إزاي نميز بين المجموعات: الطبيعية، الصحيحة، النسبية، غير النسبية تمثيل الأعداد على خط الأعداد أفكار وأسئلة مهمة للامتحان\",\"styleRuns\":[{\"startIndex\":0,\"length\":332,\"styleRunExtensions\":{\"styleRunColorMapExtension\":{\"colorMap\":[{\"key\":\"USER_INTERFACE_THEME_DARK\",\"value\":4294967295},{\"key\":\"USER_INTERFACE_THEME_LIGHT\",\"value\":4279440147}]}},\"fontFamilyName\":\"Roboto\"}]},\"headerRuns\":[{\"startInd"},{"id":"qjuCjJ8tRfM","lvl":"m","t":"التطابق في الهندسة|الدرس الأول رياضيات الصف الثاني الإعدادي الترم الأول الوحدة الثالثة شرح سهل ومبسط","c":"عبدالغني دويب","v":3514,"pd":"2025-11-12","d":"55:31","desc":"شرح درس التطابق في الهندسة للصف الثاني الإعدادي الترم الأول الوحدة الثالثة 🧮 هتفهم يعني إيه تطابق وازاي نعرف الأشكال المتطابقة بسهولة وبطريقة بسيطة 👏 شرح سهل وممتع يساعدك تفهم الرياضيات مش تحفظها 💪 الفيديو مناسب لكل طلاب الصف الثاني الإعدادي وبيشرح أهم أفكار درس التطابق خطوة بخطوة ✨ 📘 المنهج: مادة الرياضيات فرع الهندسة الوحدة الثالثة الدرس الأول: التطابق لو فهمت الدرس ده خلاص 👏 الهندسة هتبقى لعبة بالنسبة لك 🎯 📢 اشترك في القناة وفعل الجرس 🔔 علشان توصلك كل دروس الرياضيات والهندسة أول بأول 💥 وسيب تعليق رأيك في الشرح علشان نطور دايمًا 💬 #التطابق #الهندسة #الصف_الثاني_الإعدادي #الترم_الأول #المنهج_"},{"id":"NL_junme0zs","lvl":"m","t":"تحليل الفرق بين مربعين ومجموع وفرق مكعبين | الصف الثاني الإعدادي","c":"الرياضيات ببساطة - مستر محمد هاني","v":11137,"pd":"2025-10-05","d":"35:27","desc":"الدرس الرابع رياضيات الصف الثاني الإعدادي – تحليل الحالات الخاصة (الفرق بين مربعين ومجموع وفرق مكعبين) – الوحدة الثانية – تانيه اعدادي المنهج الجديد 2026 – مستر محمد هاني شرح الدرس الرابع من الوحدة الثانية رياضيات تانية إعدادي – التحليل في الحالات الخاصة – الفرق بين مربعين ومكعبين – الترم الأول 2026 رياضيات تانية إعدادي – الوحدة الثانية – التحليل في الجبر – المنهج الجديد مع مستر محمد هاني ✅ لسه مش فاهم الفرق بين مربعين أو مجموع وفرق مكعبين في المنهج الجديد؟ 🤔 في الفيديو ده من سلسلة الرياضيات ببساطة مع مستر محمد هاني، هنتعلم تحليل الحالات الخاصة في الجبر بخطوات سهلة جدًا، وأمثلة محلولة من كتاب "},{"id":"1bo33rPTIs8","lvl":"m","t":"مراجعة الوحدة الأولى جبر تالتة إعدادي الترم الأول 2027 | قوانين الأسس والمعادلات الأسية بكل الأفكار","c":"الرياضيات ببساطة - مستر محمد هاني","v":163700,"pd":"2026-08-28","d":"1:19:46","desc":"مراجعة الوحدة الأولى جبر تالتة إعدادي الترم الأول 2027 | قوانين الأسس والمعادلات الأسية بكل الأفكار مراجعة الوحدة الأولى جبر تالتة إعدادي 2027 مع مستر محمد هاني، مراجعة شاملة على قوانين القوى والأسس والمعادلات الأسية وأهم أفكار الاختيار من متعدد والأسئلة المقالية في الترم الأول، مع حل تدريبات متدرجة تساعدك تثبت الوحدة قبل الامتحان. في المحاضرة هنبدأ بمراجعة أهم قوانين الأسس اللي لازم تكون ثابتة عندك، من ضرب وقسمة الأساسات المتشابهة وتوزيع الأس على الضرب والقسمة، لحد قاعدة أس فوق أس، والأس الصفري والأس السالب. وبعدها هنربط القوانين دي مباشرة بالأسئلة عشان تعرف تستخدم كل قاعدة في مكانها الصح بدل"},{"id":"7AgewQSM4mg","lvl":"h","t":"شرح الأعداد المركبة | جبر اولى ثانوي 2026 (الدرس الأول في الوحدة الثانية)","c":"المؤسس في الرياضيات - مستر كريم سليط","v":2184,"pd":"2025-08-04","d":"32:08","desc":"⭐⭐ شرح الأعداد المركبة من الصفر | جبر اولى ثانوي 2026 (الدرس الأول في الوحدة الثانية) ⭐⭐ طلاب الصف الأول الثانوي دفعة 2026 الأبطال! 👋 مستعدون لدخول عالم جديد من الأعداد؟ هذا الفيديو هو دليلك الشامل لفهم درس \"الأعداد المركبة\" (Complex Numbers) من البداية وحتى الاحتراف. سنبسط لك مفهوم العدد التخيلي (ت) ونشرح كل أفكار الدرس بطريقة لن تنساها أبداً. 🔢 في هذا الشرح التأسيسي الشامل، ستتعلم: لماذا احتجنا للأعداد التخيلية؟ (حل معادلة س² + 1 = 0). مفهوم العدد التخيلي (ت) وأن ت² = -1. قوى العدد التخيلي الصحيحة (ت، ت²، ت³، ت⁴) وكيفية تبسيطها بسهولة. ما هو العدد المركب؟ (صورته أ + ب ت) والجزء الحقيقي والجز"},{"id":"IaWTljEsrKc","lvl":"h","t":"الدوال الحقيقية الدرس الاول جبر للصف الثاني الثانوي ترم اول علمي ، ادبي | حصة 1","c":"مقهى الرياضيات","v":1300878,"pd":"2024-07-11","d":"44:57","desc":"لشراء \" مذكرات مقهى الرياضيات \" شرح ومراجعة ثانية ثانوي ترم اول التواصل واتساب على الرقم 01150520596 ================================= حصة اختر ومقالي جبر • أهم مسائل اختر مقالي جبر للصف الثاني الثا... ========================== الدوال الحقيقية الدرس الاول جبر للصف الثاني الثانوي ترم اول علمي ، ادبي | حصة 1 تحديد العلاقة دالة ام لا جبريا ، بيانيا من اختبار الخط الراسي ومن بيان العلاقة ، والمخطط السهمي ، البياني ايجاد مجال الدوال الحقيقية جبريا ايجاد مجال الدالة كثيرة الحدود ، الكسرية ، دالة الجذر النوني ، الدالة متعددة التعريف او مجزأة المجال مجال الجذر التربيعي والتكعيبي رياضيات - جبر الصف ال"},{"id":"n_UZEz7oQqI","lvl":"h","t":"مراجعة ليلة الامتحان تفاضل للصف الثاني الثانوي ترم اول علمي ، ادبي | الجزء الاول تلخيص التفاضل |ح 10","c":"مقهى الرياضيات","v":968078,"pd":"2023-09-21","d":"1:30:05","desc":"مراجعة ليلة الامتحان تفاضل للصف الثاني الثانوي ترم اول علمي ، ادبي | الجزء الاول تلخيص التفاضل | حصة 10 ملخص تفاضل ثانية ثانوي ترم اول راضيات - تفاضل الصف الثاني الثانوي الفصل الدراسي الاول تفاضل ثانية ثانوي ترم اول مقهى الرياضيات مستر احمد عبد العظيم , رياضيات ثانية ثانوي ترم اول ــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــ لشراء \" مذكرات مقهى الرياضيات \" شرح ومراجعة ثانية ثانوي ترم اول التواصل واتساب على الرقم 01150520596 ================================= حصة اختر ومقالي تفاضل • أهم مسائل اختر ، مقالي تفاضل للصف الثاني ا... ============"},{"id":"fdW_muU02Jg","lvl":"h","t":"تفاضل الدوال المثلثية | الدرس الاول | للصف الثالث الثانوى | رياضيات | مستر يوسف الشيخ","c":"joomatics - يوسف الشيخ","v":303,"pd":"2024-08-29","d":"31:57","desc":""},{"id":"AwlaHPwlmFs","lvl":"h","t":"ليالي الإمتحان | التفاضل والتكامل | شرح & حل المنهج كاملاً | الصف الثالث الثانوي 2026","c":"ENG Mostafa hamdy","v":558,"pd":"2026-07-09","d":"5:37:15","desc":"#رياضيات #تالتة_ثانوي #ثانوية_عامة2026 #ليالي_الامتحان #النماذج_الاسترشادية #الجبر #التفاضل_والتكامل"},{"id":"gGrqJotS-Yk","lvl":"h","t":"رياضيات 2 - ثاني ثانوي - درس : الأعداد المركّبة","c":"علي العنبري رياضيات","v":756396,"pd":"2022-10-17","d":"13:13","desc":"Snapchat : / t.al3nbari Tik Tok : / ali_alanbari_math Telegram : https://t.me/Alanbari8 —-—-—-—-—-—-—-—-—-—-—-—-—-— #ثانوي #رياضيات #ثاني_ثانوي #الفصل_الأول #درس #الأعداد #المركبة #الوحدة #الثالثة"}];
+const NORMAL = [{"id":"TjPFZaMe2yw","t":"3 tips on how to study effectively","c":"TED-Ed","v":0,"pd":"","d":"5:08","topic":"مهارات الدراسة"},{"id":"dItUGF8GdTw","t":"5 tips to improve your critical thinking - Samantha Agoos","c":"TED-Ed","v":0,"pd":"","d":"4:30","topic":"التفكير النقدي"},{"id":"fJBlEPOj4Fk","t":"How did they build the Great Pyramid of Giza? - Soraya Field Fiorio","c":"TED-Ed","v":0,"pd":"","d":"5:33","topic":"تاريخ"},{"id":"Z8dZSySRX_g","t":"Why was the Rosetta Stone so important? - Franziska Naether","c":"TED-Ed","v":0,"pd":"","d":"5:17","topic":"تاريخ"},{"id":"fVcKBox97P0","t":"History vs. Egypt’s \"most powerful\" pharaoh - Jessica Tomkins","c":"TED-Ed","v":0,"pd":"","d":"6:25","topic":"تاريخ"},{"id":"JufLDxmCwB0","t":"The operating system of life - George Zaidan and Charles Morton","c":"TED-Ed","v":0,"pd":"","d":"4:01","topic":"علوم"},{"id":"fHztd6k5ZXY","t":"A guide to the energy of the Earth - Joshua M. Sneideman","c":"TED-Ed","v":0,"pd":"","d":"4:44","topic":"علوم"},{"id":"vvtPJKWUb2g","t":"How tall can a tree grow? - Valentin Hammoudi","c":"TED-Ed","v":0,"pd":"","d":"4:45","topic":"علوم"},{"id":"UukRgqzk-KE","t":"Why does ice float in water? - George Zaidan and Charles Morton","c":"TED-Ed","v":0,"pd":"","d":"3:56","topic":"علوم"},{"id":"p4pWafuvdrY","t":"How do ocean currents work? - Jennifer Verduin","c":"TED-Ed","v":0,"pd":"","d":"4:34","topic":"علوم"}];
+const ALL_VIDEOS = LIB.concat(NORMAL);
 const LVL = {p:"ابتدائي", m:"إعدادي", h:"ثانوي"};
 const LVL_C = {p:"#1F8A6B", m:"#B4701A", h:"#6C4AB6"};
-const BYID = {}; LIB.forEach(function(v){ BYID[v.id] = v; });
+const BYID = {}; ALL_VIDEOS.forEach(function(v){ BYID[v.id] = v; });
 
 const $ = function(s, r){ return (r||document).querySelector(s); };
 const $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
 function esc(s){
   return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
-const thumb = function(id){ return "https://i.ytimg.com/vi/" + id + "/mqdefault.jpg"; };
+const thumb = function(id){ return "https://i.ytimg.com/vi/" + id + "/" + (energyOn() ? "default.jpg" : "mqdefault.jpg"); };
 
 /* ---- أرقام عربية زي يوتيوب ---- */
 function fmtViews(n){
@@ -449,7 +455,8 @@ function norm(s){
 }
 
 /* ---- التخزين على الجهاز ---- */
-var K = {theme:"em.v1.theme", saved:"em.v1.saved", pls:"em.v1.playlists"};
+var K = {theme:"em.v1.theme", energy:"em.v1.energy", saved:"em.v1.saved", pls:"em.v1.playlists"};
+function energyOn(){ try{ return localStorage.getItem(K.energy) === "on"; }catch(e){ return false; } }
 function readJSON(k, def){
   try{ var s = localStorage.getItem(k); return s ? JSON.parse(s) : def; }catch(e){ return def; }
 }
@@ -516,7 +523,8 @@ function cardHTML(v, opt){
   var ag = ago(v.pd);
   if (ag) meta.push(ag);
   var rm = opt.removable ? '<button class="rm" data-rm="' + esc(v.id) + '" aria-label="شيل الفيديو">×</button>' : '';
-  var badge = v.lvl ? '<span class="lvl">' + LVL[v.lvl] + '</span>' : '';
+  var badgeText = v.lvl ? LVL[v.lvl] : (v.topic || "");
+  var badge = badgeText ? '<span class="lvl">' + esc(badgeText) + '</span>' : '';
   return '<article class="card">'
     + '<a class="thumb" href="#/watch/' + v.id + '" aria-label="' + esc(v.t) + '">'
     +   rm
@@ -567,6 +575,24 @@ function applyTheme(){
   if (mt) mt.setAttribute("content", dark ? "#0E0C14" : "#6C4AB6");
 }
 
+function applyEnergy(){
+  var enabled = energyOn();
+  document.documentElement.setAttribute("data-energy-saver", enabled ? "on" : "off");
+  var btn = $("#energyBtn");
+  if (btn){
+    btn.classList.toggle("on", enabled);
+    btn.setAttribute("aria-pressed", enabled ? "true" : "false");
+    btn.setAttribute("aria-label", enabled ? "إيقاف وضع توفير الطاقة" : "تشغيل وضع توفير الطاقة");
+    btn.title = enabled ? "توفير الطاقة: شغال" : "وضع توفير الطاقة";
+  }
+  $$("img[src*=\"/vi/\"]").forEach(function(img){
+    var match = img.src.match(/\/vi\/([A-Za-z0-9_-]{11})\//);
+    if (!match) return;
+    var next = thumb(match[1]);
+    if (img.getAttribute("src") !== next){ img.classList.remove("in"); img.src = next; }
+  });
+}
+
 /* ---- تنبيه صغير ---- */
 var toastT = 0;
 function toast(msg){
@@ -595,6 +621,7 @@ function renderSidebar(active){
   };
   $("#sidebar").innerHTML = '<div class="snav">'
     + a("#/", I.home, "الرئيسية", active === "home")
+    + a("#/normal", I.play, "فيديوهات عادية", active === "normal")
     + a("#/saved", I.save, "المحفوظات", active === "saved")
     + '<div class="sep"></div>'
     + '<div class="cap">المستويات</div>'
@@ -634,6 +661,7 @@ function chipsHTML(active){
     + c("#/lvl/p", "ابتدائي", active === "p")
     + c("#/lvl/m", "إعدادي", active === "m")
     + c("#/lvl/h", "ثانوي", active === "h")
+    + c("#/normal", "فيديوهات عادية", active === "normal")
     + c("#/saved", "المحفوظات", active === "saved")
     + '</div>';
 }
@@ -663,10 +691,23 @@ function viewHome(){
     var items = LIB.filter(function(v){ return v.lvl === lv; });
     html += '<section>' + secHead(LVL[lv], items.length + " دروس", "#/lvl/" + lv) + grid(items) + '</section>';
   });
+  html += '<section>' + secHead("فيديوهات عادية", NORMAL.length + " فيديوهات", "#/normal") + grid(NORMAL.slice(0, 4)) + '</section>';
   html += footHTML();
   main.innerHTML = html;
   hydrate(main);
   renderSidebar("home"); renderBnav("home");
+  window.scrollTo(0, 0);
+}
+
+/* ---- فيديوهات عادية ---- */
+function viewNormal(){
+  var main = $("#main");
+  main.innerHTML = chipsHTML("normal")
+    + secHead("فيديوهات عادية", NORMAL.length + " فيديوهات")
+    + grid(NORMAL)
+    + footHTML();
+  hydrate(main);
+  renderSidebar("normal"); renderBnav("home");
   window.scrollTo(0, 0);
 }
 
@@ -751,8 +792,8 @@ function viewWatch(id){
   var ag = ago(v.pd); if (ag) stats.push(ag);
   if (v.d) stats.push("المدة " + v.d);
 
-  var up = LIB.filter(function(x){ return x.id !== id; });
-  var same = v.lvl ? up.filter(function(x){ return x.lvl === v.lvl; }) : [];
+  var up = ALL_VIDEOS.filter(function(x){ return x.id !== id; });
+  var same = v.topic ? up.filter(function(x){ return x.topic === v.topic; }) : (v.lvl ? up.filter(function(x){ return x.lvl === v.lvl; }) : []);
   var other = up.filter(function(x){ return same.indexOf(x) === -1; });
   var next = same.concat(other).slice(0, 10);
 
@@ -970,7 +1011,7 @@ function viewSearch(q){
     return;
   }
   var nq = norm(q);
-  var local = LIB.filter(function(v){ return norm(v.t + " " + v.c).indexOf(nq) > -1; });
+  var local = ALL_VIDEOS.filter(function(v){ return norm(v.t + " " + v.c).indexOf(nq) > -1; });
   var html = '<div class="shead"><h2>نتايج «' + esc(q) + '»</h2>'
     + '<span>' + (local.length ? local.length + " في مكتبتك" : "مفيش في المكتبة") + '</span></div>';
   html += local.length ? grid(local) : '';
@@ -992,7 +1033,7 @@ function viewSearch(q){
         + '<a class="link" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=' + encodeURIComponent(q) + '">فتح البحث على يوتيوب</a></div>';
       return;
     }
-    var seen = {}; LIB.forEach(function(v){ seen[v.id] = 1; });
+    var seen = {}; ALL_VIDEOS.forEach(function(v){ seen[v.id] = 1; });
     items = items.filter(function(v){ if (seen[v.id]) return false; seen[v.id] = 1; return true; });
     if (!items.length){
       el.innerHTML = '<div class="state"><b>مفيش نتايج زيادة</b>جرّبي كلمة تانية، مثلًا: كسور، هندسة، تفاضل.</div>';
@@ -1025,6 +1066,7 @@ function render(){
   closeSheet();
   if (k === "lvl") return viewLevel(s[1] === "m" ? "m" : s[1] === "h" ? "h" : "p");
   if (k === "saved") return viewSaved();
+  if (k === "normal") return viewNormal();
   if (k === "pls") return viewPls();
   if (k === "pl") return viewPl(s[1]);
   if (k === "watch" && s[1]) return viewWatch(s[1]);
@@ -1078,6 +1120,11 @@ $("#themeBtn").addEventListener("click", function(){
   try{ localStorage.setItem(K.theme, next); }catch(e){}
   applyTheme();
 });
+$("#energyBtn").addEventListener("click", function(){
+  try{ localStorage.setItem(K.energy, energyOn() ? "off" : "on"); }catch(e){}
+  applyEnergy();
+  toast(energyOn() ? "وضع توفير الطاقة شغال" : "وضع توفير الطاقة متوقف");
+});
 window.addEventListener("hashchange", render);
 window.addEventListener("keydown", function(e){
   if (e.key === "/" && document.activeElement !== $("#q")){
@@ -1093,6 +1140,7 @@ window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").addEventL
 
 /* ---- تشغيل ---- */
 applyTheme();
+applyEnergy();
 render();
 </script>
 </body>
