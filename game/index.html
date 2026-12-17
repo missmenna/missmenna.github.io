@@ -68,22 +68,20 @@
     filter:drop-shadow(0 6px 24px rgba(255,90,160,.35))}
   .sub{margin:2px 0 12px;font-size:12.5px;font-weight:600;opacity:.66;letter-spacing:.2px}
 
-  /* level cards */
-  .levels{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;width:100%;max-width:420px;margin-bottom:12px}
-  .lvl{position:relative;border-radius:15px;padding:0;overflow:hidden;border:1.5px solid rgba(255,255,255,.13);
-    background:rgba(255,255,255,.05);display:flex;flex-direction:column;align-items:stretch;
-    transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
-  .lvl canvas{display:block;width:100%;height:auto;aspect-ratio:1.45/1}
-  .lvl span{font-size:10px;font-weight:800;padding:4px 2px 5px;letter-spacing:-.2px;
-    background:rgba(8,4,15,.72);line-height:1.15}
-  .lvl .num{position:absolute;top:3px;right:4px;font-size:9.5px;font-weight:800;
-    background:rgba(6,3,14,.66);border-radius:7px;padding:1px 5px;opacity:.9}
-  .lvl.sel{border-color:rgba(255,255,255,.85);box-shadow:0 0 0 2px rgba(139,92,255,.65),0 10px 26px rgba(139,92,255,.35);
-    transform:translateY(-2px)}
-  .lvl.locked{filter:grayscale(.75) brightness(.62)}
-  .lvl.locked span{opacity:.75}
-  .lvl .lock{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-    font-size:19px;background:rgba(5,2,12,.42)}
+  /* worlds + level grid */
+  .worlds{display:flex;gap:6px;justify-content:center;width:100%;max-width:430px;margin-bottom:8px;flex-wrap:wrap}
+  .wbtn{border:1.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;
+    border-radius:12px;padding:6px 10px;font-size:11px;font-weight:800;font-family:inherit;cursor:pointer}
+  .wbtn.sel{border-color:rgba(255,255,255,.85);box-shadow:0 0 0 2px rgba(139,92,255,.55);background:rgba(139,92,255,.22)}
+  .lvlgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;width:100%;max-width:430px;
+    max-height:150px;overflow-y:auto;padding:2px;margin-bottom:8px}
+  .lvbtn{border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.06);color:#fff;
+    border-radius:8px;padding:5px 0;font-size:10.5px;font-weight:800;font-family:inherit;cursor:pointer;
+    font-variant-numeric:tabular-nums;line-height:1.15}
+  .lvbtn.done{background:rgba(94,200,150,.22);border-color:rgba(94,200,150,.55);color:#c9ffe6}
+  .lvbtn.locked{opacity:.42;font-size:9px}
+  .lvbtn.sel{border-color:#fff;box-shadow:0 0 0 2px rgba(255,120,190,.6);background:rgba(255,95,160,.28)}
+  .progTxt{font-size:10.5px;font-weight:700;opacity:.55;margin-bottom:6px}
 
   /* character picker */
   .picker{display:flex;gap:7px;justify-content:center;margin-bottom:10px}
@@ -94,7 +92,7 @@
   .char span{font-size:9.5px;font-weight:700;opacity:.72}
   .char.sel{border-color:rgba(255,120,190,.9);box-shadow:0 0 0 2px rgba(255,90,160,.35);transform:translateY(-2px)}
 
-  .hints{font-size:11px;font-weight:600;opacity:.62;line-height:1.6;margin-bottom:9px}
+  .hints{font-size:10.5px;font-weight:600;opacity:.62;line-height:1.6;margin-bottom:9px}
   .keys{font-size:10.5px;opacity:.42;margin-bottom:8px}
   .btn{border:0;border-radius:16px;padding:13px 30px;font-size:16px;font-weight:800;color:#150a24;
     background:linear-gradient(180deg,#ffe3a8,#ffc75a 55%,#ff9d3d);
@@ -148,7 +146,9 @@
   <div class="screen" id="startScreen">
     <h1 class="title" id="gameTitle">Run</h1>
     <p class="sub">اختاري المرحلة والشخصية واجري</p>
-    <div class="levels" id="levels"></div>
+    <div class="worlds" id="worlds"></div>
+    <div class="lvlgrid" id="levels"></div>
+    <div class="progTxt" id="progTxt">٠ / ٢٠٠ مرحلة</div>
     <div class="picker" id="picker"></div>
     <div class="hints">👉 اسحبي يمين/شمال للحارة · ⬆️ فوق للقفز · ⬇️ تحت للانزلاق</div>
     <div class="keys">كيبورد: الأسهم أو WASD — المسافة للقفز</div>
@@ -296,12 +296,34 @@
     }
   };
 
-  var LEVELS = [
-    { id:'city',   theme:'city',   goal:600,  base:20, accel:0.85, cap:34 },
-    { id:'snow',   theme:'snow',   goal:800,  base:21, accel:0.90, cap:36 },
-    { id:'road',   theme:'road',   goal:1000, base:22, accel:0.95, cap:38 },
-    { id:'desert', theme:'desert', goal:1200, base:23, accel:1.00, cap:40 }
+  var WORLDS = [
+    { theme:'city',   name:'مدينة الليل' },
+    { theme:'snow',   name:'التلج' },
+    { theme:'road',   name:'طريق العربيات' },
+    { theme:'desert', name:'الصحرا' }
   ];
+  var PER_WORLD = 50;
+  var LEVELS = [];
+  for (var wi = 0; wi < WORLDS.length; wi++){
+    for (var li2 = 0; li2 < PER_WORLD; li2++){
+      var tw = li2 / (PER_WORLD - 1);
+      LEVELS.push({
+        world: wi,
+        n: li2 + 1,
+        id: WORLDS[wi].theme + '-' + (li2 + 1),
+        theme: WORLDS[wi].theme,
+        goal: 420 + wi * 90 + li2 * 34,
+        base: 17 + wi * 1.6 + tw * 8.5,
+        accel: 0.55 + wi * 0.10 + tw * 0.55,
+        cap: 30 + wi * 2.5 + tw * 12,
+        density: 1 + wi * 0.12 + tw * 0.95
+      });
+    }
+  }
+  function levelLabel(i){
+    var L = LEVELS[i];
+    return WORLDS[L.world].name + ' · ' + arNum(L.n);
+  }
 
   var lvlIndex = 0;
   var unlocked = 1;
@@ -323,6 +345,8 @@
   function getHi(){ return parseInt(read('instinct.runner.hi', '0'), 10) || 0; }
   function setHi(v){ store('instinct.runner.hi', String(v)); }
   function getUnlocked(){ var n = parseInt(read('runner.unlocked', '1'), 10) || 1; return Math.max(1, Math.min(LEVELS.length, n)); }
+  function getDone(id){ return read('runner.done.' + id, '0') === '1'; }
+  function setDone(id){ store('runner.done.' + id, '1'); }
   function setUnlocked(n){ store('runner.unlocked', String(n)); }
   function getBest(id){ return parseInt(read('runner.best.' + id, '0'), 10) || 0; }
   function setBest(id, v){ if (v > getBest(id)) store('runner.best.' + id, String(Math.floor(v))); }
@@ -502,60 +526,78 @@
     return cv;
   }
 
-  function buildLevels(){
-    elLevels.innerHTML = '';
-    for (var i = 0; i < LEVELS.length; i++){
-      (function(idx){
-        var L = LEVELS[idx], t = THEMES[L.theme];
-        var d = document.createElement('div');
-        d.className = 'lvl';
-        d.setAttribute('role', 'button');
-        d.appendChild(themePreview(t));
-        var num = document.createElement('b');
-        num.className = 'num';
-        num.textContent = arNum(idx + 1);
-        d.appendChild(num);
-        var sp = document.createElement('span');
-        sp.textContent = t.label;
-        d.appendChild(sp);
-        d.addEventListener('click', function(e){
+  var curWorld = 0;
+
+  function buildWorlds(){
+    var box = document.getElementById('worlds');
+    box.innerHTML = '';
+    for (var w = 0; w < WORLDS.length; w++){
+      (function(wi2){
+        var b = document.createElement('button');
+        b.className = 'wbtn';
+        b.type = 'button';
+        b.textContent = WORLDS[wi2].name;
+        b.addEventListener('click', function(e){
           e.stopPropagation();
-          selectLevel(idx);
+          curWorld = wi2;
+          buildLevelGrid();
+          paintLevels();
           sfxTap();
         });
-        elLevels.appendChild(d);
+        box.appendChild(b);
+      })(w);
+    }
+  }
+
+  function buildLevelGrid(){
+    var box = elLevels;
+    box.innerHTML = '';
+    var base = curWorld * PER_WORLD;
+    for (var i = 0; i < PER_WORLD; i++){
+      (function(idx){
+        var b = document.createElement('button');
+        b.className = 'lvbtn';
+        b.type = 'button';
+        b.textContent = arNum(idx + 1);
+        b.addEventListener('click', function(e){
+          e.stopPropagation();
+          selectLevel(base + idx);
+          sfxTap();
+        });
+        box.appendChild(b);
       })(i);
     }
-    paintLevels();
   }
 
   function paintLevels(){
+    var wb = document.getElementById('worlds').children;
+    for (var w = 0; w < wb.length; w++) wb[w].classList.toggle('sel', w === curWorld);
     var kids = elLevels.children;
     for (var i = 0; i < kids.length; i++){
-      var locked = i + 1 > unlocked;
+      var gi = curWorld * PER_WORLD + i;
+      var locked = gi + 1 > unlocked;
+      var done = getDone(LEVELS[gi].id);
       kids[i].classList.toggle('locked', locked);
-      kids[i].classList.toggle('sel', i === lvlIndex);
-      var lock = kids[i].querySelector('.lock');
-      if (locked && !lock){
-        var l = document.createElement('div');
-        l.className = 'lock';
-        l.textContent = '🔒';
-        kids[i].appendChild(l);
-      } else if (!locked && lock){
-        kids[i].removeChild(lock);
-      }
+      kids[i].classList.toggle('done', done);
+      kids[i].classList.toggle('sel', gi === lvlIndex);
+      kids[i].textContent = arNum(i + 1) + (done && !locked ? '✓' : '');
     }
+    var total = LEVELS.length, doneCount = 0;
+    for (var d = 0; d < total; d++) if (getDone(LEVELS[d].id)) doneCount++;
+    var st = document.getElementById('progTxt');
+    if (st) st.textContent = arNum(doneCount) + ' / ' + arNum(total) + ' مرحلة';
   }
 
   function selectLevel(i){
-    if (i + 1 > unlocked) return;
+    if (i + 1 > unlocked || i < 0 || i >= LEVELS.length) return;
     lvlIndex = i;
+    curWorld = LEVELS[i].world;
     TH = THEMES[LEVELS[i].theme];
     player.x = 0; player.lane = 1; player.y = 0; player.vy = 0; player.air = false; player.slide = 0;
+    buildLevelGrid();
     paintLevels();
-    elLevel.textContent = 'المرحلة ' + arNum(i + 1);
+    elLevel.textContent = levelLabel(i);
     elGoal.textContent = arNum(LEVELS[i].goal) + ' م';
-    updateStartHi();
   }
 
   function updateStartHi(){
@@ -629,6 +671,7 @@
     if (score > hi){ hi = Math.floor(score); setHi(hi); }
     setBest(LEVELS[lvlIndex].id, score);
     var gained = false;
+    setDone(LEVELS[lvlIndex].id);
     if (lvlIndex + 1 >= unlocked && lvlIndex + 1 < LEVELS.length){
       unlocked = lvlIndex + 2;
       setUnlocked(unlocked);
@@ -637,9 +680,9 @@
     elWinScore.textContent = String(Math.floor(score));
     elWinCoins.textContent = String(coins);
     elWinHi.textContent = String(hi);
-    elWinLine.textContent = 'وصلتي لآخر ' + TH.label + ' — ' + arNum(LEVELS[lvlIndex].goal) + ' متر';
+    elWinLine.textContent = 'خلصتي ' + levelLabel(lvlIndex) + ' — ' + arNum(LEVELS[lvlIndex].goal) + ' متر';
     elWinUnlock.classList.toggle('hide', !gained);
-    if (gained) elWinUnlock.textContent = '🔓 اتفتحت مرحلة ' + arNum(lvlIndex + 2) + ' — ' + THEMES[LEVELS[lvlIndex + 1].theme].label;
+    if (gained) elWinUnlock.textContent = '🔓 اتفتحت ' + levelLabel(lvlIndex + 1);
     document.getElementById('nextBtn').textContent = (lvlIndex + 1 < LEVELS.length) ? 'المرحلة الجاية' : 'المراحل';
     paintLevels();
     document.body.classList.remove('playing');
@@ -680,7 +723,9 @@
       obstacles.push({
         lane: lane, x: laneX(lane), z: z + (k === 1 ? 2.6 : 0),
         type: type, ride: 0, seed: Math.random(),
-        vs: (TH.id === 'road' && (type === 'tall' || type === 'ride')) ? (0.45 + Math.random() * 0.40) : 0,
+        vs: (TH.id === 'road' && (type === 'tall' || type === 'ride')) ? (0.55 + Math.random() * 0.45)
+          : ((TH.id === 'city' && (type === 'tall' || type === 'ride')) ? (0.22 + Math.random() * 0.20)
+          : ((TH.id === 'snow' && type === 'ride') ? 0.12 : 0)),
         w: (type === 'tall' || type === 'ride') ? 0.96 : 0.9,
         d: d,
         y0: type === 'high' ? 0.92 : 0,
@@ -708,7 +753,7 @@
       });
     }
 
-    var gap = 13 + speed * 0.22 + Math.random() * 6;
+    var gap = (13 + speed * 0.22 + Math.random() * 6) / (LEVELS[lvlIndex].density || 1);
     spawnTimer = gap / speed;
   }
 
@@ -738,7 +783,7 @@
         o = obstacles[i];
         if (o.type !== 'ride') continue;
         if (Math.abs(o.z) < o.d * 0.5 && Math.abs(player.x - o.x) < o.w * 0.5 + 0.26){
-          if (player.y >= o.y1 - 0.30 && o.y1 > support){ support = o.y1; ride = o; }
+          if (player.y >= o.y1 - 0.45 && o.y1 > support){ support = o.y1; ride = o; }
         }
       }
 
@@ -756,8 +801,8 @@
             if (o.type === 'low') clear = player.y > HIT_LOW;
             else if (o.type === 'high') clear = player.slide > 0 && player.y < 0.35;
             else if (o.type === 'ride'){
-              if (player.y >= o.y1 - 0.16) clear = true;
-              else if (player.y > 0.50){
+              if (player.y >= o.y1 - 0.42) clear = true;
+              else if (player.y > o.y1 * 0.22){
                 player.y = o.y1; player.vy = 0; player.air = false; clear = true;
               }
             }
@@ -1848,7 +1893,7 @@
       ctx.fillStyle = 'rgba(255,225,180,.55)'; ctx.fill();
     }
   }
-    function project(x, y, z){
+  function project(x, y, z){
       var dz = z - CAM_Z;
       if (dz < 0.35) dz = 0.35;
       var s = f / dz;
@@ -2551,7 +2596,7 @@
         })(CHARS[i]);
       }
     }
-  /* ================= render ================= */
+    /* ================= render ================= */
   var vig = null;
 
   function resize(){
@@ -2722,7 +2767,8 @@
   resize();
   buildGround();
   buildWeather();
-  buildLevels();
+  buildWorlds();
+  buildLevelGrid();
   buildPicker();
   selectLevel(Math.min(unlocked - 1, LEVELS.length - 1));
   showStart();
@@ -2774,7 +2820,7 @@
 /* ---------- PWA: offline ---------- */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js', { scope: './' }).then(function (reg) {
+    navigator.serviceWorker.register('sw.js?v=7', { scope: './' }).then(function (reg) {
       window.__swReady = true;
       reg.addEventListener('updatefound', function () {
         var w = reg.installing;
@@ -2788,6 +2834,9 @@ if ('serviceWorker' in navigator) {
     }).catch(function (e) { window.__swError = String(e); });
   });
   /* keep the page alive when the installed app is reopened */
+  navigator.serviceWorker.getRegistrations().then(function (rs) {
+    for (var i = 0; i < rs.length; i++) { try { rs[i].update(); } catch (e) {} }
+  }).catch(function () {});
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'visible' && navigator.serviceWorker.controller) {
       /* nothing needed: cache-first keeps everything local */
