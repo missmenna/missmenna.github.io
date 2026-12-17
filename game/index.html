@@ -709,7 +709,7 @@
 
   function updateStartHi(){
     var b = document.getElementById('startHi');
-    if (b) b.textContent = String(hi);
+    if (b) b.textContent = arNum(hi);
   }
 
   /* ================= game flow ================= */
@@ -769,9 +769,9 @@
     if (newRecord){ hi = Math.floor(score); setHi(hi); }
     setBest(LEVELS[lvlIndex].id, score);
     setBank(getBank() + coins);
-    elFinal.textContent = String(Math.floor(score));
-    elFinalCoins.textContent = String(coins);
-    elFinalHi.textContent = String(hi);
+    elFinal.textContent = arNum(Math.floor(score));
+    elFinalCoins.textContent = arNum(coins);
+    elFinalHi.textContent = arNum(hi);
     elNewHi.classList.toggle('hide', !newRecord);
     document.body.classList.remove('playing');
     elOver.classList.remove('hide');
@@ -792,8 +792,8 @@
       gained = true;
     }
     elWinScore.textContent = arNum(Math.round(dist));
-    elWinPts.textContent = String(Math.floor(score));
-    elWinCoins.textContent = String(coins);
+    elWinPts.textContent = arNum(Math.floor(score));
+    elWinCoins.textContent = arNum(coins);
     elWinLine.textContent = 'خلصتي ' + levelLabel(lvlIndex) + ' — ' + arNum(LEVELS[lvlIndex].goal) + ' متر';
     elWinUnlock.classList.toggle('hide', !gained);
     if (gained) elWinUnlock.textContent = '🔓 اتفتحت ' + levelLabel(lvlIndex + 1);
@@ -1098,9 +1098,9 @@
     updateSparks(dt);
     updateWeather(dt);
 
-    var sc = String(Math.floor(score));
+    var sc = arNum(Math.floor(score));
     if (elScore.textContent !== sc) elScore.textContent = sc;
-    var cc = String(coins);
+    var cc = arNum(coins);
     if (elCoins.textContent !== cc) elCoins.textContent = cc;
     if (state === 'play'){
       var pct = Math.min(100, (dist / L.goal) * 100);
@@ -3014,7 +3014,7 @@
 /* ---------- PWA: offline ---------- */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js?v=11', { scope: './' }).then(function (reg) {
+    navigator.serviceWorker.register('sw.js?v=12', { scope: './' }).then(function (reg) {
       window.__swReady = true;
       reg.addEventListener('updatefound', function () {
         var w = reg.installing;
