@@ -209,6 +209,7 @@
   var shake = 0, flash = 0;
   var magnetT = 0, shieldT = 0, invulnT = 0;
   var catchT = 0;
+  var chaserAlpha = 1;
 
   var player = { lane: 1, x: 0, y: 0, vy: 0, air: false, slide: 0, blink: 0, tilt: 0, rot: 0, crashT: 0 };
 
@@ -574,7 +575,7 @@
     player.air = false; player.slide = 0; player.tilt = 0; player.blink = 0;
     player.rot = 0; player.crashT = 0;
     spawnTimer = 1.6; shake = 0; flash = 0; runPhase = 0; catchT = 0;
-    chase.lunge = 0;
+    chase.lunge = 0; chaserAlpha = 1;
     elStart.classList.add('hide');
     elOver.classList.add('hide');
     elWin.classList.add('hide');
@@ -859,6 +860,9 @@
     player.tilt += ((targetX - player.x) * 1.7 - player.tilt) * (1 - Math.exp(-9 * dt));
 
     chase.lunge = (state === 'crash') ? Math.min(1, player.crashT / 0.30) : Math.max(0, chase.lunge - dt * 3);
+    if (state === 'crash') chaserAlpha = Math.max(0, 1 - player.crashT / 0.40);
+    else if (state === 'over' || state === 'complete') chaserAlpha = 0;
+    else chaserAlpha = 1;
     chase.cx += (player.x * 0.40 - chase.cx) * (1 - Math.exp(-3.0 * dt));
     dogC.cx  += (player.x * 0.30 - dogC.cx)  * (1 - Math.exp(-2.4 * dt));
     if (state === 'play' || state === 'start'){
@@ -2128,8 +2132,12 @@
   
     function drawChaser(){
       if (state === 'start') return;
+      if (chaserAlpha <= 0.01) return;
+      ctx.save();
+      ctx.globalAlpha = chaserAlpha;
       drawDog();
       drawGuard();
+      ctx.restore();
     }
   
     function drawRunner(t){
@@ -2737,6 +2745,7 @@
     get coins(){ return coins; },
     get hi(){ return hi; },
     get speed(){ return speed; },
+    get chaser(){ return chaserAlpha; },
     get dist(){ return dist; },
     get goal(){ return LEVELS[lvlIndex].goal; },
     get player(){ return { lane:player.lane, x:player.x, y:player.y, air:player.air, slide:player.slide, rot:player.rot }; },
