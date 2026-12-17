@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#D6336C">
+<meta name="description" content="مريم — مكتبة فيديوهات ٣ ثانوي أدبي: تاريخ، جغرافيا، إنجليزي، عربي، فرنساوي. مدرسين مصريين، من غير شورتس ولا أغاني ولا تعليقات.">
+<title>مريم — فيديوهات ٣ ثانوي أدبي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="mariam-manifest.json">
+<link rel="apple-touch-icon" href="mariam-icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="mariam-icon-192.png">
+<style>
+:root{
+  --brand:#D6336C; --brand-2:#F06292; --brand-soft:#FDE9F0; --brand-ink:#9B1C4E;
+  --bg:#FFFFFF; --bg-soft:#FFF6F9; --surface:#FFFFFF; --text:#1A1014; --muted:#7A6470;
+  --line:#F4E3EA; --chip:#FCEFF4; --chip-h:#F8DEE8; --hover:#FFF4F8;
+  --shadow-sm:0 1px 2px rgba(24,16,50,.05);
+  --shadow:0 2px 6px rgba(24,16,50,.06), 0 14px 30px -18px rgba(24,16,50,.35);
+  --r-lg:16px; --r-md:12px; --r-sm:9px;
+  --topbar:56px;
+}
+html[data-theme="dark"]{
+  --brand:#FF8FB1; --brand-2:#F06292; --brand-soft:#3B1B28; --brand-ink:#FFD3E1;
+  --bg:#140D11; --bg-soft:#1B1218; --surface:#1F151B; --text:#F8EEF2; --muted:#B79FA9;
+  --line:#33222C; --chip:#241820; --chip-h:#31212B; --hover:#1F151B;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.5);
+  --shadow:0 2px 8px rgba(0,0,0,.45), 0 18px 36px -22px rgba(0,0,0,.9);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;max-width:100%}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:"Cairo","Segoe UI",Tahoma,system-ui,-apple-system,"Noto Kufi Arabic",sans-serif;
+  font-size:14.5px; line-height:1.65; -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(58px + env(safe-area-inset-bottom));
+}
+body.no-scroll{overflow:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input{font-family:inherit}
+:focus-visible{outline:2.5px solid var(--brand);outline-offset:2px;border-radius:8px}
+::selection{background:var(--brand-soft);color:var(--brand-ink)}
+svg{display:block}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-thumb{background:var(--chip-h);border-radius:9px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+  padding:8px 12px; min-height:var(--topbar);
+  background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:saturate(1.6) blur(14px); -webkit-backdrop-filter:saturate(1.6) blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:9px;order:1;flex:1 1 auto;min-width:0}
+.brand .mark{
+  width:34px;height:34px;border-radius:11px;flex:0 0 auto;display:grid;place-items:center;
+  background:linear-gradient(145deg,var(--brand-2),var(--brand));color:#fff;
+  box-shadow:0 6px 16px -6px color-mix(in srgb, var(--brand) 70%, transparent);
+}
+.brand b{font-size:15.5px;font-weight:700;letter-spacing:-.2px;white-space:nowrap}
+.brand small{display:block;font-size:10.5px;color:var(--muted);font-weight:500;line-height:1.1;margin-top:-1px}
+.tb-actions{order:2;display:flex;align-items:center;gap:6px}
+.icon-btn{
+  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--text);
+  transition:background .18s ease, transform .18s ease;
+}
+.icon-btn:hover{background:var(--chip)}
+.icon-btn.on{background:var(--brand-soft);color:var(--brand)}
+.icon-btn:active{transform:scale(.94)}
+.avatar{
+  width:34px;height:34px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+  font-weight:700;font-size:13px;color:#fff;background:linear-gradient(145deg,var(--brand-2),var(--brand));
+}
+.searchbar{order:3;flex:1 1 100%;display:flex;align-items:center;gap:7px;min-width:0}
+.sfield{
+  flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px;
+  background:var(--surface);border:1.5px solid var(--line);border-radius:999px;
+  padding:0 12px;height:42px;box-shadow:var(--shadow-sm);
+  transition:border-color .18s ease, box-shadow .18s ease;
+}
+.sfield:focus-within{border-color:var(--brand);box-shadow:0 0 0 4px color-mix(in srgb, var(--brand) 14%, transparent)}
+.sfield svg{flex:0 0 auto;color:var(--muted)}
+.sfield input{
+  flex:1 1 auto;min-width:0;border:0;outline:0;background:transparent;font-size:14.5px;
+  height:100%;color:var(--text);padding:0
+}
+.sfield input::placeholder{color:var(--muted);opacity:.85}
+.sbtn{
+  flex:0 0 auto;height:42px;padding:0 16px;border-radius:999px;font-weight:600;font-size:13.5px;
+  background:var(--brand);color:#fff;transition:filter .18s ease, transform .12s ease;
+}
+.sbtn:hover{filter:brightness(1.07)}
+.sbtn:active{transform:scale(.97)}
+
+/* ---------- chips ---------- */
+.chips{
+  display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  padding:10px 12px 4px;scroll-snap-type:x proximity;
+}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;scroll-snap-align:start;
+  padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;
+  background:var(--chip);color:var(--text);white-space:nowrap;
+  transition:background .16s ease, color .16s ease, transform .12s ease;
+}
+.chip:hover{background:var(--chip-h)}
+.chip.on{background:var(--text);color:var(--bg)}
+.chip.brand.on{background:var(--brand);color:#fff}
+
+/* ---------- shell / sidebar ---------- */
+.shell{display:block;max-width:1800px;margin:0 auto}
+.sidebar{display:none}
+main{display:block;min-width:0;padding:0 0 24px}
+
+/* ---------- sections + grid ---------- */
+.shead{display:flex;align-items:baseline;gap:8px;padding:14px 14px 8px}
+.shead h2{margin:0;font-size:16px;font-weight:700;letter-spacing:-.2px}
+.shead span{font-size:11.5px;color:var(--muted);font-weight:500}
+.shead .more{margin-inline-start:auto;font-size:12.5px;font-weight:600;color:var(--brand);padding:4px 6px;border-radius:8px}
+.shead .more:hover{background:var(--brand-soft)}
+.grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px 10px;padding:2px 12px 6px;
+}
+.card{min-width:0;display:flex;flex-direction:column;border-radius:var(--r-md)}
+.thumb{
+  position:relative;display:block;border-radius:var(--r-md);overflow:hidden;
+  aspect-ratio:16/9;background:var(--chip);
+}
+.thumb img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s ease, transform .45s cubic-bezier(.2,.7,.3,1)}
+.thumb img.in{opacity:1}
+@media (hover:hover){ .card:hover .thumb img.in{transform:scale(1.045)} }
+.thumb .dur{
+  position:absolute;inset-block-end:6px;inset-inline-end:6px;
+  background:rgba(10,8,16,.82);color:#fff;font-size:11px;font-weight:600;
+  padding:1px 5px;border-radius:5px;letter-spacing:.2px;direction:ltr;
+  backdrop-filter:blur(2px);
+}
+.thumb .lvl{
+  position:absolute;inset-block-start:6px;inset-inline-start:6px;
+  font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;
+  background:rgba(255,255,255,.94);color:#2A2140;box-shadow:0 1px 4px rgba(0,0,0,.15)
+}
+.thumb .pl-badge{
+  position:absolute;inset-block-end:6px;inset-inline-start:6px;
+  background:rgba(10,8,16,.82);color:#fff;font-size:10.5px;font-weight:600;
+  padding:1px 7px;border-radius:5px
+}
+.cbody{padding:8px 2px 0;min-width:0}
+.ct{
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  font-size:13.2px;font-weight:600;line-height:1.45;letter-spacing:-.1px;
+}
+.cc{display:block;font-size:12px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm{font-size:11.5px;color:var(--muted);margin-top:1px}
+.cm .dot{opacity:.6;margin:0 3px}
+.rm{position:absolute;inset-block-start:6px;inset-inline-end:6px;z-index:2;width:26px;height:26px;border-radius:50%;background:rgba(10,8,16,.75);color:#fff;display:grid;place-items:center;font-size:15px;line-height:1}
+.rm:hover{background:rgba(180,30,40,.95)}
+
+/* ---------- rows (search results / up next) ---------- */
+.rows{display:flex;flex-direction:column;gap:10px;padding:6px 12px 8px}
+.row{display:flex;gap:10px;min-width:0;padding:6px;border-radius:var(--r-md);transition:background .16s ease}
+.row:hover{background:var(--hover)}
+.row .rt{position:relative;flex:0 0 auto;width:150px;max-width:44%;aspect-ratio:16/9;border-radius:var(--r-sm);overflow:hidden;background:var(--chip)}
+.row .rt img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s ease}
+.row .rt img.in{opacity:1}
+.row .rt .dur{position:absolute;inset-block-end:4px;inset-inline-end:4px;background:rgba(10,8,16,.82);color:#fff;font-size:10.5px;font-weight:600;padding:0 4px;border-radius:4px;direction:ltr}
+.row .rmeta{min-width:0;flex:1 1 auto;padding-block:2px}
+.row .rtitle{display:-webkit-box;font-size:13px;font-weight:600;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row .rsub{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- watch ---------- */
+.watch{display:block}
+.wmain{min-width:0}
+.player{
+  position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden;
+  border-radius:0;
+}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.wpad{padding:12px 14px 0}
+.wtitle{font-size:16px;font-weight:700;line-height:1.45;margin:0 0 8px;letter-spacing:-.2px}
+.wstats{display:flex;flex-wrap:wrap;gap:4px 6px;font-size:12.5px;color:var(--muted);align-items:center}
+.wstats .dot{opacity:.6}
+.wrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.wchan{display:flex;align-items:center;gap:9px;min-width:0;flex:1 1 140px}
+.wchan .avatar{width:36px;height:36px;font-size:14px}
+.wchan .cname{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.wchan .csub{font-size:11px;color:var(--muted)}
+.wactions{display:flex;gap:7px;flex:1 1 100%;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.wactions::-webkit-scrollbar{display:none}
+@media (min-width:760px){.wactions{flex:0 1 auto;overflow:visible}}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;
+  background:var(--chip);font-size:12.8px;font-weight:600;white-space:nowrap;
+  transition:background .16s ease, transform .12s ease;
+}
+.pill:hover{background:var(--chip-h)}
+.pill:active{transform:scale(.97)}
+.pill.solid{background:var(--brand);color:#fff}
+.pill.solid:hover{filter:brightness(1.08);background:var(--brand)}
+.pill.on{background:var(--brand);color:#fff}
+.pill svg{flex:0 0 auto;width:17px;height:17px}
+.desccard{
+  margin-top:12px;background:var(--bg-soft);border-radius:var(--r-md);padding:11px 13px;
+  font-size:12.8px;line-height:1.7;
+}
+.desccard .dtext{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.desccard.clamped .dtext{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.desccard .dtoggle{margin-top:6px;font-size:12px;font-weight:700;color:var(--brand)}
+.wside{min-width:0;padding-top:6px}
+.wside h2{font-size:14px;margin:0;padding:10px 14px 2px;font-weight:700}
+
+/* ---------- متابعة المشاهدة ---------- */
+.thumb .wp,.rt .wp{position:absolute;inset-inline:5px;inset-block-end:3px;height:3px;border-radius:99px;background:rgba(255,255,255,.55);overflow:hidden;z-index:3}
+.thumb .wp span,.rt .wp span{display:block;height:100%;background:var(--brand-2);border-radius:inherit}
+.thumb .wplabel,.rt .wplabel{position:absolute;inset-block-end:9px;inset-inline-start:5px;z-index:3;max-width:calc(100% - 10px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9.5px;font-weight:700;color:#fff;background:rgba(24,10,18,.84);padding:1px 6px;border-radius:6px}
+.rows .row .wplabel{font-size:10px}
+
+/* ---------- states ---------- */
+.state{
+  margin:10px 12px;padding:26px 18px;border-radius:var(--r-lg);
+  background:var(--bg-soft);text-align:center;color:var(--muted);font-size:13px;line-height:1.75;
+}
+.state b{display:block;color:var(--text);font-size:14.5px;margin-bottom:4px}
+.state .tags{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.state .tags span{background:var(--chip);color:var(--muted);font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px}
+.state a.link{display:inline-block;margin-top:12px;padding:9px 16px;border-radius:999px;background:var(--brand);color:#fff;font-weight:600;font-size:12.5px}
+.sk{display:flex;gap:10px;padding:6px 12px}
+.sk .st{width:150px;max-width:44%;aspect-ratio:16/9;border-radius:var(--r-sm)}
+.sk .sl{flex:1 1 auto;display:flex;flex-direction:column;gap:8px;padding-top:4px}
+.sk .sl i{display:block;height:11px;border-radius:6px}
+.sk .st,.sk .sl i{background:linear-gradient(100deg,var(--chip) 30%,var(--chip-h) 50%,var(--chip) 70%);background-size:220% 100%;animation:sh 1.3s linear infinite}
+@keyframes sh{from{background-position:120% 0}to{background-position:-120% 0}}
+html[data-energy-saver="on"] *,html[data-energy-saver="on"] *::before,html[data-energy-saver="on"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html[data-energy-saver="on"] .thumb img,html[data-energy-saver="on"] .row .rt img{opacity:1!important;transform:none!important}
+
+/* ---------- bottom nav ---------- */
+.bnav{
+  position:fixed;inset-inline:0;bottom:0;z-index:70;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  background:color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);
+  border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.bnav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 6px;font-size:10.5px;font-weight:600;color:var(--muted);transition:color .16s ease}
+.bnav a.on{color:var(--brand)}
+.bnav a:active{opacity:.7}
+.bnav svg{width:22px;height:22px}
+
+/* ---------- sheet / toast ---------- */
+.scrim{position:fixed;inset:0;background:rgba(12,9,20,.5);z-index:90;opacity:0;pointer-events:none;transition:opacity .22s ease}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{
+  position:fixed;inset-inline:0;bottom:0;z-index:100;max-height:82vh;overflow:auto;
+  background:var(--surface);border-radius:20px 20px 0 0;padding:8px 16px calc(20px + env(safe-area-inset-bottom));
+  transform:translateY(102%);transition:transform .3s cubic-bezier(.22,.8,.28,1);
+  box-shadow:0 -12px 40px rgba(10,8,18,.28);
+}
+.sheet.on{transform:translateY(0)}
+.sheet .grab{width:40px;height:4px;border-radius:4px;background:var(--line);margin:6px auto 10px}
+.sheet h3{margin:0 0 3px;font-size:15.5px;font-weight:700}
+.sheet .sub{margin:0 0 12px;font-size:12px;color:var(--muted)}
+.sheet .plrow{display:flex;align-items:center;gap:10px;padding:11px 10px;border-radius:11px;background:var(--bg-soft);margin-bottom:8px;font-size:13px;font-weight:600}
+.sheet .plrow small{margin-inline-start:auto;color:var(--muted);font-weight:500;font-size:11.5px}
+.sheet .plrow:hover{background:var(--hover)}
+.sheet .newpl{display:flex;gap:8px;margin-top:12px}
+.sheet .newpl input{
+  flex:1 1 auto;min-width:0;height:42px;border-radius:11px;border:1.5px solid var(--line);
+  background:var(--bg);color:var(--text);padding:0 12px;font-size:13.5px;outline:0
+}
+.sheet .newpl input:focus{border-color:var(--brand)}
+.sheet .newpl button{height:42px;padding:0 16px;border-radius:11px;background:var(--brand);color:#fff;font-weight:600;font-size:13px}
+.sheet .close{margin-top:14px;width:100%;height:44px;border-radius:12px;background:var(--chip);font-weight:600;font-size:13.5px}
+.toast{
+  position:fixed;inset-inline:0;bottom:calc(76px + env(safe-area-inset-bottom));z-index:120;
+  display:flex;justify-content:center;pointer-events:none;padding:0 16px;
+}
+.toast span{
+  background:#16121F;color:#fff;font-size:12.5px;font-weight:600;padding:9px 16px;border-radius:999px;
+  box-shadow:0 10px 30px rgba(0,0,0,.3);opacity:0;transform:translateY(10px);
+  transition:opacity .22s ease, transform .22s ease;max-width:100%;text-align:center
+}
+.toast.on span{opacity:1;transform:translateY(0)}
+
+/* ---------- footer ---------- */
+.foot{padding:22px 16px 30px;color:var(--muted);font-size:11.5px;line-height:1.8;text-align:center;border-top:1px solid var(--line);margin-top:18px}
+.foot b{color:var(--text);font-size:12.5px}
+
+/* ---------- responsive ---------- */
+@media (min-width:640px){
+  body{font-size:15px}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 14px;padding:2px 16px 8px}
+  .shead{padding:16px 18px 8px}
+  .row .rt{width:168px}
+  .state{margin:12px 16px}
+  .sk{padding:6px 16px}
+  .searchbar{order:2;flex:1 1 300px;max-width:620px;margin-inline:auto}
+  .brand{flex:0 0 auto;order:1}
+  .tb-actions{order:3;flex:0 0 auto}
+  .brand small{display:block}
+}
+@media (min-width:760px){
+  .player{border-radius:0 0 var(--r-md) var(--r-md)}
+}
+@media (min-width:1000px){
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .watch{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start;padding:16px 18px 0}
+  .player{border-radius:var(--r-lg)}
+  .wpad{padding:14px 0 0}
+  .wtitle{font-size:19px}
+  .wside{padding-top:0;position:sticky;top:calc(var(--topbar) + 12px)}
+  .wside h2{padding:0 0 8px}
+  .rows{padding:0}
+  .row .rt{width:150px}
+  .bnav{display:none}
+  body{padding-bottom:0}
+  .toast{bottom:24px}
+  .grid{padding:2px 20px 10px}
+  .shead{padding:18px 20px 8px}
+  .chips{padding:12px 20px 6px}
+  .state,.sk{margin-inline:20px}
+}
+@media (min-width:1180px){
+  .shell{display:grid;grid-template-columns:230px minmax(0,1fr)}
+  .sidebar{
+    display:block;position:sticky;top:var(--topbar);align-self:start;
+    height:calc(100vh - var(--topbar));overflow-y:auto;padding:10px 10px 24px;
+    border-inline-end:1px solid var(--line);background:var(--bg)
+  }
+  .snav{display:flex;flex-direction:column;gap:2px}
+  .snav a,.snav button{
+    display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:11px;
+    font-size:13.2px;font-weight:600;color:var(--text);text-align:start;width:100%;
+    transition:background .15s ease
+  }
+  .snav a:hover,.snav button:hover{background:var(--chip)}
+  .snav a.on{background:var(--brand-soft);color:var(--brand-ink)}
+  .snav svg{flex:0 0 auto;width:20px;height:20px;opacity:.85}
+  .snav .sep{height:1px;background:var(--line);margin:9px 6px}
+  .snav .cap{font-size:11px;font-weight:700;color:var(--muted);padding:8px 11px 4px;letter-spacing:.3px}
+  .snav .plitem{font-size:12.5px;font-weight:500}
+  .snav .plitem small{margin-inline-start:auto;color:var(--muted);font-size:10.5px}
+  .watch{padding:18px 22px 0}
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (min-width:1500px){
+  .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .watch{grid-template-columns:minmax(0,1fr) 380px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+  .thumb img{opacity:1}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/" aria-label="مريم — فيديوهات">
+    <span class="mark">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 6.5v11a1 1 0 0 0 1.53.85l8.4-5.5a1 1 0 0 0 0-1.7l-8.4-5.5A1 1 0 0 0 9 6.5z"/></svg>
+    </span>
+    <span><b>مريم</b><small>٣ ثانوي أدبي</small></span>
+  </a>
+  <form class="searchbar" id="sform" role="search" autocomplete="off">
+    <label class="sfield">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      <input id="q" type="search" inputmode="search" enterkeyhint="search" placeholder="دوّري على درس، أو الصقي لينك يوتيوب" aria-label="بحث">
+    </label>
+    <button class="sbtn" type="submit">بحث</button>
+  </form>
+  <div class="tb-actions">
+    <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الليلي" title="الوضع الليلي"></button>
+    <button class="icon-btn" id="energyBtn" type="button" aria-pressed="false" aria-label="تشغيل وضع توفير الطاقة" title="وضع توفير الطاقة"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6.5" width="17" height="11" rx="2"/><path d="M21.5 10v4M7 10v4m4-4v4"/></svg></button>
+    <span class="avatar" aria-hidden="true">م</span>
+  </div>
+</header>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main id="main"></main>
+</div>
+<nav class="bnav" id="bnav"></nav>
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="حفظ في قايمة"></div>
+<div class="toast" id="toast" aria-live="polite"><span></span></div>
+
+<script>
+/* ====== المكتبة: بيانات حقيقية من يوتيوب (عنوان، قناة، مشاهدات، تاريخ، وصف) ====== */
+const LIB = [{"id":"1uGlA3Vtwt8","lvl":"t","t":"لآي طالب مبدآتش تاريخ | شرح الفصل الاول كامل 💥 تالتة ثانوي 2027 | المؤرخ احمد عادل","c":"Mr Ahmed adel كلام مؤرخين","v":225746,"pd":"","d":"4:54:14","desc":""},{"id":"rTveiSVdXgI","lvl":"t","t":"شرح الفصل التاني كامل في فيديو واحد 🔥 | تاريخ تالتة ثانوي 2027 | المؤرخ احمد عادل","c":"Mr Ahmed adel كلام مؤرخين","v":167279,"pd":"2026-11-29","d":"7:08:47","desc":""},{"id":"qlUDB4WF3yg","lvl":"t","t":"مراجعة الفصل الاول كامل | تاريخ تالتة ثانوي 2027 | الخديوي ابراهيم بحيري","c":"الخديوي ابراهيم بحيري - Ibrahim behary","v":89100,"pd":"","d":"2:06:10","desc":""},{"id":"G-tZ7ErcfyM","lvl":"t","t":"مراجعة الفصل الثاني كامل | تاريخ الصف الثالث الثانوي | الخديوي ابراهيم بحيري 2027","c":"الخديوي ابراهيم بحيري - Ibrahim behary","v":53510,"pd":"","d":"4:50:47","desc":""},{"id":"hAaTwwIsFU4","lvl":"t","t":"مراجعه الفصل الاول - تاريخ - تالتة ثانوي ٢٠٢٧","c":"Mohamed Tolba - القيصر محمد طلبة","v":169848,"pd":"","d":"3:10:25","desc":""},{"id":"3AkubuXfD9I","lvl":"t","t":"مراجعة الفصل الثاني | تاريخ تالته ثانوي 2027","c":"Mohamed Tolba - القيصر محمد طلبة","v":135522,"pd":"2026-11-17","d":"6:18:40","desc":""},{"id":"frWymF80zKM","lvl":"t","t":"مراجعة الفصل الاول بالكامل تاريخ تالتة ثانوي 2027 | هتضمن الحملة الفرنسية على مصر والشام 🔥 | الدهبي","c":"مستر احمد الدهبي - mr. ahmed eldahaby","v":41061,"pd":"2026-09-30","d":"3:41:41","desc":"مراجعة الفصل الاول بالكامل تاريخ تالتة ثانوي 2027 هتضمن الحملة الفرنسية على مصر والشام الدهبي لو أنت طالب تالتة ثانوي 2027 وعايز تقفل الفصل الأول في التاريخ وتراجع أهم الأحداث والتفاصيل، فالفيديو ده مع مستر الد"},{"id":"Lyid_SwhmeU","lvl":"t","t":"تاريخ تالته ثانوي 2027 | الاوضاع الماليه والسياسيه والتدخل الاجنبي في شؤون مصر تالته ثانوي","c":"تاريخ عمو خليل - Mr Mohamed Khalil","v":20421,"pd":"2026-10-27","d":"1:02:58","desc":""},{"id":"uXvZj78_KiI","lvl":"t","t":"شرح درس الحملة الفرنسية على مصر | الدرس الأول تاريخ تالتة ثانوي عام وأزهر2027 | ميس رانيا المحمدي","c":"RaNia El.Mohamedy - رانيا المحمدي","v":7564,"pd":"2026-08-17","d":"1:04:04","desc":"شرح درس الحملة الفرنسية على مصر الدرس الأول تاريخ تالتة ثانوي عام وأزهر2027 ميس رانيا المحمدي لو أنت داخل تالتة ثانوي عام أو أزهر 2027 وعايز تبدأ منهج التاريخ صح من أول درس، فالفيديو ده بيقدم شرح درس الحملة الف"},{"id":"ICgCY8j-y3M","lvl":"g","t":"جغرافيا 3ثانوي ا شرح الدرس التمهيدي Iلمحاضرة الاولي Iبكل أفكار اسئلته في الإمتحان #ثانوية_عامة_2025","c":"القيصر -Gomaa El Sayed","v":291292,"pd":"","d":"2:21:07","desc":""},{"id":"Sqagd8dso4c","lvl":"g","t":"مراجعة الوحدة الاولي كاملة I جغرافيا 3 ثانوي I دفعة 2027 I أضمن 25 درجة من فيديو واحد 👌🏽📚","c":"القيصر -Gomaa El Sayed","v":99114,"pd":"","d":"4:44:25","desc":""},{"id":"Jt4L4vpL1ys","lvl":"g","t":"شرح درس المقومات الطبيعية لقوة الدولة بالكامل | جغرافيا تالتة ثانوى ٢٠٢٧ | اسلام الصعيدى","c":"إسلام الصعيدى - Eslam Elseady","v":27247,"pd":"","d":"1:43:50","desc":"شرح درس المقومات الطبيعية الجزء التاني جغرافيا تالتة ثانوي 2027 مع مستر إسلام الصعيدي، شرح منهج الجغرافيا للثانوية العامة وحل وفهم أهم أفكار الدرس. الجزء الثاني من شرح المقومات الطبيعية جغرافيا تالتة ثانوي 2027"},{"id":"WST81a5E09I","lvl":"g","t":"مراجعه درس المقومات الطبيعية جغرافيا تالتة ثانوي|جغرافيا تالته ثانوي 2027|مراجعة جغرافيا تالته ثانوي","c":"أحمد زهران","v":50060,"pd":"2026-11-14","d":"2:32:32","desc":"مراجعه درس المقومات الطبيعية جغرافيا تالتة ثانوي مراجعة جغرافيا تالته ثانوي مراجعه درس المقومات الطبيعية جغرافيا تالتة ثانوي مراجعة جغرافيا تالته ثانوي 🌍📚 في الفيديو ده هنعمل م"},{"id":"GfxVkv_Efdg","lvl":"g","t":"مراجعة الدرس التمهيدي جغرافيا تالتة ثانوي 2027 | شرح كامل + أهم الخرائط | جغرافيا تالته ثانوي","c":"أحمد زهران","v":149933,"pd":"","d":"3:45:24","desc":""},{"id":"te6pMEUaBMM","lvl":"g","t":"جغرافيا تالته ثانوي 2027 | الدوله تعريفها وانواعها للصف الثالث الثانوي | مستر ابو القمصان","c":"الخطة التعليمية - الثالث الثانوي","v":20069,"pd":"2026-09-13","d":"33:55","desc":""},{"id":"mIINvDEu5Gk","lvl":"g","t":"شرح درس الدولة كامل - جغرافيا تالتة ثانوي 2026","c":"Mr / Mohamed Nasser - أ / محمد ناصر","v":88431,"pd":"","d":"2:10:03","desc":""},{"id":"8XcEmn5iG44","lvl":"e","t":"شرح جرامر Unit 1 بالكامل | انجليزي تالتة ثانوي 2027 المنهج الجديد","c":"مستر عمرو رجب","v":213446,"pd":"","d":"1:04:00","desc":""},{"id":"ckXt3FKRrKs","lvl":"e","t":"مراجعة الوحدة الاولى انجليزي تالته ثانوي 2027 🔥 | كلمات + قواعد + أسئلة | ملزمة مجانية 🎁","c":"مستر عمرو رجب","v":105943,"pd":"","d":"51:42","desc":""},{"id":"e3N-G9C-Cpk","lvl":"e","t":"مراجعة Unit 1 بالكامل انجليزي تالتة ثانوي 2027 | هتضمن الجرامر واهم الكلمات في فيديو واحد | جينو","c":"Genotv2 د. محمد ايمن","v":200020,"pd":"2026-09-14","d":"47:08","desc":"مراجعة Unit 1 بالكامل إنجليزي تالتة ثانوي 2027 في فيديو واحد مع جينو، مراجعة شاملة على أهم كلمات Unit 1 والـGrammar وأهم الأفكار والتركات اللي محتاج تراجعها وتثبتها قبل ما تبدأ في باقي المنهج. لو بتدور على مراج"},{"id":"TqnaKpsFR_Q","lvl":"e","t":"الحصة التمهيدية إنجليزي تالتة ثانوي 2027 | البداية الصح قبل ما تبدأ المنهج 💯 | انجليزي تالته ثانوي","c":"Fullmark In English - عبدالحميد حامد","v":89878,"pd":"","d":"1:57:45","desc":""},{"id":"aeeNfF3M_qw","lvl":"e","t":"كل كلمات Unit 1, 2, 3 في 10 دقائق 🔥 | مراجعة إنجليزي تالتة ثانوي 2027","c":"Fullmark In English - عبدالحميد حامد","v":119742,"pd":"2026-10-17","d":"18:24","desc":"كل كلمات Unit 1, 2, 3 في 10 دقائق مراجعة إنجليزي تالتة ثانوي 2027 عايز تراجع كل كلمات الإنجليزي في أقل وقت؟ في الفيديو ده هتراجع كلمات Unit 1 وUnit 2 وUnit 3 كاملة في 10 دقائق مع مراجعة إنجليزي تالتة ثانوي 2027"},{"id":"A2irrZLpdcs","lvl":"e","t":"مراجعه انجليزي تالته ثانوي 2027 | مراجعه انجليزي تالته ثانويunit 1 2 3 جرامر","c":"Fullmark In English - عبدالحميد حامد","v":189079,"pd":"2026-10-16","d":"1:25:18","desc":"مراجعه انجليزي تالته ثانوي 2027 مراجعه انجليزي تالته ثانويunit 1 2 3 جرامر بتستعد لامتحانات إنجليزي تالتة ثانوي 2027؟ 💪 في الفيديو ده هنعمل مراجعة قوية على Unit 1 وUnit 2 وUnit 3، مع التركيز على أهم قواعد الجرا"},{"id":"mHMK8Wo1w8Y","lvl":"e","t":"كتاب المعاصر انجليزي للصف الثالث الثانوي 2027 شرح كلمات يونت 1 الدرس الاول والتاني Unit 1","c":"Mr. Ali Elsayed","v":49728,"pd":"2026-07-22","d":"51:48","desc":"حل المعاصر انجليزي تالته ثانوي 2026 حل الدرس الاول انجليزى تالته ثانوى كتاب المعاصر حل كتاب المعاصر انجليزي للصف الثالث الثانوي 2027 حل الوحده الاولي انجليزي تالته ثانوي كتاب المعاصر انجليزي تالته ثانوي 2027 من"},{"id":"G2Cv_5HF0i8","lvl":"e","t":"شرح Unit 2 بالكامل في نص ساعة انجليزي تالتة ثانوي 2027 | الـGrammar و الـVocabulary في فيديو واحد","c":"Genotv2 د. محمد ايمن","v":72550,"pd":"","d":"35:29","desc":""},{"id":"7O8hAJcMsRE","lvl":"e","t":"قصه انجليزي تالته ثانوي 2027 | the count of monte cristo | انجليزي تالته ثانوي 2027","c":"Fullmark In English - عبدالحميد حامد","v":116505,"pd":"","d":"6:39","desc":""},{"id":"1I8l3bEWIy4","lvl":"a","t":"عربي تالته ثانوي 2027 | الفصل الاول قصه عربي تالته ثانوي | مستر تامر العربي","c":"الخطة التعليمية - الثالث الثانوي","v":30940,"pd":"2026-09-05","d":"44:34","desc":""},{"id":"wvUN65jWm9o","lvl":"a","t":"الوحدة الأولى نحو 🔥 | الهمزات والمتفرقات | ثانوية عامة 2027 | بنسهلهالك | أ/ محمد أبو العيون","c":"بنسهِّلهالك","v":37817,"pd":"","d":"54:35","desc":""},{"id":"aZoioFIeJ24","lvl":"a","t":"شرح الوحدة الأولى نحو تالتة ثانوي 2027 | هتقفل الوحدة بالكامل 🔥 | محمد رمضان","c":"أسطورة العربي | محمد رمضان","v":24121,"pd":"2026-10-08","d":"35:26","desc":"شرح الوحدة الأولى نحو تالتة ثانوي 2027 محمد رمضان لو أنت طالب في تالتة ثانوي وعايز تراجع الوحدة الأولى في النحو وتثبت أهم القواعد والأفكار، فالفيديو ده معمول مخصوص عشان يساعدك تراجع الوحدة بشكل شامل ومنظ"},{"id":"ntb381bxxnw","lvl":"a","t":"مراجعة الوحدة الاولي عربي تالتة ثانوي 2027 | اقوي مراجعة من كتاب كيان | عبدالله الشهاوي","c":"عبدالله الشهاوي abdullah alshahawy","v":24582,"pd":"","d":"1:38:41","desc":"مراجعة الوحدة الأولى عربي تالتة ثانوي 2027 عبدالله الشهاوي مراجعة الوحدة الأولى عربي تالتة ثانوي 2027 بالكامل مع عبدالله الشهاوي أقوى مراجعة من كتاب كيان، هتراجع فيها أهم أجزاء الوحدة وأهم الأفكار والأ"},{"id":"NkCjQuGPB40","lvl":"a","t":"أقوى مراجعة ربع المنهج عربى تالته ثانوى 2027 | اضمن ربع منهج العربى بالكامل🔥| الشهاوى","c":"عبدالله الشهاوي abdullah alshahawy","v":29732,"pd":"","d":"6:00:08","desc":"أقوى مراجعة ربع المنهج عربي تالتة ثانوي 2027 اضمن ربع منهج العربي بالكامل الشهاوي أقوى مراجعة في اللغة العربية للصف الثالث الثانوي 2027 مع مستر الشهاوي في الفيديو ده هنراجع ربع المنهج بالكامل في مادة اللغة العر"},{"id":"xpndcdEmJVs","lvl":"a","t":"المحاضرة التأسيسية في البلاغة 2027| بكالوريا وثانوية عامة مع أ. محمد صلاح","c":"بسطتهالك","v":2155170,"pd":"","d":"2:49:32","desc":""},{"id":"pB-Z-KRJnzw","lvl":"a","t":"مراجعة شهر أكتوبر | ٣ ثانوي ٢٠٢٧ | مع أ. محمد صلاح","c":"بسطتهالك","v":2447815,"pd":"2026-10-09","d":"4:58:15","desc":""},{"id":"Wl9sRyFEeIs","lvl":"a","t":"خلاصة المحاضرة الأولى نحو تالتة ثانوي 2027 | المبتدأ والخبر مع جدو رضا الفاروق","c":"Reda El Farouk - رضا الفاروق","v":95556,"pd":"2026-09-11","d":"18:42","desc":"سلسلة الخلاصة بدأت، وأول محطة فيها مع درس من أهم دروس النحو في تالتة ثانوي المبتدأ والخبر. الفكرة من السلسلة إننا ناخد أهم ما اتشرح في المح"},{"id":"3Ft_hSUTsGs","lvl":"a","t":"شرح المدرسة الكلاسيكية 🔥 | الإحياء والبعث | الأدب الشعري تالتة ثانوي 2027 | مستر محمد أبو العيون","c":"بنسهِّلهالك","v":71869,"pd":"","d":"43:54","desc":""},{"id":"gFHLuH0ca14","lvl":"f","t":"شرح الدرس الأول | تالته ثانوي 2027","c":"Anas Elsaeed","v":28348,"pd":"","d":"1:41:40","desc":""},{"id":"T60lOvU7Pd4","lvl":"f","t":"مراجعة الوحدة الأولى | تالته ثانوي | فرنساوي 2027","c":"Anas Elsaeed","v":35533,"pd":"","d":"3:29:09","desc":""},{"id":"Qpchc-ZXFIQ","lvl":"f","t":"إزاي تلمّ الوحدة الأولى فرنساوي 3 ثانوي 2027؟ 🔥 مراجعة شاملة مع مسيو حسين الجبلاوي","c":"مسيو حسين الجبلاوي","v":36519,"pd":"2026-10-17","d":"2:17:53","desc":"إزاي تلمّ الوحدة الأولى فرنساوي 3 ثانوي 2027؟ مع مسيو حسين الجبلاوي، هتراجع الوحدة الأولى كاملة في اللغة الفرنسية، من أهم الكلمات والمفردات لحد القواعد وحل التدريبات، مع التركيز على الأسئلة اللي ممكن تقابلك في"},{"id":"ofUo54Uo69w","lvl":"f","t":"فرنساوي | شرح الدرس الأول للصف الثالث الثانوي 2027 | الجزء الأول","c":"م/أكرم إبراهيم - Akram ibrahim","v":20497,"pd":"","d":"48:59","desc":""},{"id":"Fu2K6G0JMbM","lvl":"f","t":"فرنساوي ثالثة ثانوي | شرح قواعد الدرس الأول بالتفصيل 2027 🇫🇷","c":"م/أكرم إبراهيم - Akram ibrahim","v":9871,"pd":"","d":"2:18:44","desc":""},{"id":"IxZaTQWSYk8","lvl":"f","t":"فرنساوي ثالثة ثانوي الوحدة الأولى بالكامل فرنساوي تالتة ثانوي 2027 (شرح + حل) 🇫🇷🔥 | مراجعة في الجول","c":"م/أكرم إبراهيم - Akram ibrahim","v":7253,"pd":"2026-10-23","d":"3:29:53","desc":"أهلاً بكم يا شباب الصف الثالث الثانوي 2027 في حلقة جديدة وقوية من \"مراجعة في الجول\"! ⚽ في هذا الفيديو، نقدم لكم مراجعة شاملة ومكثفة للوحدة الأولى بالكامل (L"},{"id":"zOj_0XQohnA","lvl":"f","t":"الحصة التمهيدية 2027 | الصف الثالث الثانوي | الفرنساوي من الصفر مينفعش تبدأ من غيرها","c":"مسيو حسين الجبلاوي","v":13829,"pd":"2026-09-05","d":"1:15:38","desc":"فرنساوي تالتة ثانوي 2027 الحصة الأولى في منهج اللغة الفرنسية للصف الثالث الثانوي مع مسيو حسين الجبلاوي. لو بتبدأ فرنساوي تالتة ثانوي وعايز تأسس نفسك صح من أول حصة، فهنا هنبدأ بأهم الكلمات والتعبيرات والقواعد ال"},{"id":"FSwIF3gsaJ8","lvl":"f","t":"مراجعة لغة فرنسية 3 ثانوي  | الوحدة الثانية كاملة ( شرح و  حل تدريبات ) | مسيو حسين الجبلاوي","c":"مسيو حسين الجبلاوي","v":33732,"pd":"2026-01-02","d":"2:24:34","desc":""}];
+const NORMAL = [];
+const ALL_VIDEOS = LIB.concat(NORMAL);
+const LVL = {t:"تاريخ", g:"جغرافيا", e:"إنجليزي", a:"عربي", f:"فرنساوي"};
+const SUBS = ["t","g","e","a","f"];
+const LVL_C = {t:"#D6336C", g:"#E0559B", e:"#B23A8C", a:"#C2185B", f:"#8E2E6E"};
+const BYID = {}; ALL_VIDEOS.forEach(function(v){ BYID[v.id] = v; });
+
+const $ = function(s, r){ return (r||document).querySelector(s); };
+const $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+function esc(s){
+  return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+const thumb = function(id){ return "https://i.ytimg.com/vi/" + id + "/" + (energyOn() ? "default.jpg" : "mqdefault.jpg"); };
+
+/* ---- أرقام عربية زي يوتيوب ---- */
+function fmtViews(n){
+  n = Number(n) || 0;
+  if (!n) return "";
+  if (n >= 1000000){
+    var m = n / 1000000;
+    return (m >= 10 ? Math.round(m) : m.toFixed(1).replace(/\.0$/,"")) + " مليون مشاهدة";
+  }
+  if (n >= 1000){
+    var k = n / 1000;
+    return (k >= 100 ? Math.round(k) : k.toFixed(1).replace(/\.0$/,"")) + " ألف مشاهدة";
+  }
+  return n + (n === 1 ? " مشاهدة" : " مشاهدة");
+}
+var U = {
+  d:{one:"دقيقة", two:"دقيقتين", few:"دقائق", many:"دقيقة"},
+  h:{one:"ساعة", two:"ساعتين", few:"ساعات", many:"ساعة"},
+  day:{one:"يوم", two:"يومين", few:"أيام", many:"يوم"},
+  mo:{one:"شهر", two:"شهرين", few:"أشهر", many:"شهر"},
+  y:{one:"سنة", two:"سنتين", few:"سنوات", many:"سنة"}
+};
+function ago(iso){
+  if (!iso) return "";
+  var t = new Date(iso + "T00:00:00").getTime();
+  if (isNaN(t)) return "";
+  var s = Math.max(0, (Date.now() - t) / 1000);
+  var n, u;
+  if (s < 90) return "قبل لحظات";
+  if (s < 3600){ n = Math.floor(s/60); u = U.d; }
+  else if (s < 86400){ n = Math.floor(s/3600); u = U.h; }
+  else if (s < 2592000){ n = Math.floor(s/86400); u = U.day; }
+  else if (s < 31536000){ n = Math.floor(s/2592000); u = U.mo; }
+  else { n = Math.floor(s/31536000); u = U.y; }
+  if (n < 1) n = 1;
+  if (n === 1) return "قبل " + u.one;
+  if (n === 2) return "قبل " + u.two;
+  if (n <= 10) return "قبل " + n + " " + u.few;
+  return "قبل " + n + " " + u.many;
+}
+function absDate(iso){
+  if (!iso) return "";
+  var d = new Date(iso + "T00:00:00");
+  if (isNaN(d.getTime())) return "";
+  try{
+    return new Intl.DateTimeFormat("ar-EG", {day:"numeric", month:"long", year:"numeric"}).format(d);
+  }catch(e){ return iso; }
+}
+function norm(s){
+  return String(s || "").toLowerCase()
+    .replace(/[\u064B-\u065F\u0670\u0640]/g,"")
+    .replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")
+    .replace(/\s+/g," ").trim();
+}
+
+/* ---- التخزين على الجهاز ---- */
+var K = {theme:"mr.v1.theme", energy:"mr.v1.energy", saved:"mr.v1.saved", pls:"mr.v1.playlists", watch:"mr.v1.watch"};
+function energyOn(){ try{ return localStorage.getItem(K.energy) === "on"; }catch(e){ return false; } }
+function readJSON(k, def){
+  try{ var s = localStorage.getItem(k); return s ? JSON.parse(s) : def; }catch(e){ return def; }
+}
+function writeJSON(k, v){
+  try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){}
+}
+function getSaved(){ var a = readJSON(K.saved, []); return Array.isArray(a) ? a : []; }
+function setSaved(a){ writeJSON(K.saved, a); }
+function isSaved(id){ return getSaved().some(function(x){ return x.id === id; }); }
+
+/* ---- موضع التوقف ---- */
+function getWatchMap(){ var m = readJSON(K.watch, {}); return (m && typeof m === "object") ? m : {}; }
+function saveWatch(id, secs, total){
+  secs = Number(secs); total = Number(total);
+  if (!id || !isFinite(secs) || !isFinite(total) || total <= 0) return;
+  secs = Math.floor(secs); total = Math.floor(total);
+  var m = getWatchMap();
+  if (secs < 10){ return; }
+  if (total - secs <= 20){ delete m[id]; writeJSON(K.watch, m); return; }
+  m[id] = {s:secs, d:total, at:Date.now()};
+  writeJSON(K.watch, m);
+}
+function getWatch(id){ var m = getWatchMap(); return m[id] || null; }
+function clearWatch(id){ var m = getWatchMap(); delete m[id]; writeJSON(K.watch, m); }
+function mmss(sec){
+  sec = Math.max(0, Math.floor(Number(sec) || 0));
+  var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(s).padStart(2, "0");
+}
+function progPct(p){ return Math.max(3, Math.min(100, Math.round((p.s / p.d) * 100))); }
+function continueItems(){
+  var m = getWatchMap();
+  return Object.keys(m).map(function(id){
+    var v = BYID[id];
+    if (!v || !m[id] || !m[id].d) return null;
+    if (m[id].d - m[id].s <= 20) return null;
+    return {v: v, p: m[id]};
+  }).filter(Boolean).sort(function(a, b){ return b.p.at - a.p.at; });
+}
+function progMarkup(id){
+  var p = getWatch(id);
+  if (!p || !p.d) return "";
+  return '<span class="wp"><span style="width:' + progPct(p) + '%"></span></span>'
+    + '<span class="wplabel">وقفت عند ' + mmss(p.s) + '</span>';
+}
+function toggleSaved(item){
+  var a = getSaved();
+  var i = a.findIndex(function(x){ return x.id === item.id; });
+  if (i > -1) a.splice(i,1); else a.unshift(slim(item));
+  setSaved(a);
+  return i === -1;
+}
+function slim(v){
+  return {id:v.id, t:v.t || "", c:v.c || "", d:v.d || "", v:v.v || 0, pd:v.pd || "", lvl:v.lvl || ""};
+}
+function getPls(){ var a = readJSON(K.pls, []); return Array.isArray(a) ? a : []; }
+function setPls(a){ writeJSON(K.pls, a); }
+function newPl(name){
+  var a = getPls();
+  var id = "p" + Date.now().toString(36);
+  a.push({id:id, name:name, items:[]});
+  setPls(a); return id;
+}
+function delPl(id){ setPls(getPls().filter(function(p){ return p.id !== id; })); }
+function addToPl(plId, item){
+  var a = getPls();
+  var p = a.find(function(x){ return x.id === plId; });
+  if (!p) return false;
+  if (!p.items.some(function(x){ return x.id === item.id; })) p.items.push(slim(item));
+  setPls(a); return true;
+}
+function removeFromPl(plId, vid){
+  var a = getPls();
+  var p = a.find(function(x){ return x.id === plId; });
+  if (!p) return;
+  p.items = p.items.filter(function(x){ return x.id !== vid; });
+  setPls(a);
+}
+
+/* ---- أيقونات ---- */
+var I = {
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>',
+  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>',
+  save:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4.5L5 20V5a1 1 0 0 1 1-1z"/></svg>',
+  saveOn:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4.5L5 20V5a1 1 0 0 1 1-1z"/></svg>',
+  list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11M4 12h11M4 17h7"/><path d="M18 11v6l5-3z" fill="currentColor" stroke="none"/></svg>',
+  play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 6.5v11a1 1 0 0 0 1.53.85l8.4-5.5a1 1 0 0 0 0-1.7l-8.4-5.5A1 1 0 0 0 9 6.5z"/></svg>',
+  share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 4.9"/><path d="M14 11a5 5 0 0 0-7.1 0L4.5 13.4a5 5 0 0 0 7.1 7.1l1.4-1.4"/></svg>',
+  yt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg>',
+  sun:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg>',
+  moon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M21 13.2A9 9 0 1 1 10.8 3a7.2 7.2 0 0 0 10.2 10.2z"/></svg>'
+};
+
+/* ---- بناء الكروت ---- */
+function cardHTML(v, opt){
+  opt = opt || {};
+  var meta = [];
+  var vw = fmtViews(v.v);
+  if (vw) meta.push(vw);
+  var ag = ago(v.pd);
+  if (ag) meta.push(ag);
+  var rm = opt.removable ? '<button class="rm" data-rm="' + esc(v.id) + '" aria-label="شيل الفيديو">×</button>' : '';
+  var badgeText = v.lvl ? LVL[v.lvl] : (v.topic || "");
+  var badge = badgeText ? '<span class="lvl">' + esc(badgeText) + '</span>' : '';
+  return '<article class="card">'
+    + '<a class="thumb" href="#/watch/' + v.id + '" aria-label="' + esc(v.t) + '">'
+    +   rm
+    +   '<img loading="lazy" decoding="async" src="' + thumb(v.id) + '" alt="" onload="this.classList.add(\'in\')" onerror="this.style.visibility=\'hidden\'">'
+    +   (v.d ? '<span class="dur">' + esc(v.d) + '</span>' : '')
+    +   progMarkup(v.id)
+    +   badge
+    + '</a>'
+    + '<div class="cbody">'
+    +   '<a class="ct" href="#/watch/' + v.id + '">' + esc(v.t || "فيديو") + '</a>'
+    +   (v.c ? '<a class="cc" href="#/search/' + encodeURIComponent(v.c) + '">' + esc(v.c) + '</a>' : '')
+    +   '<div class="cm">' + meta.map(esc).join('<span class="dot">·</span>') + '</div>'
+    + '</div>'
+    + '</article>';
+}
+function rowHTML(v, opt){
+  opt = opt || {};
+  var sub = [];
+  if (v.c) sub.push(v.c);
+  var vw = fmtViews(v.v);
+  if (vw) sub.push(vw);
+  var ag = ago(v.pd);
+  if (ag) sub.push(ag);
+  var rm = opt.removable ? '<button class="rm" data-rm="' + esc(v.id) + '" aria-label="شيل الفيديو">×</button>' : '';
+  return '<a class="row" href="#/watch/' + v.id + '">'
+    + '<span class="rt"><img loading="lazy" decoding="async" src="' + thumb(v.id) + '" alt="" onload="this.classList.add(\'in\')" onerror="this.style.visibility=\'hidden\'">'
+    + (v.d ? '<span class="dur">' + esc(v.d) + '</span>' : '') + progMarkup(v.id) + rm + '</span>'
+    + '<span class="rmeta"><span class="rtitle">' + esc(v.t || "فيديو") + '</span>'
+    + '<span class="rsub">' + esc(sub.join(" · ")) + '</span></span>'
+    + '</a>';
+}
+function hydrate(root){
+  $$("img", root || document).forEach(function(img){
+    if (img.complete && img.naturalWidth) img.classList.add("in");
+  });
+}
+function grid(items, opt){
+  return '<div class="grid">' + items.map(function(v){ return cardHTML(v, opt); }).join("") + '</div>';
+}
+
+/* ---- الوضع الليلي ---- */
+function applyTheme(){
+  var saved = null;
+  try{ saved = localStorage.getItem(K.theme); }catch(e){}
+  var dark = saved ? saved === "dark" : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+  $("#themeBtn").innerHTML = dark ? I.sun : I.moon;
+  var mt = document.querySelector('meta[name="theme-color"]');
+  if (mt) mt.setAttribute("content", dark ? "#140D11" : "#D6336C");
+}
+
+function applyEnergy(){
+  var enabled = energyOn();
+  document.documentElement.setAttribute("data-energy-saver", enabled ? "on" : "off");
+  var btn = $("#energyBtn");
+  if (btn){
+    btn.classList.toggle("on", enabled);
+    btn.setAttribute("aria-pressed", enabled ? "true" : "false");
+    btn.setAttribute("aria-label", enabled ? "إيقاف وضع توفير الطاقة" : "تشغيل وضع توفير الطاقة");
+    btn.title = enabled ? "توفير الطاقة: شغال" : "وضع توفير الطاقة";
+  }
+  $$("img[src*=\"/vi/\"]").forEach(function(img){
+    var match = img.src.match(/\/vi\/([A-Za-z0-9_-]{11})\//);
+    if (!match) return;
+    var next = thumb(match[1]);
+    if (img.getAttribute("src") !== next){ img.classList.remove("in"); img.src = next; }
+  });
+}
+
+/* ---- تنبيه صغير ---- */
+var toastT = 0;
+function toast(msg){
+  var t = $("#toast");
+  t.firstElementChild.textContent = msg;
+  t.classList.add("on");
+  clearTimeout(toastT);
+  toastT = setTimeout(function(){ t.classList.remove("on"); }, 2200);
+}
+
+/* ---- التوجيه ---- */
+function segs(){
+  var h = location.hash.replace(/^#/, "");
+  if (!h || h === "/") return [];
+  return h.split("/").filter(function(x){ return x !== ""; }).map(function(x){
+    try{ return decodeURIComponent(x); }catch(e){ return x; }
+  });
+}
+function go(hash){ if (location.hash === hash) render(); else location.hash = hash; }
+
+/* ---- الشريط الجانبي ---- */
+function renderSidebar(active){
+  var pls = getPls();
+  var a = function(href, icon, label, on, cls){
+    return '<a href="' + href + '" class="' + (on ? "on " : "") + (cls || "") + '">' + icon + '<span>' + label + '</span></a>';
+  };
+  $("#sidebar").innerHTML = '<div class="snav">'
+    + a("#/", I.home, "الرئيسية", active === "home")
+    + a("#/saved", I.save, "المحفوظات", active === "saved")
+    + '<div class="sep"></div>'
+    + '<div class="cap">المواد</div>'
+    + SUBS.map(function(lv){
+        return a("#/lvl/" + lv, '<span style="width:8px;height:8px;border-radius:50%;background:' + LVL_C[lv] + '"></span>', LVL[lv], active === lv);
+      }).join("")
+    + '<div class="sep"></div>'
+    + '<div class="cap">قوايم التشغيل</div>'
+    + (pls.length ? pls.map(function(p){
+        return '<a href="#/pl/' + p.id + '" class="plitem ' + (active === "pl:" + p.id ? "on" : "") + '"><span>' + esc(p.name) + '</span><small>' + p.items.length + '</small></a>';
+      }).join("") : '<div style="font-size:11.5px;color:var(--muted);padding:2px 11px 6px">مفيش قوايم لسه</div>')
+    + '<button type="button" id="newPlSide" style="color:var(--brand)">+ قايمة جديدة</button>'
+    + '</div>';
+  var nb = $("#newPlSide");
+  if (nb) nb.addEventListener("click", function(){ openSheet(null); });
+}
+
+/* ---- الشريط السفلي ---- */
+function renderBnav(active){
+  var item = function(href, icon, label, on){
+    return '<a href="' + href + '" class="' + (on ? "on" : "") + '">' + icon + '<span>' + label + '</span></a>';
+  };
+  $("#bnav").innerHTML =
+    item("#/", I.home, "الرئيسية", active === "home")
+    + '<a href="#/search" id="bnavSearch" class="' + (active === "search" ? "on" : "") + '">' + I.search + '<span>بحث</span></a>'
+    + item("#/saved", I.save, "المحفوظات", active === "saved")
+    + item("#/pls", I.list, "القوايم", active === "pls" || (active || "").indexOf("pl:") === 0);
+}
+
+/* ---- عناصر مشتركة ---- */
+function chipsHTML(active){
+  var c = function(href, label, on){
+    return '<a class="chip ' + (on ? "on" : "") + '" href="' + href + '">' + label + '</a>';
+  };
+  return '<div class="chips" id="chips">'
+    + c("#/", "الكل", active === "all")
+    + SUBS.map(function(lv){ return c("#/lvl/" + lv, LVL[lv], active === lv); }).join("")
+    + c("#/saved", "المحفوظات", active === "saved")
+    + '</div>';
+}
+function footHTML(){
+  return '<footer class="foot"><b>مريم — ٣ ثانوي أدبي</b><br>'
+    + 'الفيديوهات بتشتغل بمشغل يوتيوب الرسمي. الإعلانات واقتراحات آخر الفيديو بتيجي من يوتيوب نفسه ومش بتتشال من هنا.<br>'
+    + 'مفيش شورتس ولا أغاني ولا تعليقات في الصفحة. المشاهدات والتواريخ زي ما يوتيوب قالها وقت بناء الصفحة.'
+    + '</footer>';
+}
+function secHead(title, count, moreHref, moreLabel){
+  return '<div class="shead"><h2>' + esc(title) + '</h2>'
+    + (count ? '<span>' + count + '</span>' : '')
+    + (moreHref ? '<a class="more" href="' + moreHref + '">' + (moreLabel || "عرض الكل") + '</a>' : '')
+    + '</div>';
+}
+
+function emptyHTML(lv){
+  return '<div class="state"><b>قريبًا</b>لسه مفيش فيديوهات متأكدين منها في ' + esc(LVL[lv]) + '.'
+    + '<div class="tags"><span>هننزلها أول ما نتأكد منها</span></div></div>';
+}
+
+/* ---- الرئيسية ---- */
+function viewHome(){
+  var main = $("#main");
+  var html = chipsHTML("all");
+  var saved = getSaved();
+  var cont = continueItems();
+  if (cont.length){
+    html += secHead("كمّلي مشاهدة", cont.length + " فيديو");
+    html += '<div class="rows">' + cont.slice(0, 6).map(function(x){ return rowHTML(x.v); }).join("") + '</div>';
+  }
+  if (saved.length){
+    html += secHead("محفوظ للمشاهدة لاحقًا", saved.length + " فيديو", "#/saved");
+    html += grid(saved.slice(0, 4));
+  }
+  SUBS.forEach(function(lv){
+    var items = LIB.filter(function(v){ return v.lvl === lv; });
+    html += '<section>' + secHead(LVL[lv], items.length ? items.length + " فيديو" : "", items.length ? "#/lvl/" + lv : "")
+      + (items.length ? grid(items) : emptyHTML(lv)) + '</section>';
+  });
+  html += footHTML();
+  main.innerHTML = html;
+  hydrate(main);
+  renderSidebar("home"); renderBnav("home");
+  window.scrollTo(0, 0);
+}
+
+/* ---- مادة واحدة ---- */
+function viewLevel(lv){
+  var items = LIB.filter(function(v){ return v.lvl === lv; });
+  var main = $("#main");
+  main.innerHTML = chipsHTML(lv)
+    + secHead(LVL[lv], items.length ? items.length + " فيديو" : "")
+    + (items.length ? grid(items) : emptyHTML(lv))
+    + footHTML();
+  hydrate(main);
+  renderSidebar(lv); renderBnav("home");
+  window.scrollTo(0, 0);
+}
+
+/* ---- المحفوظات ---- */
+function viewSaved(){
+  var items = getSaved();
+  var main = $("#main");
+  main.innerHTML = secHead("محفوظ للمشاهدة لاحقًا", items.length ? items.length + " فيديو" : "")
+    + (items.length ? grid(items, {removable:true})
+      : '<div class="state"><b>مفيش حاجة محفوظة</b>أي فيديو تفتحيه، دوسي «حفظ» وهو هيظهر هنا على الجهاز ده.'
+        + '<div class="tags"><span>على تليفونك بس</span><span>من غير حساب</span></div></div>')
+    + footHTML();
+  hydrate(main);
+  renderSidebar("saved"); renderBnav("saved");
+  window.scrollTo(0, 0);
+}
+
+/* ---- كل القوايم ---- */
+function viewPls(){
+  var pls = getPls();
+  var main = $("#main");
+  main.innerHTML = '<div class="shead"><h2>قوايم التشغيل</h2>'
+    + (pls.length ? '<span>' + pls.length + ' قايمة</span>' : '')
+    + '<button class="more" type="button" id="plsNew">+ قايمة جديدة</button></div>'
+    + (pls.length ? '<div class="rows">' + pls.map(function(p){
+        var first = p.items[0];
+        return '<a class="row" href="#/pl/' + p.id + '">'
+          + '<span class="rt">' + (first ? '<img loading="lazy" decoding="async" src="' + thumb(first.id) + '" alt="" onload="this.classList.add(\'in\')">' : '')
+          + '<span class="pl-badge">' + p.items.length + ' فيديو</span></span>'
+          + '<span class="rmeta"><span class="rtitle">' + esc(p.name) + '</span>'
+          + '<span class="rsub">' + (first ? esc(first.t || "") : "قايمة فاضية") + '</span></span></a>';
+      }).join("") + '</div>'
+      : '<div class="state"><b>مفيش قوايم لسه</b>اعملي قايمة من أي فيديو: «حفظ» ← «قايمة جديدة».<div class="tags"><span>على تليفونك بس</span></div></div>')
+    + footHTML();
+  hydrate(main);
+  var pn = $("#plsNew"); if (pn) pn.addEventListener("click", function(){ openSheet(null); });
+  renderSidebar("pls"); renderBnav("pls");
+  window.scrollTo(0, 0);
+}
+
+/* ---- قايمة واحدة ---- */
+function viewPl(id){
+  var p = getPls().find(function(x){ return x.id === id; });
+  var main = $("#main");
+  if (!p){
+    main.innerHTML = '<div class="state"><b>القايمة مش موجودة</b>يمكن اتمسحت من الجهاز ده.<a class="link" href="#/pls">كل القوايم</a></div>';
+    renderSidebar("pls"); renderBnav("pls");
+    return;
+  }
+  main.innerHTML = '<div class="shead"><h2>' + esc(p.name) + '</h2><span>' + p.items.length + ' فيديو</span>'
+    + '<button class="more" type="button" data-delpl="' + esc(p.id) + '" style="color:#C0392B">مسح القايمة</button></div>'
+    + (p.items.length ? grid(p.items, {removable:true})
+      : '<div class="state"><b>القايمة فاضية</b>افتحي أي فيديو ودوسي «حفظ» ← اسم القايمة.</div>')
+    + footHTML();
+  hydrate(main);
+  renderSidebar("pl:" + p.id); renderBnav("pls");
+  window.scrollTo(0, 0);
+}
+
+/* ---- صفحة المشاهدة ---- */
+var watchId = null;
+var curWatch = null;
+function viewWatch(id){
+  watchId = id;
+  var v = BYID[id] || {id:id, t:"", c:"", d:"", desc:"", pd:"", v:0, lvl:""};
+  var main = $("#main");
+  var saved = isSaved(id);
+  var prog = getWatch(id);
+  var resume = (prog && prog.d && prog.s > 15 && (prog.d - prog.s) > 30) ? Math.floor(prog.s) : 0;
+  var stats = [];
+  var vw = fmtViews(v.v); if (vw) stats.push(vw);
+  var ag = ago(v.pd); if (ag) stats.push(ag);
+  if (v.d) stats.push("المدة " + v.d);
+  if (resume) stats.push("هيكمل من " + mmss(resume));
+
+  var up = ALL_VIDEOS.filter(function(x){ return x.id !== id; });
+  var next = v.lvl ? up.filter(function(x){ return x.lvl === v.lvl; }).slice(0, 10) : [];
+
+  var src = "https://www.youtube-nocookie.com/embed/" + id
+    + "?autoplay=1&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&enablejsapi=1"
+    + (resume ? "&start=" + resume : "");
+
+  main.innerHTML = '<div class="watch">'
+    + '<div class="wmain">'
+    +   '<div class="player"><iframe id="pl" src="' + src + '" title="' + esc(v.t || "مشغل الفيديو")
+    +     '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="eager"></iframe></div>'
+    +   '<div class="wpad">'
+    +     '<h1 class="wtitle" id="wtitle">' + esc(v.t || "فيديو من يوتيوب") + '</h1>'
+    +     '<div class="wstats" id="wstats">' + stats.map(esc).join('<span class="dot">·</span>') + '</div>'
+    +     '<div class="wrow">'
+    +       '<div class="wchan"><span class="avatar">' + esc((v.c || "ي").trim().charAt(0)) + '</span>'
+    +         '<div style="min-width:0"><div class="cname" id="wchan">' + esc(v.c || "يوتيوب") + '</div>'
+    +         '<div class="csub">' + (v.lvl ? "درس " + LVL[v.lvl] : "فيديو من يوتيوب") + '</div></div></div>'
+    +       '<div class="wactions">'
+    +         '<button class="pill ' + (saved ? "on" : "") + '" id="saveBtn" type="button">' + (saved ? I.saveOn : I.save) + '<span>' + (saved ? "محفوظ" : "حفظ") + '</span></button>'
+    +         '<button class="pill" id="plBtn" type="button">' + I.list + '<span>قايمة</span></button>'
+    +         '<button class="pill" id="copyBtn" type="button">' + I.share + '<span>نسخ</span></button>'
+    +         '<a class="pill solid" href="https://www.youtube.com/watch?v=' + id + '" target="_blank" rel="noopener">' + I.yt + '<span>يوتيوب</span></a>'
+    +       '</div>'
+    +     '</div>'
+    +     (prog && prog.d ? '<div class="desccard" style="display:flex;align-items:center;gap:10px;justify-content:space-between">'
+    +        '<span style="font-size:12.5px;font-weight:700">وقفتي عند ' + mmss(prog.s) + ' من ' + mmss(prog.d) + '</span>'
+    +        '<button class="pill" id="restartBtn" type="button" style="font-size:11.5px;padding:6px 12px">ابدأي من الأول</button></div>' : '')
+    +     (v.desc ? '<div class="desccard clamped" id="desccard"><p class="dtext">' + esc(v.desc) + '</p>'
+    +        '<button class="dtoggle" type="button">المزيد</button></div>' : '')
+    +   '</div>'
+    + '</div>'
+    + '<aside class="wside"><h2>التالي — ' + esc(LVL[v.lvl] || "من نفس المادة") + '</h2><div class="rows">'
+    +   (next.length ? next.map(function(x){ return rowHTML(x); }).join("")
+        : '<div class="state" style="margin:8px">مفيش فيديوهات تانية في المادة دي لسه.</div>')
+    + '</div></aside>'
+    + '</div>' + footHTML();
+
+  hydrate(main);
+  renderSidebar(""); renderBnav("");
+  window.scrollTo(0, 0);
+
+  curWatch = {id:id, last:0};
+  var fr = $("#pl");
+  if (fr){
+    fr.addEventListener("load", function(){
+      try{ fr.contentWindow.postMessage('{"event":"listening","id":"1","channel":"widget"}', "*"); }catch(e){}
+    });
+  }
+  var rb = $("#restartBtn");
+  if (rb) rb.addEventListener("click", function(){
+    clearWatch(id);
+    go("#/watch/" + id);
+    if (location.hash === "#/watch/" + id) render();
+  });
+
+  var sb = $("#saveBtn");
+  if (sb) sb.addEventListener("click", function(){
+    var on = toggleSaved(v);
+    sb.classList.toggle("on", on);
+    sb.innerHTML = (on ? I.saveOn : I.save) + '<span>' + (on ? "محفوظ" : "حفظ") + '</span>';
+    toast(on ? "اتحفظ في المحفوظات" : "اتشال من المحفوظات");
+    renderSidebar("");
+  });
+  var pb = $("#plBtn");
+  if (pb) pb.addEventListener("click", function(){ openSheet(v); });
+  var cb = $("#copyBtn");
+  if (cb) cb.addEventListener("click", function(){
+    var url = location.origin + location.pathname + "#/watch/" + id;
+    var done = function(){ toast("اللينك اتنسخ"); };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done, function(){ toast("مقدرتش أنسخ — خدي اللينك من فوق"); });
+    } else { toast(url); }
+  });
+  var dc = $("#desccard");
+  if (dc){
+    var tg = $(".dtoggle", dc);
+    if (tg) tg.addEventListener("click", function(){
+      var cl = dc.classList.toggle("clamped");
+      tg.textContent = cl ? "المزيد" : "أقل";
+    });
+  }
+  if (!v.t) fillMeta(id);
+}
+
+/* ---- تتبّع موضع التوقف من مشغل يوتيوب ---- */
+window.addEventListener("message", function(e){
+  if (!curWatch) return;
+  if (!e.origin || e.origin.indexOf("youtube") === -1) return;
+  var o;
+  try{ o = typeof e.data === "string" ? JSON.parse(e.data) : e.data; }catch(err){ return; }
+  if (!o || o.event !== "infoDelivery" || !o.info) return;
+  var t = o.info.currentTime, d = o.info.duration;
+  if (typeof t !== "number" || !isFinite(t) || t <= 0) return;
+  var now = Date.now();
+  if (now - curWatch.last < 4000) return;
+  curWatch.last = now;
+  if (typeof d === "number" && isFinite(d) && d > 0) saveWatch(curWatch.id, t, d);
+});
+
+/* لو الفيديو ملصوق ومش في المكتبة: نجيب عنوانه وقناته من يوتيوب */
+function fillMeta(id){
+  var url = "https://www.youtube.com/oembed?url=" + encodeURIComponent("https://www.youtube.com/watch?v=" + id) + "&format=json";
+  var ctl = new AbortController();
+  var timer = setTimeout(function(){ ctl.abort(); }, 7000);
+  fetch(url, {signal: ctl.signal}).then(function(r){ clearTimeout(timer); return r.ok ? r.json() : null; })
+    .then(function(info){
+      if (!info || watchId !== id) return;
+      var t = $("#wtitle"), c = $("#wchan");
+      if (t) t.textContent = info.title || "فيديو من يوتيوب";
+      if (c) c.textContent = info.author_name || "يوتيوب";
+      var av = $(".wchan .avatar");
+      if (av) av.textContent = (info.author_name || "ي").trim().charAt(0);
+    }).catch(function(){ clearTimeout(timer); });
+}
+
+/* ---- شيت الحفظ في قايمة ---- */
+function closeSheet(){
+  $("#sheet").classList.remove("on");
+  $("#scrim").classList.remove("on");
+  document.body.classList.remove("no-scroll");
+}
+function openSheet(item){
+  var pls = getPls();
+  var s = $("#sheet");
+  s.innerHTML = '<div class="grab"></div>'
+    + '<h3>' + (item ? "حفظ في قايمة" : "قايمة جديدة") + '</h3>'
+    + '<p class="sub">' + (item ? "«" + esc((item.t || "الفيديو").slice(0, 40)) + '» هيتحفظ على الجهاز ده بس.' : "القوايم بتتحفظ على الجهاز ده بس، من غير حساب.") + '</p>'
+    + (item ? (pls.length ? pls.map(function(p){
+        return '<button type="button" class="plrow" data-pl="' + esc(p.id) + '"><span>' + esc(p.name) + '</span><small>' + p.items.length + ' فيديو</small></button>';
+      }).join("") : '<p class="sub">مفيش قوايم لسه — اعملي واحدة من تحت.</p>') : '')
+    + '<div class="newpl"><input id="newPlName" type="text" placeholder="اسم القايمة" autocomplete="off" maxlength="40">'
+    + '<button type="button" id="newPlBtn">إنشاء</button></div>'
+    + '<button type="button" class="close" id="closeSheet">إغلاق</button>';
+  s.classList.add("on");
+  $("#scrim").classList.add("on");
+  document.body.classList.add("no-scroll");
+  var inp = $("#newPlName");
+  if (inp && !item) setTimeout(function(){ inp.focus(); }, 260);
+  $("#closeSheet").addEventListener("click", closeSheet);
+  $("#newPlBtn").addEventListener("click", function(){
+    var name = (inp.value || "").trim();
+    if (!name){ inp.focus(); return; }
+    var id = newPl(name);
+    if (item && addToPl(id, item)) toast("اتحفظ في «" + name + "»");
+    else toast("القايمة اتعملت");
+    closeSheet(); renderSidebar(segs()[0] === "pl" ? "pl:" + segs()[1] : "");
+    if (segs()[0] === "pls") render();
+  });
+  if (item){
+    $$("[data-pl]", s).forEach(function(b){
+      b.addEventListener("click", function(){
+        if (addToPl(b.dataset.pl, item)) toast("اتحفظ في القايمة");
+        closeSheet();
+        if (segs()[0] === "pl" || segs()[0] === "pls") render();
+      });
+    });
+  }
+}
+
+/* ---- البحث ---- */
+var INVIDIOUS = [
+  "https://yt.chocolatemoo53.com",
+  "https://invidious.tiekoetter.com",
+  "https://inv.nadeko.net",
+  "https://invidious.nerdvpn.de"
+];
+var PIPED = [
+  "https://api.piped.private.coffee",
+  "https://pipedapi.ducks.party"
+];
+var MUSIC_WORDS = ["اغني","اغنيه","مهرجان","كليب","ريمكس","توزيع","كلمات","راب","هيب هوب","موسيقي","حفله","حفل غنائي","البوم","ميكس"];
+var MUSIC_RE = /(^|\s)(lyrics?|official audio|official music|music video|remix|song|songs|trap|instrumental|playlist mix)(\s|$)/;
+var MUSIC_CHAN = /(music|records|recordz|ستوديو|ريكوردز|للانتاج الفني)/;
+
+function isShortItem(title, dur, url){
+  if (/\/shorts\//i.test(url || "")) return true;
+  var t = norm(title);
+  if (/#?short(s)?\b/.test(t)) return true;
+  if (dur && dur < 120) return true;
+  return false;
+}
+function isMusicItem(title, channel){
+  var t = norm(title), c = norm(channel);
+  for (var i = 0; i < MUSIC_WORDS.length; i++) if (t.indexOf(MUSIC_WORDS[i]) > -1) return true;
+  if (MUSIC_RE.test(t)) return true;
+  if (MUSIC_CHAN.test(c)) return true;
+  return false;
+}
+function fmtDur(sec){
+  sec = Math.round(Number(sec) || 0);
+  var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  return h ? h + ":" + String(m).padStart(2,"0") + ":" + String(s).padStart(2,"0")
+           : m + ":" + String(s).padStart(2,"0");
+}
+function fetchJSON(url, ms){
+  var ctl = new AbortController();
+  var timer = setTimeout(function(){ ctl.abort(); }, ms || 9000);
+  return fetch(url, {signal: ctl.signal}).then(function(r){
+    clearTimeout(timer);
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  });
+}
+async function searchYouTube(q){
+  for (var i = 0; i < INVIDIOUS.length; i++){
+    try{
+      var data = await fetchJSON(INVIDIOUS[i] + "/api/v1/search?q=" + encodeURIComponent(q) + "&type=video", 8000);
+      var arr = Array.isArray(data) ? data : [];
+      var items = arr.filter(function(v){
+        return v.videoId && !isShortItem(v.title, v.lengthSeconds, v.videoId) && !isMusicItem(v.title, v.author);
+      }).map(function(v){
+        return {id:v.videoId, t:v.title, c:v.author, d:fmtDur(v.lengthSeconds), v:v.viewCount || 0};
+      }).filter(function(v){ return /^[A-Za-z0-9_-]{11}$/.test(v.id); });
+      if (items.length) return items.slice(0, 20);
+    }catch(e){}
+  }
+  for (var j = 0; j < PIPED.length; j++){
+    try{
+      var d2 = await fetchJSON(PIPED[j] + "/search?q=" + encodeURIComponent(q) + "&filter=videos", 9000);
+      var raw = (d2.items || []);
+      var it2 = raw.filter(function(it){
+        var u = it.url || "";
+        return it.type === "stream" && !isShortItem(it.title, it.duration, u) && !isMusicItem(it.title, it.uploaderName);
+      }).map(function(it){
+        var id = (it.url || "").split("v=")[1] || "";
+        return {id:id, t:it.title, c:it.uploaderName || "", d:fmtDur(it.duration), v:it.views || 0};
+      }).filter(function(v){ return /^[A-Za-z0-9_-]{11}$/.test(v.id); });
+      if (it2.length) return it2.slice(0, 20);
+    }catch(e){}
+  }
+  return null;
+}
+function skel(n){
+  var o = "";
+  for (var i = 0; i < n; i++) o += '<div class="sk"><div class="st"></div><div class="sl"><i style="width:88%"></i><i style="width:52%"></i></div></div>';
+  return o;
+}
+var searchTok = 0;
+function viewSearch(q){
+  q = (q || "").trim();
+  var main = $("#main");
+  var input = $("#q");
+  if (input) input.value = q;
+  renderSidebar("search"); renderBnav("search");
+
+  if (!q){
+    main.innerHTML = '<div class="state"><b>دوّري على درس</b>اكتبي اسم الدرس أو المدرس في خانة البحث فوق، أو الصقي لينك يوتيوب وهو هيتشغل على طول.'
+      + '<div class="tags"><span>تاريخ</span><span>جغرافيا</span><span>إنجليزي</span><span>عربي</span><span>فرنساوي</span></div></div>' + footHTML();
+    if (input) input.focus();
+    return;
+  }
+  var nq = norm(q);
+  var local = ALL_VIDEOS.filter(function(v){ return norm(v.t + " " + v.c + " " + (LVL[v.lvl] || "")).indexOf(nq) > -1; });
+  var html = '<div class="shead"><h2>نتايج «' + esc(q) + '»</h2>'
+    + '<span>' + (local.length ? local.length + " فيديو" : "مفيش نتايج") + '</span></div>';
+  html += local.length ? grid(local)
+    : '<div class="state"><b>مفيش نتايج هنا</b>جرّبي كلمة تانية من اسم الدرس أو المدرس، أو الصقي لينك يوتيوب فوق.'
+      + '<a class="link" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=' + encodeURIComponent(q) + '">تدويري على يوتيوب</a></div>';
+  html += footHTML();
+  main.innerHTML = html;
+  hydrate(main);
+  window.scrollTo(0, 0);
+}
+
+/* ---- قراءة لينك يوتيوب ---- */
+function parseId(input){
+  var s = String(input || "").trim();
+  if (!s) return null;
+  if (/\/shorts\//i.test(s)) return {short:true};
+  if (/^[A-Za-z0-9_-]{11}$/.test(s)) return {id:s};
+  var m = s.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?[^#]*v=|embed\/|live\/|v\/))([A-Za-z0-9_-]{11})/i);
+  if (m) return {id:m[1]};
+  m = s.match(/[?&]v=([A-Za-z0-9_-]{11})/);
+  if (m) return {id:m[1]};
+  return null;
+}
+
+/* ---- الراوتر ---- */
+function render(){
+  var s = segs();
+  curWatch = null;
+  var k = s[0] || "";
+  closeSheet();
+  if (k === "lvl") return viewLevel(LVL[s[1]] ? s[1] : "t");
+  if (k === "saved") return viewSaved();
+  if (k === "pls") return viewPls();
+  if (k === "pl") return viewPl(s[1]);
+  if (k === "watch" && s[1]) return viewWatch(s[1]);
+  if (k === "search") return viewSearch(s[1] || "");
+  return viewHome();
+}
+
+/* ---- أحداث عامة ---- */
+document.addEventListener("click", function(e){
+  var rm = e.target.closest("[data-rm]");
+  if (rm){
+    e.preventDefault(); e.stopPropagation();
+    var vid = rm.dataset.rm;
+    var s = segs();
+    if (s[0] === "pl"){ removeFromPl(s[1], vid); toast("اتشال من القايمة"); }
+    else { setSaved(getSaved().filter(function(x){ return x.id !== vid; })); toast("اتشال من المحفوظات"); }
+    render();
+    return;
+  }
+  var dp = e.target.closest("[data-delpl]");
+  if (dp){
+    e.preventDefault();
+    delPl(dp.getAttribute("data-delpl"));
+    toast("القايمة اتمسحت");
+    go("#/pls");
+    return;
+  }
+  if (e.target.id === "scrim") closeSheet();
+});
+
+$("#sform").addEventListener("submit", function(e){
+  e.preventDefault();
+  var val = ($("#q").value || "").trim();
+  if (!val) { go("#/search"); return; }
+  var p = parseId(val);
+  if (p && p.short){
+    toast("الشورتس مش مدعومة هنا");
+    return;
+  }
+  if (p && p.id){
+    $("#q").blur();
+    go("#/watch/" + p.id);
+    return;
+  }
+  go("#/search/" + encodeURIComponent(val));
+});
+$("#themeBtn").addEventListener("click", function(){
+  var cur = document.documentElement.getAttribute("data-theme");
+  var next = cur === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  try{ localStorage.setItem(K.theme, next); }catch(e){}
+  applyTheme();
+});
+$("#energyBtn").addEventListener("click", function(){
+  try{ localStorage.setItem(K.energy, energyOn() ? "off" : "on"); }catch(e){}
+  applyEnergy();
+  toast(energyOn() ? "وضع توفير الطاقة شغال" : "وضع توفير الطاقة متوقف");
+});
+window.addEventListener("hashchange", render);
+window.addEventListener("keydown", function(e){
+  if (e.key === "/" && document.activeElement !== $("#q")){
+    e.preventDefault(); $("#q").focus(); $("#q").select();
+  }
+});
+window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").addEventListener &&
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function(){
+    var saved = null;
+    try{ saved = localStorage.getItem(K.theme); }catch(e){}
+    if (!saved) applyTheme();
+  });
+
+/* ---- تشغيل ---- */
+applyTheme();
+applyEnergy();
+render();
+</script>
+</body>
+</html>
