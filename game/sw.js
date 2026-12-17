@@ -1,5 +1,5 @@
-/* Instinct runner — offline service worker */
-const VERSION = 'instinct-runner-v5';
+/* Run — offline service worker */
+const VERSION = 'instinct-runner-v6';
 const ASSETS = [
   './',
   './index.html',
@@ -31,24 +31,29 @@ self.addEventListener('activate', (event) => {
   })());
 });
 
+self.addEventListener('message', (event) => {
+  if (event.data === 'skip-waiting' && self.skipWaiting) self.skipWaiting();
+});
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
+  /* pages: always try the network first so a new build shows up immediately,
+     and fall back to the cached copy only when offline */
   if (req.mode === 'navigate') {
     event.respondWith((async () => {
       const cache = await caches.open(VERSION);
-      const cached = (await cache.match('./index.html')) || (await cache.match('./'));
-      if (cached) {
-        event.waitUntil((async () => {
-          try {
-            const fresh = await fetch(req);
-            if (fresh && fresh.ok) await cache.put('./index.html', fresh.clone());
-          } catch (e) { /* offline */ }
-        })());
-        return cached;
-      }
-      try { return await fetch(req); } catch (e) {
+      try {
+        const fresh = await fetch(new Request(req.url, { cache: 'no-store' }));
+        if (fresh && fresh.ok) {
+          await cache.put('./index.html', fresh.clone());
+          return fresh;
+        }
+        throw new Error('bad response');
+      } catch (e) {
+        const cached = (await cache.match('./index.html')) || (await cache.match('./'));
+        if (cached) return cached;
         return new Response('Offline', { status: 503, headers: { 'Content-Type': 'text/plain' } });
       }
     })());
