@@ -185,8 +185,8 @@
       <div class="winline" id="winLine">وصلتي لآخر الطريق</div>
       <div class="unlock hide" id="winUnlock">🔓 اتفتحت مرحلة جديدة</div>
       <div class="stats">
+        <div class="stat"><span>نقاط</span><strong id="winPts">0</strong></div>
         <div class="stat"><span>عملات</span><strong id="winCoins">0</strong></div>
-        <div class="stat"><span>أعلى نتيجة</span><strong id="winHi">0</strong></div>
       </div>
       <button class="btn" id="nextBtn">المرحلة الجاية</button>
       <button class="btn ghost" id="winBackBtn">المراحل</button>
@@ -518,6 +518,7 @@
   var elWinScore = document.getElementById('winScore');
   var elWinCoins = document.getElementById('winCoins');
   var elWinHi = document.getElementById('winHi');
+  var elWinPts = document.getElementById('winPts');
   var elWinLine = document.getElementById('winLine');
   var elWinUnlock = document.getElementById('winUnlock');
   var elLevels = document.getElementById('levels');
@@ -790,9 +791,9 @@
       setUnlocked(unlocked);
       gained = true;
     }
-    elWinScore.textContent = String(Math.floor(score));
+    elWinScore.textContent = arNum(Math.round(dist));
+    elWinPts.textContent = String(Math.floor(score));
     elWinCoins.textContent = String(coins);
-    elWinHi.textContent = String(hi);
     elWinLine.textContent = 'خلصتي ' + levelLabel(lvlIndex) + ' — ' + arNum(LEVELS[lvlIndex].goal) + ' متر';
     elWinUnlock.classList.toggle('hide', !gained);
     if (gained) elWinUnlock.textContent = '🔓 اتفتحت ' + levelLabel(lvlIndex + 1);
@@ -3013,7 +3014,7 @@
 /* ---------- PWA: offline ---------- */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js?v=10', { scope: './' }).then(function (reg) {
+    navigator.serviceWorker.register('sw.js?v=11', { scope: './' }).then(function (reg) {
       window.__swReady = true;
       reg.addEventListener('updatefound', function () {
         var w = reg.installing;
