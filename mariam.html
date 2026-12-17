@@ -1119,6 +1119,7 @@ function parseId(input){
 function render(){
   var s = segs();
   curWatch = null;
+  if ((s[0] || "") !== "search"){ var qi = $("#q"); if (qi) qi.value = ""; }
   var k = s[0] || "";
   closeSheet();
   if (k === "lvl") return viewLevel(LVL[s[1]] ? s[1] : "t");
