@@ -1,5 +1,5 @@
 /* مريم — service worker خاص بالصفحة، شغال على scope /mariam بس */
-const CACHE = "mariam-v1";
+const CACHE = "mariam-v2";
 const SHELL = [
   "mariam.html",
   "mariam-videos.json",
