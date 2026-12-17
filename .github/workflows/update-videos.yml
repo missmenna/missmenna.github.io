@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  pages: write
 
 concurrency:
   group: update-videos-catalog
@@ -28,6 +29,7 @@ jobs:
       - name: Fetch and filter channel videos
         run: node scripts/update-videos.mjs
       - name: Commit catalog only when changed
+        id: commit_catalog
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -38,3 +40,15 @@ jobs:
           fi
           git commit -m 'chore: update videos catalog'
           git push origin HEAD:main
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+      - name: Trigger Pages build
+        if: steps.commit_catalog.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          curl --silent --show-error --fail-with-body \
+            --request POST \
+            --header "Authorization: Bearer $GH_TOKEN" \
+            --header 'Accept: application/vnd.github+json' \
+            "https://api.github.com/repos/$REPO/pages/builds"
