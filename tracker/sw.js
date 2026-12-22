@@ -1,5 +1,5 @@
 /* تراكر العناية — offline cache (network-first for the page, cache-first for assets) */
-var CACHE = "menna-tracker-v2";
+var CACHE = "menna-tracker-v3";
 var ASSETS = [
   "./",
   "./index.html",
