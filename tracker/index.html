@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>تراكر العناية · ميس منة</title>
+<title>Glowy · تراكر العناية</title>
 <meta name="theme-color" content="#e35d8f" />
 <meta name="description" content="تراكر روتين العناية — يومي وأسبوعي وشهري وسنوي" />
 <link rel="manifest" href="manifest.webmanifest" />
@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icon-192.png" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-title" content="تراكر منة" />
+<meta name="apple-mobile-web-app-title" content="Glowy" />
 <style>
   :root{
     --pink:#e35d8f; --pink-dark:#bd3d6c; --pink-soft:#ffe3ee; --pink-line:#f7c9dc;
@@ -144,8 +144,8 @@
 
   <header class="hero">
     <div class="brandrow"><span>العماد × الرياضيات</span><span>ميس منة الله عماد</span></div>
-    <h1>تراكر العناية</h1>
-    <p>روتين الفرح — يومي · أسبوعي · شهري · سنوي</p>
+    <h1>Glowy</h1>
+    <p>تراكر العناية — يومي · أسبوعي · شهري · سنوي</p>
   </header>
 
   <nav class="tabs" id="tabs">
@@ -170,6 +170,10 @@
         <span class="of" id="dayOf">٠ / ٠</span>
       </div>
       <div class="list" id="todayList"></div>
+    </div>
+    <div class="card">
+      <div class="cardhead"><h2>الفيتامينات</h2><span class="of" id="vitOf">٠ / ٢</span></div>
+      <div class="list" id="vitList"></div>
     </div>
   </section>
 
@@ -266,6 +270,8 @@
     {id:"water-prayer",  t:"كوباية مية قبل كل صلاة",            freq:"daily"},
     {id:"face-yoga",     t:"تمارين الوش والفك — دقيقتين",       freq:"daily",
       note:"رفع الدقن لفوق وبصي للسقف ٣ مرات · ضغط اللسان على سقف الحلق ٥ ثواني، ٥ مرات · ابتسامة عريضة ٥ ثواني، ٥ مرات · نفخ الخدود ٥ مرات · رفع الرقبة من غير شد الجلد."},
+    {id:"vit-c",         t:"فيتامين سي مع الفطار",              freq:"daily", grp:"vit"},
+    {id:"vit-d",         t:"فيتامين د مع الغدا",                 freq:"daily", grp:"vit"},
     {id:"scalp",         t:"مساج فروة الشعر — دقيقتين",         freq:"daily",
       note:"بأطراف الصوابع بحركات دائرية من الجبهة للخلف — مرة بالليل قبل النوم."}
   ];
@@ -399,15 +405,26 @@
     document.getElementById("dayOf").textContent = ar(st.done) + " / " + ar(st.total);
     document.getElementById("jumpToday").classList.toggle("show", iso(d) !== todayISO());
 
-    var list = itemsFor(d);
+    var all = itemsFor(d);
+    var main = all.filter(function(i){ return i.grp !== "vit"; });
+    var vits = all.filter(function(i){ return i.grp === "vit"; });
     todayList.innerHTML = "";
-    if(!list.length){
+    var vitList = document.getElementById("vitList");
+    vitList.innerHTML = "";
+    if(!main.length){
       var e = document.createElement("div");
       e.className = "empty";
       e.textContent = "مفيش بنود مطلوبة في اليوم ده";
       todayList.appendChild(e);
-      return;
     }
+    var vd = 0;
+    vits.forEach(function(i){ if(isTicked(d, i.id)) vd++; });
+    document.getElementById("vitOf").textContent = ar(vd) + " / " + ar(vits.length);
+    renderList(todayList, main, d);
+    renderList(vitList, vits, d);
+  }
+
+  function renderList(container, list, d){
     list.forEach(function(item){
       var b = document.createElement("button");
       b.type = "button";
@@ -438,18 +455,18 @@
         });
         b.appendChild(hb);
       }
-      todayList.appendChild(b);
+      container.appendChild(b);
       if(item.note){
         var nr = document.createElement("div");
         nr.className = "note";
         nr.id = "note-" + item.id;
         nr.textContent = item.note;
-        todayList.appendChild(nr);
+        container.appendChild(nr);
       }
     });
   }
 
-  todayList.addEventListener("click", function(ev){
+  function onItemClick(ev){
     var b = ev.target.closest ? ev.target.closest(".item") : null;
     if(!b) return;
     toggleTick(cursor, b.dataset.id);
@@ -457,7 +474,9 @@
     renderToday();
     var st = dayStats(cursor);
     if(st.total && st.done === st.total) showToast("يوم كامل 🎉");
-  });
+  }
+  todayList.addEventListener("click", onItemClick);
+  document.getElementById("vitList").addEventListener("click", onItemClick);
 
   /* ===== render: week ===== */
   function renderWeek(){
