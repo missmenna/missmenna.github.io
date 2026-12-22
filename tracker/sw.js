@@ -1,5 +1,5 @@
-/* تراكر العناية — offline cache */
-var CACHE = "menna-tracker-v1";
+/* تراكر العناية — offline cache (network-first for the page, cache-first for assets) */
+var CACHE = "menna-tracker-v2";
 var ASSETS = [
   "./",
   "./index.html",
@@ -31,9 +31,30 @@ self.addEventListener("activate", function (event) {
   );
 });
 
+function isDocument(request) {
+  if (request.mode === "navigate") return true;
+  var accept = request.headers.get("accept") || "";
+  return accept.indexOf("text/html") !== -1;
+}
+
 self.addEventListener("fetch", function (event) {
   var req = event.request;
   if (req.method !== "GET") return;
+
+  if (isDocument(req)) {
+    event.respondWith(
+      fetch(req).then(function (resp) {
+        var copy = resp.clone();
+        caches.open(CACHE).then(function (cache) { cache.put("./index.html", copy); }).catch(function () {});
+        return resp;
+      }).catch(function () {
+        return caches.match("./index.html").then(function (hit) {
+          return hit || caches.match("./");
+        });
+      })
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(req, { ignoreSearch: true }).then(function (hit) {
@@ -42,8 +63,6 @@ self.addEventListener("fetch", function (event) {
         var copy = resp.clone();
         caches.open(CACHE).then(function (cache) { cache.put(req, copy); }).catch(function () {});
         return resp;
-      }).catch(function () {
-        return caches.match("./index.html");
       });
     })
   );
