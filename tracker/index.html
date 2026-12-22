@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>تراكر العناية · ميس منة</title>
+<meta name="theme-color" content="#e35d8f" />
+<meta name="description" content="تراكر روتين العناية اليومي — ميس منة الله عماد" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="تراكر منة" />
+<style>
+  :root{
+    --pink:#e35d8f;
+    --pink-dark:#bd3d6c;
+    --pink-soft:#ffe3ee;
+    --pink-line:#f7c9dc;
+    --bg:#fff6f9;
+    --card:#ffffff;
+    --ink:#4a2436;
+    --muted:#96707f;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,system-ui,-apple-system,sans-serif;
+    background:radial-gradient(130% 70% at 50% 0%,#ffe9f2 0%,var(--bg) 55%,#ffffff 100%);
+    color:var(--ink);
+    min-height:100vh;
+    padding:12px 12px 24px;
+    font-size:15px;
+  }
+  .wrap{max-width:620px;margin:0 auto}
+
+  /* ===== header ===== */
+  .hero{
+    position:relative;
+    background:linear-gradient(160deg,#ffd0e0 0%,#f7a8c4 45%,#e35d8f 100%);
+    border-radius:22px;
+    padding:14px 16px 16px;
+    color:#fff;
+    box-shadow:0 10px 24px rgba(227,93,143,.28);
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;width:150px;height:150px;border-radius:50%;
+    background:rgba(255,255,255,.16);top:-70px;left:-40px;
+  }
+  .brandrow{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-size:10.5px;opacity:.92;position:relative;z-index:1}
+  .brandrow span{white-space:nowrap}
+  .hero h1{margin:10px 0 2px;font-size:24px;letter-spacing:0;position:relative;z-index:1}
+  .hero p{margin:0;font-size:12.5px;opacity:.95;position:relative;z-index:1}
+
+  /* ===== day chips ===== */
+  .daybar{
+    display:flex;gap:6px;overflow-x:auto;padding:12px 2px 6px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .daybar::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;min-width:52px;border:1.5px solid var(--pink-line);background:#fff;
+    border-radius:14px;padding:6px 8px;color:var(--muted);font-family:inherit;font-size:11px;
+    display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;
+  }
+  .chip b{font-size:14px;color:var(--ink);font-weight:700}
+  .chip.done{border-color:var(--pink);background:var(--pink-soft)}
+  .chip.active{border-color:var(--pink-dark);background:linear-gradient(160deg,#f480ab,var(--pink));color:#fff;box-shadow:0 4px 10px rgba(227,93,143,.32)}
+  .chip.active b{color:#fff}
+
+  /* ===== progress ===== */
+  .progress{margin:6px 0 12px}
+  .prog-head{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--muted);margin-bottom:5px}
+  .prog-head b{color:var(--pink-dark);font-size:14px}
+  .bar{height:9px;background:var(--pink-soft);border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#f7a8c4,var(--pink));transition:width .25s}
+
+  /* ===== grid ===== */
+  .gridwrap{
+    background:var(--card);border:1px solid var(--pink-line);border-radius:18px;
+    padding:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    box-shadow:0 6px 18px rgba(227,93,143,.12);
+  }
+  table{border-collapse:separate;border-spacing:4px;width:max-content;min-width:100%}
+  th,td{padding:0;margin:0;text-align:center;vertical-align:middle}
+  thead th{position:sticky;top:0;background:var(--card);z-index:2;font-size:10.5px;color:var(--muted);font-weight:600;padding:3px 0}
+  .corner{position:sticky;right:0;top:0;z-index:4;background:var(--card);text-align:right;font-size:10.5px;color:var(--muted);padding-inline-start:6px}
+  .item-c{position:sticky;right:0;background:var(--card);z-index:3;text-align:right;min-width:138px;max-width:138px;padding-inline-end:4px}
+  .lbl{font-size:12px;line-height:1.3;display:flex;align-items:center;gap:3px;justify-content:flex-start;padding:1px 2px}
+  .lbl span{flex:1}
+  .hint{
+    flex:0 0 auto;width:17px;height:17px;border-radius:50%;border:1px solid var(--pink-line);
+    background:#fff;color:var(--pink);font-size:10px;line-height:1;padding:0;cursor:pointer;font-family:inherit
+  }
+  .day-h b{display:block;font-size:11.5px;color:var(--ink);font-weight:700}
+  .day-h.today b{color:var(--pink-dark)}
+  .day-h.today{background:var(--pink-soft);border-radius:8px}
+  td.today{background:#fff4f8;border-radius:10px}
+
+  .cell{
+    width:29px;height:29px;border-radius:9px;border:1.5px solid var(--pink-line);
+    background:#fff;display:flex;align-items:center;justify-content:center;
+    font-size:14px;line-height:1;color:transparent;cursor:pointer;padding:0;
+    transition:background .12s,transform .08s,border-color .12s;
+  }
+  .cell:active{transform:scale(.88)}
+  .cell.on{
+    background:linear-gradient(160deg,#f480ab,var(--pink));
+    border-color:var(--pink-dark);color:#fff;
+    box-shadow:0 2px 6px rgba(227,93,143,.35);
+  }
+  tr.note{display:none}
+  tr.note.open{display:table-row}
+  tr.note td{
+    text-align:right;font-size:11px;line-height:1.5;color:var(--muted);
+    background:#fff8fb;border-radius:10px;padding:6px 8px
+  }
+  tfoot td{font-size:10.5px;color:var(--muted);padding:2px 0}
+  tfoot .foot-lbl{position:sticky;right:0;background:var(--card);text-align:right;padding-inline-start:6px}
+
+  /* ===== actions ===== */
+  .actions{display:flex;gap:8px;margin-top:14px}
+  .btn{
+    flex:1;border:none;border-radius:16px;padding:13px 10px;font-family:inherit;font-size:14px;
+    font-weight:700;cursor:pointer;transition:transform .08s,box-shadow .15s
+  }
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:linear-gradient(160deg,#f480ab,var(--pink));color:#fff;box-shadow:0 8px 18px rgba(227,93,143,.32)}
+  .btn.ghost{background:#fff;color:var(--pink-dark);border:1.5px solid var(--pink-line);flex:0 0 34%}
+
+  .install{
+    display:none;width:100%;margin-top:10px;border:1.5px dashed var(--pink-line);
+    background:#fff;color:var(--pink-dark);border-radius:14px;padding:10px;font-family:inherit;font-size:12.5px;cursor:pointer
+  }
+  .install.show{display:block}
+
+  footer{margin-top:18px;text-align:center;color:var(--muted);font-size:12px;line-height:1.8}
+  footer .times{
+    display:inline-block;background:#fff;border:1px solid var(--pink-line);border-radius:999px;
+    padding:7px 16px;color:var(--pink-dark);font-weight:600;font-size:12.5px
+  }
+  footer .sign{margin-top:10px;font-size:10.5px;opacity:.85}
+
+  #toast{
+    position:fixed;inset-inline:0;bottom:22px;display:flex;justify-content:center;
+    pointer-events:none;opacity:0;transition:opacity .25s;z-index:60
+  }
+  #toast.show{opacity:1}
+  #toast span{background:#4a2436;color:#fff;padding:9px 18px;border-radius:999px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="brandrow"><span>العماد × الرياضيات</span><span>ميس منة الله عماد</span></div>
+    <h1>تراكر العناية</h1>
+    <p>١٦ بند · ١٠ أيام — دوسي على الخانة تعلّميها ✓</p>
+  </header>
+
+  <nav class="daybar" id="daybar" aria-label="الأيام"></nav>
+
+  <section class="progress">
+    <div class="prog-head"><b id="todayLabel">يوم ١</b><span id="todayCount">٠ / ١٦</span></div>
+    <div class="bar"><i id="barFill"></i></div>
+  </section>
+
+  <section class="gridwrap">
+    <table id="grid">
+      <thead><tr id="headRow"></tr></thead>
+      <tbody id="bodyRows"></tbody>
+      <tfoot><tr id="footRow"></tr></tfoot>
+    </table>
+  </section>
+
+  <section class="actions">
+    <button class="btn primary" id="nextDay">يوم جديد ←</button>
+    <button class="btn ghost" id="resetBtn">إعادة ضبط</button>
+  </section>
+  <button class="install" id="installBtn">ثبّتي التراكر على الشاشة الرئيسية 📱</button>
+
+  <footer>
+    <div class="times">أوقات التنبيه: الصبح ٩ · بالليل ١٠</div>
+    <div class="sign">ميس منة الله عماد · العماد × الرياضيات</div>
+  </footer>
+</div>
+
+<div id="toast"><span></span></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var DAYS = 10;
+  var KEY = "missmenna_tracker_v1";
+
+  var ITEMS = [
+    {id:"water-morning", t:"كوباية مية أول ما أصحى"},
+    {id:"shia",          t:"شيا منقوعة"},
+    {id:"breakfast",     t:"الفطار الثابت"},
+    {id:"sidr",          t:"غسول السدر بدون فرك"},
+    {id:"licorice",      t:"بخة عرقسوس"},
+    {id:"rosewater",     t:"ماء ورد + جلسرين"},
+    {id:"sunscreen",     t:"صن بلوك"},
+    {id:"walk",          t:"٥ دقايق مشي بعد الغدا"},
+    {id:"exercise",      t:"تمرين ٨ دقايق (٣ أيام في الأسبوع)"},
+    {id:"wash-night",    t:"غسول بالليل"},
+    {id:"almond",        t:"زيت لوز حلو"},
+    {id:"acretin",       t:"الأكرتين يوم ويوم"},
+    {id:"lips",          t:"فازلين الشفايف + زيت الخروع للرموش"},
+    {id:"water-prayer",  t:"كوباية مية قبل كل صلاة"},
+    {id:"face-yoga",     t:"تمارين الوش والفك — دقيقتين",
+      note:"رفع الدقن لفوق وبصي للسقف ٣ مرات · ضغط اللسان على سقف الحلق ٥ ثواني، ٥ مرات · ابتسامة عريضة ٥ ثواني، ٥ مرات · نفخ الخدود ٥ مرات · رفع الرقبة من غير شد الجلد."},
+    {id:"scalp",         t:"مساج فروة الشعر — دقيقتين",
+      note:"بأطراف الصوابع بحركات دائرية من الجبهة للخلف — مرة بالليل قبل النوم."}
+  ];
+
+  var state = {day:1, ticks:{}};
+
+  function ar(n){
+    return String(n).replace(/[0-9]/g, function(d){
+      return "٠١٢٣٤٥٦٧٨٩"[+d];
+    });
+  }
+  function key(itemId, day){ return itemId + ":" + day; }
+
+  function load(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      if(!raw) return;
+      var o = JSON.parse(raw);
+      if(!o || typeof o !== "object") return;
+      state.ticks = (o.ticks && typeof o.ticks === "object") ? o.ticks : {};
+      var d = parseInt(o.day, 10);
+      state.day = (d >= 1 && d <= DAYS) ? d : 1;
+    }catch(e){}
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+  }
+
+  function countDay(day){
+    var c = 0;
+    for(var i=0;i<ITEMS.length;i++){ if(state.ticks[key(ITEMS[i].id, day)]) c++; }
+    return c;
+  }
+
+  /* ---------- build ---------- */
+  var headRow = document.getElementById("headRow");
+  var bodyRows = document.getElementById("bodyRows");
+  var footRow = document.getElementById("footRow");
+
+  var corner = document.createElement("th");
+  corner.className = "corner";
+  corner.textContent = "البند";
+  headRow.appendChild(corner);
+
+  for(var d=1; d<=DAYS; d++){
+    var th = document.createElement("th");
+    th.className = "day-h";
+    th.dataset.day = d;
+    th.innerHTML = "<b>" + ar(d) + "</b>";
+    headRow.appendChild(th);
+  }
+
+  ITEMS.forEach(function(item, idx){
+    var tr = document.createElement("tr");
+    var tdL = document.createElement("td");
+    tdL.className = "item-c";
+    var lbl = document.createElement("div");
+    lbl.className = "lbl";
+    var sp = document.createElement("span");
+    sp.textContent = item.t;
+    lbl.appendChild(sp);
+    if(item.note){
+      var hb = document.createElement("button");
+      hb.className = "hint";
+      hb.type = "button";
+      hb.textContent = "؟";
+      hb.setAttribute("aria-label", "تفاصيل البند");
+      hb.addEventListener("click", function(ev){
+        ev.stopPropagation();
+        var nr = document.getElementById("note-" + item.id);
+        if(nr) nr.classList.toggle("open");
+      });
+      lbl.appendChild(hb);
+    }
+    tdL.appendChild(lbl);
+    tr.appendChild(tdL);
+
+    for(var day=1; day<=DAYS; day++){
+      var td = document.createElement("td");
+      td.dataset.day = day;
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "cell";
+      b.dataset.item = item.id;
+      b.dataset.day = day;
+      b.setAttribute("aria-label", item.t + " — يوم " + ar(day));
+      b.setAttribute("aria-pressed", "false");
+      b.textContent = "✓";
+      td.appendChild(b);
+      tr.appendChild(td);
+    }
+    bodyRows.appendChild(tr);
+
+    if(item.note){
+      var nr = document.createElement("tr");
+      nr.className = "note";
+      nr.id = "note-" + item.id;
+      var ntd = document.createElement("td");
+      ntd.colSpan = DAYS + 1;
+      ntd.textContent = item.note;
+      nr.appendChild(ntd);
+      bodyRows.appendChild(nr);
+    }
+  });
+
+  var footLbl = document.createElement("td");
+  footLbl.className = "foot-lbl";
+  footLbl.textContent = "مكتمل";
+  footRow.appendChild(footLbl);
+  for(var fd=1; fd<=DAYS; fd++){
+    var ftd = document.createElement("td");
+    ftd.dataset.footDay = fd;
+    footRow.appendChild(ftd);
+  }
+
+  /* ---------- day chips ---------- */
+  var daybar = document.getElementById("daybar");
+  for(var cd=1; cd<=DAYS; cd++){
+    (function(day){
+      var chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "chip";
+      chip.dataset.day = day;
+      chip.innerHTML = "<b>" + ar(day) + "</b><span>يوم</span>";
+      chip.addEventListener("click", function(){
+        state.day = day; save(); paint();
+        showToast("يلا يوم " + ar(day) + " 💗");
+      });
+      daybar.appendChild(chip);
+    })(cd);
+  }
+
+  /* ---------- paint ---------- */
+  function paint(){
+    var day = state.day;
+
+    var cells = bodyRows.querySelectorAll(".cell");
+    for(var i=0;i<cells.length;i++){
+      var c = cells[i];
+      var on = !!state.ticks[key(c.dataset.item, +c.dataset.day)];
+      c.classList.toggle("on", on);
+      c.setAttribute("aria-pressed", on ? "true" : "false");
+    }
+
+    var ths = headRow.querySelectorAll(".day-h");
+    for(var t=0;t<ths.length;t++){ ths[t].classList.toggle("today", +ths[t].dataset.day === day); }
+
+    var allCells = bodyRows.querySelectorAll("td[data-day]");
+    for(var k=0;k<allCells.length;k++){
+      allCells[k].classList.toggle("today", +allCells[k].dataset.day === day);
+    }
+
+    for(var f=1; f<=DAYS; f++){
+      var ft = footRow.querySelector('td[data-foot-day="' + f + '"]');
+      var cnt = countDay(f);
+      if(ft) ft.textContent = ar(cnt);
+      ft.classList.toggle("today", f === day);
+    }
+
+    var chips = daybar.querySelectorAll(".chip");
+    for(var ci=0; ci<chips.length; ci++){
+      var dd = +chips[ci].dataset.day;
+      chips[ci].classList.toggle("active", dd === day);
+      chips[ci].classList.toggle("done", countDay(dd) === ITEMS.length);
+    }
+
+    var done = countDay(day);
+    document.getElementById("todayLabel").textContent = "يوم " + ar(day);
+    document.getElementById("todayCount").textContent = ar(done) + " / " + ar(ITEMS.length);
+    document.getElementById("barFill").style.width = (done / ITEMS.length * 100) + "%";
+
+    var active = daybar.querySelector(".chip.active");
+    if(active && active.scrollIntoView){
+      try{ active.scrollIntoView({block:"nearest", inline:"center", behavior:"smooth"}); }catch(e){}
+    }
+  }
+
+  /* ---------- interactions ---------- */
+  bodyRows.addEventListener("click", function(ev){
+    var b = ev.target.closest ? ev.target.closest(".cell") : null;
+    if(!b) return;
+    var k = key(b.dataset.item, +b.dataset.day);
+    if(state.ticks[k]) delete state.ticks[k];
+    else state.ticks[k] = 1;
+    save(); paint();
+    if(navigator.vibrate){ try{ navigator.vibrate(8); }catch(e){} }
+    if(state.ticks[k] && countDay(state.day) === ITEMS.length){
+      showToast("يوم " + ar(state.day) + " كامل 🎉");
+    }
+  });
+
+  document.getElementById("nextDay").addEventListener("click", function(){
+    if(state.day < DAYS){
+      state.day += 1; save(); paint();
+      showToast("بدأنا يوم " + ar(state.day) + " 💗");
+    }else{
+      showToast("خلصت الـ١٠ أيام كلهم 🎉 — اضغطي إعادة ضبط لو عايزة تبدأي من جديد");
+    }
+  });
+
+  document.getElementById("resetBtn").addEventListener("click", function(){
+    if(confirm("هتمسحي كل التعلّمات وترجعي لليوم ١. متأكدة؟")){
+      state = {day:1, ticks:{}};
+      save(); paint();
+      showToast("اتصفّر كل حاجة — يوم جديد من الأول ✨");
+    }
+  });
+
+  var toastEl = document.getElementById("toast");
+  var toastT = null;
+  function showToast(msg){
+    toastEl.firstElementChild.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastT);
+    toastT = setTimeout(function(){ toastEl.classList.remove("show"); }, 2200);
+  }
+
+  /* ---------- install ---------- */
+  var deferredPrompt = null;
+  var installBtn = document.getElementById("installBtn");
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtn.classList.add("show");
+  });
+  installBtn.addEventListener("click", function(){
+    if(!deferredPrompt){ showToast("من متصفح الكروم: ⋮ ← إضافة إلى الشاشة الرئيسية"); return; }
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function(){ deferredPrompt = null; installBtn.classList.remove("show"); });
+  });
+  window.addEventListener("appinstalled", function(){ installBtn.classList.remove("show"); });
+
+  /* ---------- service worker ---------- */
+  if("serviceWorker" in navigator){
+    window.addEventListener("load", function(){
+      navigator.serviceWorker.register("sw.js").catch(function(){});
+    });
+  }
+
+  load();
+  paint();
+})();
+</script>
+</body>
+</html>
