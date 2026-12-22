@@ -120,6 +120,8 @@
   tfoot td{font-size:10.5px;color:var(--muted);padding:2px 0}
   tfoot .foot-lbl{position:sticky;right:0;background:var(--card);text-align:right;padding-inline-start:6px}
 
+  .scrollhint{margin:8px 4px 0;font-size:11px;color:var(--muted);text-align:center}
+
   /* ===== actions ===== */
   .actions{display:flex;gap:8px;margin-top:14px}
   .btn{
@@ -174,6 +176,7 @@
       <tfoot><tr id="footRow"></tr></tfoot>
     </table>
   </section>
+  <p class="scrollhint" id="scrollHint" hidden>← اسحبي الجدول لليسار تشوفي باقي الأيام</p>
 
   <section class="actions">
     <button class="btn primary" id="nextDay">يوم جديد ←</button>
@@ -338,7 +341,7 @@
       chip.dataset.day = day;
       chip.innerHTML = "<b>" + ar(day) + "</b><span>يوم</span>";
       chip.addEventListener("click", function(){
-        state.day = day; save(); paint();
+        state.day = day; save(); paint(); scrollToDay(day);
         showToast("يلا يوم " + ar(day) + " 💗");
       });
       daybar.appendChild(chip);
@@ -381,13 +384,31 @@
 
     var done = countDay(day);
     document.getElementById("todayLabel").textContent = "يوم " + ar(day);
-    document.getElementById("todayCount").textContent = ar(done) + " / " + ar(ITEMS.length);
+    document.getElementById("todayCount").textContent = ar(done) + " من " + ar(ITEMS.length);
     document.getElementById("barFill").style.width = (done / ITEMS.length * 100) + "%";
 
     var active = daybar.querySelector(".chip.active");
     if(active && active.scrollIntoView){
       try{ active.scrollIntoView({block:"nearest", inline:"center", behavior:"smooth"}); }catch(e){}
     }
+    updateHint();
+  }
+
+  function scrollToDay(day){
+    var wrap = document.querySelector(".gridwrap");
+    var th = headRow.querySelector('.day-h[data-day="' + day + '"]');
+    if(!wrap || !th) return;
+    var wr = wrap.getBoundingClientRect();
+    var tr = th.getBoundingClientRect();
+    var delta = (tr.left + tr.width / 2) - (wr.left + wr.width / 2);
+    wrap.scrollLeft += delta;
+  }
+
+  function updateHint(){
+    var wrap = document.querySelector(".gridwrap");
+    var hint = document.getElementById("scrollHint");
+    if(!wrap || !hint) return;
+    hint.hidden = wrap.scrollWidth <= wrap.clientWidth + 4;
   }
 
   /* ---------- interactions ---------- */
@@ -406,7 +427,7 @@
 
   document.getElementById("nextDay").addEventListener("click", function(){
     if(state.day < DAYS){
-      state.day += 1; save(); paint();
+      state.day += 1; save(); paint(); scrollToDay(state.day);
       showToast("بدأنا يوم " + ar(state.day) + " 💗");
     }else{
       showToast("خلصت الـ١٠ أيام كلهم 🎉 — اضغطي إعادة ضبط لو عايزة تبدأي من جديد");
