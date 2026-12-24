@@ -1,0 +1,20 @@
+{
+  "name": "إنجليزي ميس منة",
+  "short_name": "إنجليزي ميس منة",
+  "description": "ماتريال الإنجليزي — ٢٦ أسبوع من BBC Learning English: صوت وترانسكريبت وورقة وخطة أسبوع لكل أسبوع.",
+  "lang": "ar",
+  "dir": "rtl",
+  "id": "/english.html",
+  "start_url": "/english.html",
+  "scope": "/english.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF8FF",
+  "theme_color": "#6B4FA8",
+  "categories": ["education"],
+  "icons": [
+    { "src": "/english-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/english-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/english-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ماتريال الإنجليزي — ميس منة الله عماد</title>
 <meta name="theme-color" content="#6B4FA8">
+<link rel="manifest" href="/english-manifest.json">
+<link rel="apple-touch-icon" href="/english-apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="إنجليزي ميس منة">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
@@ -328,6 +335,14 @@ document.addEventListener('click', function(ev){
   el.classList.add('dl');
   setTimeout(function(){el.textContent=el.getAttribute('data-txt'); el.classList.remove('dl');}, 5000);
 });
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/english-sw.js', { scope: '/english.html' }).catch(function () {});
+  });
+}
 </script>
 </body>
 </html>
