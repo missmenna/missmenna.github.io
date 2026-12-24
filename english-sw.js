@@ -1,5 +1,5 @@
 /* Offline shell for the English material page. Bump VERSION when the shell changes. */
-const VERSION = 'english-v3';
+const VERSION = 'english-v4';
 const CACHE = 'em-english-' + VERSION;
 const PAGE = new URL('/english.html', self.location.origin).href;
 const SHELL = [
