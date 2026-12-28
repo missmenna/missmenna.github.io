@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-build="20261228h">
+<html lang="ar" dir="rtl" data-build="20261228i">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1558,7 +1558,23 @@ body:not(.is-room) #teacherPraiseDock, body.is-student #teacherPraiseDock { disp
                 conn: pc.connectionState, gather: pc.iceGatheringState, candidates: types
             };
             app.lastDiag = diag;
-            if (window.console && console.log) console.log('[العماد] اتصال', diag);
+            if (window.console && console.log) console.log('[العماد] اتصال ' + JSON.stringify(diag));
+            setTimeout(function () {
+                try {
+                    if (!pc.getStats) return;
+                    pc.getStats(null).then(function (stats) {
+                        var pair = null, locals = {}, remotes = {};
+                        stats.forEach(function (r) {
+                            if (r.type === 'local-candidate') locals[r.id] = r;
+                            else if (r.type === 'remote-candidate') remotes[r.id] = r;
+                            else if (r.type === 'candidate-pair' && (r.selected || r.state === 'succeeded')) pair = r;
+                        });
+                        if (!pair) return;
+                        var l = locals[pair.localCandidateId] || {}, rm = remotes[pair.remoteCandidateId] || {};
+                        if (window.console && console.log) console.log('[العماد] المسار المستخدم ' + JSON.stringify({ tag: tag, local: l.candidateType || '?', remote: rm.candidateType || '?', protocol: l.protocol || '?', bytes: pair.bytesSent || 0 }));
+                    });
+                } catch (e2) { /* stats are optional */ }
+            }, 5000);
         } catch (e) { /* diagnostics only */ }
     }
     var app = {
