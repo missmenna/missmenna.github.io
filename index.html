@@ -1,16 +1,19 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-build="20261228i">
+<html lang="ar" dir="rtl" data-build="20261228j">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f7f0ff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c5cf0'/%3E%3Ctext x='16' y='24' font-size='21' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%D8%B9%3C/text%3E%3C/svg%3E">
 <title>العماد في الرياضيات · حصص أونلاين</title>
 <style>
 :root {
-    --cls-font: "KMR Melange Grotesk", "Noto Sans Arabic", "Segoe UI", Tahoma, "SamsungOneArabic", system-ui, sans-serif;
-    --cls-display: "Aime", "Noto Kufi Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+    --cls-font: "Cairo", "KMR Melange Grotesk", "Noto Sans Arabic", "Segoe UI", Tahoma, "SamsungOneArabic", system-ui, sans-serif;
+    --cls-display: "Cairo", "Aime", "Noto Kufi Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
     --ds-font-text: "KMR Melange Grotesk", "Noto Sans Arabic", "Segoe UI", Tahoma, "SamsungOneArabic", system-ui, sans-serif;
     --ds-font-display: "Aime", "Noto Kufi Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
 }
@@ -502,8 +505,8 @@ button.cls-pop__chip { font-family: inherit; cursor: pointer; }
 /* ---------- page shell (replaces the File wrapper) ---------- */
 :root {
     --ds-page: #f6f2ec;
-    --cls-font: "Noto Sans Arabic", "Geeza Pro", "SF Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
-    --cls-display: "Noto Kufi Arabic", "Geeza Pro", "SF Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+    --cls-font: "Cairo", "Noto Sans Arabic", "Geeza Pro", "SF Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+    --cls-display: "Cairo", "Noto Kufi Arabic", "Geeza Pro", "SF Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
     --ds-font-text: var(--cls-font);
     --ds-font-display: var(--cls-display);
 }
@@ -1037,36 +1040,258 @@ body:not(.is-room) #teacherPraiseDock, body.is-student #teacherPraiseDock { disp
   .cls-reaction-button { width: 40px; height: 40px; font-size: 22px; }
 }
 
+
+/* ================= Dec 28 — home redesign in her app's style ================= */
+:root { --hm-ink: #2c2140; --hm-ink2: #6a5d86; --hm-line: rgba(124, 92, 240, .14); --hm-accent: #7c5cf0; }
+
+body:not(.is-room) {
+    background:
+        radial-gradient(120% 55% at 100% 0%, #fde9f5 0%, rgba(253, 233, 245, 0) 62%),
+        radial-gradient(110% 60% at 0% 8%, #ece3ff 0%, rgba(236, 227, 255, 0) 58%),
+        linear-gradient(172deg, #fcf7ff 0%, #f8f1ff 46%, #fdf2f8 100%);
+    background-attachment: fixed;
+}
+body:not(.is-room) .pg {
+    max-width: 1000px;
+    padding: 8px 14px 34px;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+}
+body:not(.is-room) .pg-end { color: #9a8cb5; }
+
+/* header */
+.hm-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 2px 18px; }
+.hm-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.hm-brand__mark {
+    width: 44px; height: 44px; flex: none; display: grid; place-items: center;
+    border-radius: 15px; background: linear-gradient(140deg, #8a5cf6, #c471e8);
+    color: #fff; font-family: var(--cls-display); font-size: 22px; font-weight: 700;
+    box-shadow: 0 12px 24px -14px rgba(124, 92, 240, .95);
+}
+.hm-brand__n { margin: 0; font-family: var(--cls-display); font-size: 17px; font-weight: 700; color: var(--hm-ink); }
+.hm-brand__s { margin: 0; font-size: 11.5px; color: var(--hm-ink2); }
+.hm-status {
+    margin: 0; flex: none; padding: 6px 12px; border-radius: 999px;
+    background: rgba(255, 255, 255, .78); border: 1px solid var(--hm-line);
+    color: var(--hm-ink2); font-size: 11px; font-weight: 600;
+}
+.hm-status[data-state="live"] { background: #eafaf1; border-color: #c7eeda; color: #166b46; }
+.hm-status[data-state="bad"] { background: #fdecec; border-color: #f7cdca; color: #a8352f; }
+.hm-status[data-state="wait"] { background: #fff6e6; border-color: #f3e0b8; color: #8a5a00; }
+
+/* layout */
+.hm-wrap { display: flex; flex-direction: column; gap: 13px; max-width: 880px; margin-inline: auto; }
+
+/* hero */
+.hm-hero {
+    justify-items: start;
+    position: relative; overflow: hidden; padding: 24px 18px 18px;
+    border-radius: 28px; background: #fff; border: 1px solid rgba(255, 255, 255, .9);
+    box-shadow: 0 24px 60px -34px rgba(76, 53, 120, .55);
+}
+.hm-hero::before, .hm-hero::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
+.hm-hero::before { width: 230px; height: 230px; inset-inline-end: -80px; top: -100px; background: radial-gradient(circle at 35% 35%, #f6dcff, rgba(246, 220, 255, 0)); }
+.hm-hero::after { width: 190px; height: 190px; inset-inline-start: -70px; bottom: -100px; background: radial-gradient(circle at 60% 40%, #e6dcff, rgba(230, 220, 255, 0)); }
+.hm-hero__pill {
+    position: relative; display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 12px; border-radius: 999px; background: #f4edff;
+    color: #6b45c9; font-size: 11px; font-weight: 700;
+}
+.hm-hero__t { position: relative; margin: 12px 0 7px; font-family: var(--cls-display); font-size: clamp(21px, 6.2vw, 30px); font-weight: 700; line-height: 1.4; color: var(--hm-ink); }
+.hm-hero__s { position: relative; margin: 0 0 18px; font-size: 13px; line-height: 1.9; color: var(--hm-ink2); }
+.hm-cta {
+    position: relative; display: flex; align-items: center; justify-content: center; gap: 9px;
+    width: 100%; min-height: 58px; padding: 14px 20px; border: 0; border-radius: 20px;
+    background: linear-gradient(135deg, #8a5cf6 0%, #b06cf0 55%, #d879dd 100%);
+    color: #fff; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 18px 34px -18px rgba(124, 92, 240, .95);
+    transition: transform .16s ease, box-shadow .16s ease;
+}
+.hm-cta:hover { transform: translateY(-1px); box-shadow: 0 22px 40px -18px rgba(124, 92, 240, 1); }
+.hm-cta:active { transform: translateY(1px) scale(.995); }
+.hm-cta .cls-ic { flex: none; }
+.hm-hero__hint { position: relative; margin: 14px 0 0; text-align: center; font-size: 11.5px; color: #7b6c98; }
+
+/* cards */
+.hm-grid { display: grid; grid-template-columns: 1fr; align-items: start; gap: 11px; }
+.hm-card {
+    display: flex; align-items: flex-start; gap: 12px; width: 100%; box-sizing: border-box;
+    padding: 15px; text-align: start; text-decoration: none;
+    border-radius: 22px; background: #fff; border: 1px solid rgba(124, 92, 240, .10);
+    box-shadow: 0 16px 40px -32px rgba(76, 53, 120, .75);
+    color: var(--hm-ink); font-family: inherit; font-size: 13px; cursor: pointer;
+    transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+.hm-card:hover { transform: translateY(-2px); border-color: rgba(124, 92, 240, .24); box-shadow: 0 22px 44px -30px rgba(76, 53, 120, .7); }
+.hm-card__ic {
+    width: 42px; height: 42px; flex: none; display: grid; place-items: center;
+    border-radius: 14px; background: linear-gradient(150deg, #f5efff, #fbeaf7); color: #6b45c9;
+}
+.hm-card__tx { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.hm-card__t { font-size: 14.5px; font-weight: 700; color: var(--hm-ink); }
+.hm-card__d { font-size: 11.5px; line-height: 1.7; color: var(--hm-ink2); }
+.hm-card--join { flex-direction: column; align-items: stretch; gap: 9px; cursor: default; }
+.hm-card--join:hover { transform: none; }
+.hm-joinrow { display: flex; gap: 8px; }
+.hm-join__in {
+    flex: 1 1 auto; min-width: 0; min-height: 46px; padding: 10px 14px; box-sizing: border-box;
+    border: 1px solid var(--hm-line); border-radius: 14px; background: #fbf8ff;
+    font-family: inherit; font-size: 14px; letter-spacing: .14em; text-align: center; color: var(--hm-ink);
+}
+.hm-join__in::placeholder { letter-spacing: 0; color: #a99fc0; }
+.hm-join__in:focus { outline: none; border-color: var(--hm-accent); box-shadow: 0 0 0 3px rgba(124, 92, 240, .14); background: #fff; }
+.hm-join__btn {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; min-height: 46px; padding: 0 18px;
+    border: 0; border-radius: 14px; background: #efe9ff; color: #5b3fd0;
+    font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.hm-join__btn:hover { background: #e6dcff; }
+
+/* open lesson + errors */
+.home-err { margin: 0; padding: 10px 12px; border-radius: 14px; background: #fdecec; color: #a8352f; font-size: 12px; text-align: center; }
+.home-active {
+    width: 100%; box-sizing: border-box; padding: 15px;
+    border-radius: 22px; border: 1px solid rgba(124, 92, 240, .16);
+    background: linear-gradient(160deg, #fbf7ff, #fdf3fa);
+    display: flex; flex-direction: column; align-items: center; gap: 7px;
+}
+.home-active__l { margin: 0; font-size: 11px; color: var(--hm-ink2); }
+.home-active__c { margin: 0; font-family: var(--cls-display); font-size: 24px; font-weight: 700; letter-spacing: .18em; color: #5b3fd0; direction: ltr; }
+.home-active__row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.home-active__close { border: 0; background: none; padding: 2px; font-family: inherit; font-size: 11px; color: #a8322e; text-decoration: underline; cursor: pointer; }
+.home-active__hint { margin: 0; font-size: 10.5px; color: var(--hm-ink2); text-align: center; }
+
+/* motion */
+@keyframes hm-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.hm-head, .hm-hero, .hm-grid > *, .home-active, .home-err { animation: hm-rise .46s cubic-bezier(.22, .8, .3, 1) backwards; }
+.hm-hero { animation-delay: .04s; }
+.hm-grid > *:nth-child(1) { animation-delay: .10s; }
+.hm-grid > *:nth-child(2) { animation-delay: .16s; }
+.hm-grid > *:nth-child(3) { animation-delay: .22s; }
+.hm-grid > *:nth-child(4) { animation-delay: .28s; }
+@media (prefers-reduced-motion: reduce) { .hm-head, .hm-hero, .hm-grid > *, .home-active, .home-err { animation: none; } }
+
+@media (min-width: 620px) {
+    .hm-head { padding-block-end: 22px; }
+    .hm-brand__mark { width: 50px; height: 50px; font-size: 25px; border-radius: 17px; }
+    .hm-brand__n { font-size: 19px; }
+    .hm-brand__s { font-size: 12.5px; }
+    .hm-status { font-size: 12px; padding: 7px 14px; }
+    .hm-hero { padding: 34px 30px 26px; }
+    .hm-hero__t { font-size: 32px; }
+    .hm-hero__s { font-size: 14px; max-width: 46ch; }
+    .hm-cta { max-width: 360px; }
+    .hm-hero__hint { text-align: start; }
+    .hm-grid { grid-template-columns: 1fr 1fr; gap: 13px; }
+    .hm-card { padding: 18px; }
+    .hm-card__t { font-size: 15.5px; }
+    .hm-card__d { font-size: 12px; }
+}
+@media (min-width: 900px) {
+    .hm-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+    .hm-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 28px; padding: 38px 36px 30px; }
+    .hm-hero__pill { grid-column: 1; }
+    .hm-hero__t { grid-column: 1; font-size: 36px; margin-block: 14px 8px; }
+    .hm-hero__s { grid-column: 1; margin-block-end: 0; }
+    .hm-cta { grid-column: 2; grid-row: 1 / span 3; width: 250px; min-height: 68px; font-size: 18px; }
+    .hm-hero__hint { grid-column: 1; margin-block-start: 16px; }
+}
+
+/* ---------- room: mic status chip + floating panels ---------- */
+.cls-chip--mic { cursor: pointer; font-family: inherit; border: 1px solid var(--c-line); background: #fff; }
+.cls-chip--mic[data-state="ok"] { background: #eafaf1; border-color: #c7eeda; color: #166b46; }
+.cls-chip--mic[data-state="bad"] { background: #fdecec; border-color: #f7cdca; color: #a8352f; }
+
+.mic-panel, .rec-panel {
+    position: fixed; z-index: 212; inset-inline-start: 12px; inset-block-end: calc(88px + env(safe-area-inset-bottom));
+    width: min(330px, calc(100vw - 24px)); box-sizing: border-box; padding: 13px 14px 14px;
+    border-radius: 20px; background: #fff; border: 1px solid rgba(124, 92, 240, .16);
+    box-shadow: 0 24px 60px -26px rgba(45, 20, 95, .55);
+    color: #2c2140; font-family: inherit; font-size: 12.5px; line-height: 1.6;
+}
+body:not(.is-room) .mic-panel, body:not(.is-room) .rec-panel { display: none; }
+body.is-room .hm-head { display: none; }
+.mic-panel__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-block-end: 6px; }
+.mic-panel__t { margin: 0; font-family: var(--cls-display); font-size: 14px; font-weight: 700; }
+.mic-panel__x {
+    width: 30px; height: 30px; flex: none; display: grid; place-items: center; padding: 0;
+    border: 1px solid #ece4ff; border-radius: 50%; background: #faf7ff;
+    color: #6a5d86; font-family: inherit; font-size: 12px; cursor: pointer;
+}
+.mic-panel__state { margin: 0 0 8px; padding: 7px 10px; border-radius: 12px; background: #f6f1ff; color: #5b3fd0; font-size: 12px; font-weight: 600; }
+.mic-panel__state[data-state="ok"] { background: #eafaf1; color: #166b46; }
+.mic-panel__state[data-state="bad"] { background: #fdecec; color: #a8352f; }
+.mic-panel__state[data-state="asking"] { background: #fff6e6; color: #8a5a00; }
+.mic-meter { height: 10px; border-radius: 999px; background: #f1ecfb; overflow: hidden; margin-block-end: 10px; }
+.mic-meter > span { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #8a5cf6, #c471e8); transition: width .08s linear; }
+.mic-panel__lbl { display: flex; flex-direction: column; gap: 5px; margin-block-end: 10px; font-size: 11.5px; color: #6a5d86; }
+.mic-panel__lbl select { min-height: 42px; padding: 8px 10px; border: 1px solid #e4daff; border-radius: 12px; background: #fbf8ff; color: #2c2140; font-family: inherit; font-size: 12.5px; }
+.mic-panel__go { width: 100%; min-height: 44px; border: 0; border-radius: 14px; background: linear-gradient(135deg, #8a5cf6, #c471e8); color: #fff; font-family: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+.mic-panel__hint { margin: 9px 0 0; font-size: 11px; line-height: 1.75; color: #8b7fa6; }
+.mic-panel__hint:empty { display: none; }
+.rec-panel .cls-stack { gap: 8px; }
+.rec-panel .cls-rec__live { max-height: 150px; border-radius: 14px; }
+.rec-panel .cls-rec__file { max-height: 180px; border-radius: 14px; }
+.rec-panel .cls-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.rec-panel .cls-card__n { font-size: 11.5px; }
+
 </style>
 <body>
 <main class="pg">
 
-    <header class="pg-head">
-        <div class="pg-brand">
-            <span class="pg-brand__mark">ع</span>
+    <header class="hm-head">
+        <div class="hm-brand">
+            <span class="hm-brand__mark">ع</span>
             <div>
-                <p class="pg-brand__n">العماد في الرياضيات</p>
-                <p class="pg-brand__s">ميس منة الله عماد</p>
+                <p class="hm-brand__n">سبورة العماد</p>
+                <p class="hm-brand__s">العماد في الرياضيات</p>
             </div>
         </div>
-        <p class="pg-status" id="netStatus" data-state="idle">مش في حصة</p>
+        <p class="hm-status" id="netStatus" data-state="idle">مش في حصة</p>
     </header>
 
     <section id="gate" class="home">
-        <div class="home-card">
-            <div class="home-brand">
-                <span class="home-brand__mark">ع</span>
-                <p class="home-brand__n">العماد في الرياضيات</p>
-                <p class="home-brand__s">ميس منة الله عماد</p>
+        <div class="hm-wrap">
+            <div class="hm-hero">
+                <span class="hm-hero__pill">حصص أونلاين</span>
+                <h1 class="hm-hero__t">حصة الرياضيات بتبدأ من هنا</h1>
+                <p class="hm-hero__s">سبورة، صوت وصورة، وطالباتك معاكي على نفس الشاشة. دوسي على الزرار وابدئي الشرح.</p>
+                <button type="button" class="hm-cta" id="btnHost" data-icon="play" data-size="20"><span>ابدئي الشرح</span></button>
+                <p class="hm-hero__hint">إشراف أ. منة الله عماد</p>
             </div>
-            <div class="home-tiles">
-                <button type="button" class="home-tile home-tile--main" id="btnHost" data-icon="play" data-size="22"><span>حصة جديدة</span></button>
-                <button type="button" class="home-tile" id="btnJoin" data-icon="key" data-size="22"><span>انضمي بكود</span></button>
+
+            <div class="hm-grid">
+                <a class="hm-card" href="./board.html">
+                    <span class="hm-card__ic" data-icon="board" data-size="20"></span>
+                    <span class="hm-card__tx">
+                        <span class="hm-card__t">فتح السبورة</span>
+                        <span class="hm-card__d">سبورة ترسمي عليها لوحدك</span>
+                    </span>
+                </a>
+
+                <div class="hm-card hm-card--join">
+                    <span class="hm-card__ic" data-icon="key" data-size="20"></span>
+                    <span class="hm-card__tx">
+                        <span class="hm-card__t">الانضمام لحصة</span>
+                        <span class="hm-card__d">اكتبي الكود اللي وصلك من المعلمة</span>
+                    </span>
+                    <div class="hm-joinrow">
+                        <input id="inCode" class="hm-join__in" placeholder="كود الحصة" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="كود الحصة">
+                        <button type="button" class="hm-join__btn" id="btnJoin" data-icon="key" data-size="15"><span>دخول</span></button>
+                    </div>
+                </div>
+
+                <button type="button" class="hm-card" id="btnFirst">
+                    <span class="hm-card__ic" data-icon="play" data-size="20"></span>
+                    <span class="hm-card__tx">
+                        <span class="hm-card__t">بدء حصة أولى</span>
+                        <span class="hm-card__d">لو أول مرة: غرفة وكود للطالبة</span>
+                    </span>
+                </button>
+
             </div>
-            <div class="home-join">
-                <input id="inCode" class="home-join__in" placeholder="كود الحصة" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false">
-            </div>
-            <p class="home-err" id="gateErr" hidden></p>
+
             <div class="home-active" id="hostInfo" hidden>
                 <p class="home-active__l">حصة مفتوحة</p>
                 <p class="home-active__c" id="roomCode">—</p>
@@ -1078,6 +1303,8 @@ body:not(.is-room) #teacherPraiseDock, body.is-student #teacherPraiseDock { disp
                 <button type="button" class="home-active__close" id="btnCloseLesson">اقفلي الحصة</button>
                 <p class="home-active__hint" id="hostHint">الكود بيفضل هنا لحد ما تقفلي الحصة.</p>
             </div>
+
+            <p class="home-err" id="gateErr" hidden></p>
         </div>
     </section>
 
@@ -1102,6 +1329,7 @@ body:not(.is-room) #teacherPraiseDock, body.is-student #teacherPraiseDock { disp
                     </div>
                     <div class="cls-chips">
                         <span class="cls-chip" data-icon="people" data-size="13"><span id="chipCount">1</span> موجودين</span>
+                        <button type="button" class="cls-chip cls-chip--mic" id="chipMic" data-state="off" aria-label="فحص المايك"><span id="chipMicLabel">المايك</span></button>
                         <span class="cls-chip cls-chip--timer" id="chipTimer" data-icon="timer" data-size="13"><span id="chipModeLabel">تنازلي</span><span id="chipTime">45:00</span></span>
                         <span class="cls-chip cls-chip--rec" id="chipRec" data-icon="rec" data-size="11" hidden>بيتسجل</span>
                     </div>
@@ -1130,6 +1358,7 @@ body:not(.is-room) #teacherPraiseDock, body.is-student #teacherPraiseDock { disp
                             <button type="button" class="cls-pop__chip" id="moreSounds">أصوات التشجيع</button>
                             <button type="button" class="cls-pop__chip" id="moreTimer">المؤقت</button>
                             <button type="button" class="cls-pop__chip" id="moreRec">التسجيل</button>
+                            <button type="button" class="cls-pop__chip" id="moreMic">فحص المايك</button>
                         </div>
                     </div>
                     <div class="cls-pop" id="soundsPop" hidden>
@@ -1344,37 +1573,48 @@ body:not(.is-room) #teacherPraiseDock, body.is-student #teacherPraiseDock { disp
         </div>
     </div>
 
-    <div class="cls-modal" id="modal-record" hidden>
-        <div class="cls-modal__panel" role="dialog" aria-modal="true">
-            <div class="cls-modal__head"><p class="cls-modal__title">تسجيل الحصة</p><button type="button" class="cls-modal__x" data-close aria-label="اقفلي">✕</button>
-            </div>
-        <div class="cls-card cls-card--wide" id="tool-record">
-            <p class="cls-card__t">تسجيل الحصة</p>
-            <div class="cls-stack" id="recIdle">
-                <p class="cls-card__n">التسجيل بياخد كاميرتك وصوتك، وصوت الطالبات كمان. الملف بيتحفظ على جهازك انتي بس.</p>
-                <div><button type="button" class="cls-tbtn cls-tbtn--go" id="recStart">ابدئي التسجيل</button></div>
-            </div>
-            <div class="cls-stack" id="recLive" hidden>
-                <div class="cls-rec"><span class="cls-rec__dot"></span><span class="cls-rec__t" id="recClock">بيتسجل 00:00</span></div>
-                <video class="cls-rec__live" id="recPreview" autoplay muted playsinline></video>
-                <div><button type="button" class="cls-tbtn cls-tbtn--stop" id="recStop">قفلي واحفظي</button></div>
-            </div>
-            <div class="cls-stack" id="recErr" hidden>
-                <p class="cls-card__err" id="recErrText"></p>
-                <p class="cls-card__tech" id="recErrTech"></p>
-                <div><button type="button" class="cls-tbtn" id="recRetry">جربي تاني</button></div>
-            </div>
-            <div class="cls-stack" id="recDone" hidden>
-                <video class="cls-rec__file" id="recFile" controls playsinline></video>
-                <div class="cls-row">
-                    <button type="button" class="cls-tbtn cls-tbtn--go" id="recShare" data-icon="save" data-size="13" hidden>احفظيه على الموبايل</button>
-                    <a class="cls-tbtn" id="recDownload" download="hesa.webm" data-icon="save" data-size="13">حمّلي الفيديو</a>
-                    <button type="button" class="cls-tbtn" id="recNew">تسجيل جديد</button>
-                </div>
-                <p class="cls-card__n">لو التحميل مفتحش من هنا، اضغطي على الفيديو مطولاً واحفظيه.</p>
-            </div>
+    <div class="rec-panel" id="recPanel" hidden role="dialog" aria-label="تسجيل الحصة">
+        <div class="mic-panel__head">
+            <p class="mic-panel__t" id="recTitle">تسجيل الحصة</p>
+            <button type="button" class="mic-panel__x" id="recClose" aria-label="اقفلي">✕</button>
         </div>
+        <div class="cls-stack" id="recIdle">
+            <p class="cls-card__n">التسجيل بياخد كاميرتك وصوتك، وصوت الطالبات كمان. الملف بيتحفظ على جهازك انتي بس.</p>
+            <div><button type="button" class="cls-tbtn cls-tbtn--go" id="recStart">ابدئي التسجيل</button></div>
         </div>
+        <div class="cls-stack" id="recLive" hidden>
+            <div class="cls-rec"><span class="cls-rec__dot"></span><span class="cls-rec__t" id="recClock">بيتسجل 00:00</span></div>
+            <video class="cls-rec__live" id="recPreview" autoplay muted playsinline></video>
+            <div><button type="button" class="cls-tbtn cls-tbtn--stop" id="recStop">قفلي واحفظي</button></div>
+        </div>
+        <div class="cls-stack" id="recErr" hidden>
+            <p class="cls-card__err" id="recErrText"></p>
+            <p class="cls-card__tech" id="recErrTech"></p>
+            <div><button type="button" class="cls-tbtn" id="recRetry">جربي تاني</button></div>
+        </div>
+        <div class="cls-stack" id="recDone" hidden>
+            <video class="cls-rec__file" id="recFile" controls playsinline></video>
+            <div class="cls-row">
+                <button type="button" class="cls-tbtn cls-tbtn--go" id="recShare" data-icon="save" data-size="13" hidden>احفظيه على الموبايل</button>
+                <a class="cls-tbtn" id="recDownload" download="hesa.webm" data-icon="save" data-size="13">حمّلي الفيديو</a>
+                <button type="button" class="cls-tbtn" id="recNew">تسجيل جديد</button>
+            </div>
+            <p class="cls-card__n">لو التحميل مفتحش من هنا، اضغطي على الفيديو مطولاً واحفظيه.</p>
+        </div>
+    </div>
+
+    <div class="mic-panel" id="micPanel" hidden role="dialog" aria-label="فحص المايك">
+        <div class="mic-panel__head">
+            <p class="mic-panel__t">فحص المايك</p>
+            <button type="button" class="mic-panel__x" id="micClose" aria-label="اقفلي">✕</button>
+        </div>
+        <p class="mic-panel__state" id="micState" data-state="idle">لسه مجربناش المايك</p>
+        <div class="mic-meter" id="micMeter" aria-hidden="true"><span></span></div>
+        <label class="mic-panel__lbl" id="micDevWrap" hidden>المايك المستخدم
+            <select id="micDevices"></select>
+        </label>
+        <button type="button" class="mic-panel__go" id="micTry">جرّبي المايك</button>
+        <p class="mic-panel__hint" id="micHint"></p>
     </div>
 
     <div class="cls-modal" id="modal-pin" hidden>
@@ -1711,9 +1951,12 @@ body:not(.is-room) #teacherPraiseDock, body.is-student #teacherPraiseDock { disp
             p.then(function (v) {
                 if (done) { if (v && v.getTracks) v.getTracks().forEach(function (x) { try { x.stop(); } catch (e) { } }); return; }
                 done = true; clearTimeout(t); resolve(v || null);
-            }, function () {
+            }, function (err) {
                 if (done) return;
-                done = true; clearTimeout(t); resolve(null);
+                done = true;
+                clearTimeout(t);
+                lastMediaErr = (err && (err.name || err.message)) || 'error';
+                resolve(null);
             });
         });
     }
@@ -1725,7 +1968,7 @@ body:not(.is-room) #teacherPraiseDock, body.is-student #teacherPraiseDock { disp
             video: { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: 'user' }
         };
         return withTimeout(md.getUserMedia(want), 9000).then(function (s) {
-            if (s) return s;
+            if (s) { lastMediaErr = ''; return s; }
             return withTimeout(md.getUserMedia({ audio: true }), 5000);
         });
     }
@@ -2225,6 +2468,7 @@ body:not(.is-room) #teacherPraiseDock, body.is-student #teacherPraiseDock { disp
         btnMic.classList.toggle('is-on', app.mic);
         btnMic.classList.toggle('is-off', !app.mic);
         setIcon(btnMic, app.mic ? 'mic' : 'micOff', 19);
+        paintMicChip();
         btnCam.classList.toggle('is-on', app.cam);
         btnCam.classList.toggle('is-off', !app.cam);
         setIcon(btnCam, app.cam ? 'cam' : 'camOff', 19);
@@ -2830,7 +3074,7 @@ body:not(.is-room) #teacherPraiseDock, body.is-student #teacherPraiseDock { disp
     var moreTimer = $('#moreTimer');
     if (moreTimer) moreTimer.addEventListener('click', function () { closePops(); openSheet('timer'); });
     var moreRec = $('#moreRec');
-    if (moreRec) moreRec.addEventListener('click', function () { closePops(); openSheet('record'); });
+    if (moreRec) moreRec.addEventListener('click', function () { closePops(); startRec(); });
 
     /* ---------- screen share ---------- */
     var shareTrack = null;
@@ -2901,9 +3145,14 @@ body:not(.is-room) #teacherPraiseDock, body.is-student #teacherPraiseDock { disp
     var recIdle = $('#recIdle'), recLive = $('#recLive'), recErr = $('#recErr'), recDone = $('#recDone'),
         recErrText = $('#recErrText'), recErrTech = $('#recErrTech'), recClock = $('#recClock'),
         recPreview = $('#recPreview'), recFile = $('#recFile'), recDownload = $('#recDownload'),
-        chipRec = $('#chipRec'), btnRec = $('#btnRec'), recBtnLabel = btnRec ? btnRec.querySelector('span') : null;
+        chipRec = $('#chipRec'), btnRec = $('#btnRec'), recBtnLabel = btnRec ? btnRec.querySelector('span') : null,
+        recPanel = $('#recPanel'), recTitle = $('#recTitle');
 
     function recView() {
+        if (recPanel) {
+            recPanel.hidden = recState === 'idle';
+            if (recTitle) recTitle.textContent = recState === 'recording' ? 'بيتسجل دلوقتي' : (recState === 'done' ? 'التسجيل جاهز' : 'تسجيل الحصة');
+        }
         recIdle.hidden = recState !== 'idle' && recState !== 'asking';
         var startBtn = $('#recStart');
         if (startBtn) {
@@ -3099,11 +3348,160 @@ body:not(.is-room) #teacherPraiseDock, body.is-student #teacherPraiseDock { disp
         navigator.share({ files: [file], title: 'تسجيل الحصة' }).catch(function () { /* المستخدمة قفلت */ });
     });
 
+    var recCloseBtn = $('#recClose');
+    if (recCloseBtn) recCloseBtn.addEventListener('click', function () {
+        if (recState === 'recording') { stopRec(); return; }
+        recState = 'idle';
+        recView();
+    });
     $('#recStart').addEventListener('click', startRec);
     $('#recRetry').addEventListener('click', startRec);
     $('#recNew').addEventListener('click', function () { recState = 'idle'; recView(); startRec(); });
     $('#recStop').addEventListener('click', stopRec);
     recView();
+
+    /* ---------- mic check (Dec 28) ---------- */
+    var lastMediaErr = '';
+    var micPanel = $('#micPanel'), micStateEl = $('#micState'), micHintEl = $('#micHint'),
+        micMeterEl = $('#micMeter'), micDevWrap = $('#micDevWrap'), micDevicesEl = $('#micDevices'),
+        chipMic = $('#chipMic'), chipMicLabel = $('#chipMicLabel'),
+        micTestStream = null, micTestCtx = null, micTestRaf = 0;
+
+    var MIC_REASONS = {
+        NotAllowedError: ['المتصفح رافض إذن المايك', 'دوسي على علامة القفل جنب عنوان الموقع ← أذونات الموقع ← المايك ← اسمحي، وبعدين اعملي تحديث للصفحة.'],
+        SecurityError: ['المتصفح رافض إذن المايك', 'دوسي على علامة القفل جنب عنوان الموقع ← أذونات الموقع ← المايك ← اسمحي، وبعدين اعملي تحديث للصفحة.'],
+        PermissionDeniedError: ['المتصفح رافض إذن المايك', 'دوسي على علامة القفل جنب عنوان الموقع ← أذونات الموقع ← المايك ← اسمحي، وبعدين اعملي تحديث للصفحة.'],
+        NotFoundError: ['مفيش مايك متصل بالجهاز', 'وصّلي مايك أو هيدفون وجربي تاني.'],
+        DevicesNotFoundError: ['مفيش مايك متصل بالجهاز', 'وصّلي مايك أو هيدفون وجربي تاني.'],
+        OverconstrainedError: ['المايك اللي اخترتيه مش موجود', 'اختاري مايك تاني من القايمة وجربي.'],
+        ConstraintNotSatisfiedError: ['المايك اللي اخترتيه مش موجود', 'اختاري مايك تاني من القايمة وجربي.'],
+        NotReadableError: ['المايك مستخدم في تطبيق تاني', 'اقفلي أي تطبيق شغال على المايك (زوم، تيمز، مكالمة واتساب) وجربي تاني.'],
+        TrackStartError: ['المايك مستخدم في تطبيق تاني', 'اقفلي أي تطبيق شغال على المايك وجربي تاني.'],
+        AbortError: ['المايك مستخدم في تطبيق تاني', 'اقفلي أي تطبيق شغال على المايك وجربي تاني.']
+    };
+    function micReason(name) { return MIC_REASONS[name] || ['مش قادرة أشغل المايك', 'جربي تحديث الصفحة أو مايك تاني.']; }
+
+    function paintMicChip() {
+        if (!chipMic || !chipMicLabel) return;
+        var st = 'off', tx = 'المايك';
+        if (app.hasMedia) {
+            var tr = app.local && app.local.getAudioTracks()[0];
+            if (tr) { st = app.mic ? 'ok' : 'off'; tx = app.mic ? 'المايك شغال' : 'المايك مقفول'; }
+            else { st = 'bad'; tx = 'مفيش مايك'; }
+        } else if (lastMediaErr) {
+            st = 'bad'; tx = micReason(lastMediaErr)[0];
+        }
+        chipMic.dataset.state = st;
+        chipMicLabel.textContent = tx;
+    }
+    function micSay(state, title, hint) {
+        if (!micStateEl) return;
+        micStateEl.dataset.state = state;
+        micStateEl.textContent = title;
+        if (micHintEl) micHintEl.textContent = hint || '';
+    }
+    function micTestStop() {
+        if (micTestRaf) { cancelAnimationFrame(micTestRaf); micTestRaf = 0; }
+        if (micTestStream) { micTestStream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) { /* gone */ } }); micTestStream = null; }
+        if (micTestCtx) { try { micTestCtx.close(); } catch (e) { /* gone */ } micTestCtx = null; }
+        if (micMeterEl && micMeterEl.firstElementChild) micMeterEl.firstElementChild.style.width = '0%';
+    }
+    function micTestMeter(stream) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC || !micMeterEl) return;
+        try { micTestCtx = new AC(); } catch (e) { return; }
+        var an = micTestCtx.createAnalyser();
+        an.fftSize = 512;
+        try { micTestCtx.createMediaStreamSource(stream).connect(an); } catch (e) { return; }
+        var buf = new Uint8Array(an.fftSize), bar = micMeterEl.firstElementChild;
+        var tick = function () {
+            an.getByteTimeDomainData(buf);
+            var peak = 0;
+            for (var i = 0; i < buf.length; i++) { var v = Math.abs(buf[i] - 128); if (v > peak) peak = v; }
+            var pct = Math.max(2, Math.min(100, Math.round(peak / 50 * 100)));
+            if (bar) bar.style.width = pct + '%';
+            micTestRaf = requestAnimationFrame(tick);
+        };
+        tick();
+    }
+    function micFillDevices(currentId) {
+        var md = navigator.mediaDevices;
+        if (!md || !md.enumerateDevices || !micDevicesEl || !micDevWrap) return;
+        md.enumerateDevices().then(function (list) {
+            var ins = list.filter(function (d) { return d.kind === 'audioinput'; });
+            if (ins.length < 2) { micDevWrap.hidden = true; return; }
+            micDevicesEl.innerHTML = '';
+            ins.forEach(function (d, i) {
+                var o = document.createElement('option');
+                o.value = d.deviceId;
+                o.textContent = d.label || ('مايك ' + (i + 1));
+                micDevicesEl.appendChild(o);
+            });
+            micDevWrap.hidden = false;
+            if (currentId) micDevicesEl.value = currentId;
+        }, function () { /* device list not allowed yet */ });
+    }
+    function micTest(deviceId) {
+        micTestStop();
+        var md = navigator.mediaDevices;
+        if (!md || !md.getUserMedia) {
+            micSay('bad', 'المتصفح مش بيدعم المايك', 'جربي تفتحي المنصة من كروم.');
+            return;
+        }
+        micSay('asking', 'بجرب المايك…', 'لو المتصفح طلب إذن، اضغطي «سماح».');
+        var audio = { echoCancellation: true, noiseSuppression: true, autoGainControl: true };
+        if (deviceId) audio.deviceId = { exact: deviceId };
+        md.getUserMedia({ audio: audio, video: false }).then(function (st) {
+            micTestStream = st;
+            var tr = st.getAudioTracks()[0];
+            var label = tr && tr.label ? tr.label : '';
+            micSay('ok', 'المايك شغال' + (label ? ' · ' + label : ''), 'اتكلمي وشوفي المؤشر بيتحرك. لو واقف على الصفر، اختاري مايك تاني من القايمة.');
+            micTestMeter(st);
+            micFillDevices(tr && tr.getSettings ? tr.getSettings().deviceId : '');
+            lastMediaErr = '';
+            paintMicChip();
+        }).catch(function (e) {
+            var name = (e && (e.name || e.message)) || '';
+            lastMediaErr = name;
+            var r = micReason(name);
+            micSay('bad', r[0], r[1]);
+            micFillDevices('');
+            paintMicChip();
+        });
+    }
+    function openMicPanel() {
+        if (!micPanel) return;
+        micPanel.hidden = false;
+        micFillDevices('');
+        if (app.hasMedia) {
+            var tr = app.local && app.local.getAudioTracks()[0];
+            if (tr) {
+                micSay(app.mic ? 'ok' : 'off', app.mic ? 'المايك شغال في الحصة' : 'المايك مقفول في الحصة',
+                    app.mic ? 'دوسي «جرّبي المايك» لو عايزة تتأكدي إن الصوت واصل.' : 'افتحيه من زرار المايك في الشريط تحت.');
+                micFillDevices(tr.getSettings ? tr.getSettings().deviceId : '');
+            } else {
+                micSay('bad', 'مفيش مايك شغال في الحصة', 'دوسي «جرّبي المايك» عشان نعرف المشكلة.');
+            }
+        } else if (lastMediaErr) {
+            var r = micReason(lastMediaErr);
+            micSay('bad', r[0], r[1]);
+        } else {
+            micSay('idle', 'لسه مجربناش المايك', 'دوسي «جرّبي المايك» ونشوف.');
+        }
+    }
+    function closeMicPanel() {
+        if (!micPanel) return;
+        micPanel.hidden = true;
+        micTestStop();
+    }
+    if (chipMic) chipMic.addEventListener('click', function () {
+        if (micPanel && !micPanel.hidden) closeMicPanel(); else openMicPanel();
+    });
+    if ($('#micClose')) $('#micClose').addEventListener('click', closeMicPanel);
+    if ($('#micTry')) $('#micTry').addEventListener('click', function () { micTest(micDevicesEl ? micDevicesEl.value : ''); });
+    if (micDevicesEl) micDevicesEl.addEventListener('change', function () { micTest(micDevicesEl.value); });
+    var moreMic = $('#moreMic');
+    if (moreMic) moreMic.addEventListener('click', function () { closePops(); openMicPanel(); });
 
     /* ---------- entering the room ---------- */
     function enterRoom() {
@@ -3430,7 +3828,7 @@ body:not(.is-room) #teacherPraiseDock, body.is-student #teacherPraiseDock { disp
         status('بفتح الكاميرا والمايك…', 'wait');
         getUserStream().then(function (s) {
             if (s) { app.local = s; app.hasMedia = true; }
-            else note('مفيش كاميرا أو مايك. الحصة هتفتح من غيرهم، وتقدري تسمعي وتشوفي الطالبات.');
+            else { note('مفيش كاميرا أو مايك. اضغطي على «المايك» فوق عشان نشوف المشكلة.'); paintMicChip(); openMicPanel(); }
             app.code = fixedCode || makeCode();
             if (!lessonStartedAt) lessonStartedAt = Date.now();
             saveActive(app.code);
@@ -3494,6 +3892,8 @@ body:not(.is-room) #teacherPraiseDock, body.is-student #teacherPraiseDock { disp
         setTimeout(function () { $('#inName').focus(); }, 80);
     }
     $('#btnHost').addEventListener('click', function () { askPin(function () { startHost(''); }); });
+    var btnFirst = $('#btnFirst');
+    if (btnFirst) btnFirst.addEventListener('click', function () { askPin(function () { startHost(''); }); });
     $('#btnJoin').addEventListener('click', openJoin);
     $('#btnJoinGo').addEventListener('click', joinRoom);
     $('#btnResume').addEventListener('click', function () { askPin(function () { startHost(loadActive()); }); });
