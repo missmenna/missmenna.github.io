@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-build="20261228f">
+<html lang="ar" dir="rtl" data-build="20261228g">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2588,9 +2588,7 @@ body:not(.is-room) #teacherPraiseDock, body.is-student #teacherPraiseDock { disp
         return hours ? (hours + ':' + pad(mins) + ':' + pad(secs)) : (pad(Math.floor(sec / 60)) + ':' + pad(secs));
     }
     function syncTimerControls() {
-        if (timerModeSelect) timerModeSelect.value = timerMode;
-        if (timerMinutesInput) timerMinutesInput.value = String(Math.max(1, Math.round(timerDuration / 60)));
-        if (timerMinutesRow) timerMinutesRow.hidden = timerMode !== 'down';
+        if (timerMinutesRow && timerModeSelect) timerMinutesRow.hidden = timerModeSelect.value !== 'down';
         if (timerOptions) timerOptions.hidden = app.role !== 'teacher';
     }
     function paintTimer() {
