@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-build="20261211c">
+<html lang="ar" dir="rtl" data-build="20261228a">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -488,7 +488,7 @@ button.cls-btn { cursor: pointer; }
 .cls-student__s { margin: 0; font-size: 10px; line-height: 1.65; color: var(--c-ink2); }
 
 .cls-bar__note { margin: 6px 0 0; font-size: 9.5px; line-height: 1.6; text-align: center; color: #a8322e; }
-.cls-tile__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cls-tile__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: rgb(30 18 62 / .06); }
 .cls-chip--timer.is-out { background: #fdecea; border-color: #f3c9c6; color: #a8322e; }
 .cls-btn.is-rec { background: #fdecea; border-color: #f3c9c6; color: #a8322e; }
 button.cls-pop__chip { font-family: inherit; cursor: pointer; }
@@ -851,6 +851,98 @@ body:not(.is-room) .home { min-height: 78vh; }
 .home-tile--main { background: var(--c-lav); border-color: var(--c-lav); color: #fff; box-shadow: 0 12px 26px -16px rgba(124, 92, 240, 0.95); }
 .home-tile--main:hover { background: var(--c-lav-d); border-color: var(--c-lav-d); }
 .home-tile .cls-ic { width: 26px; height: 26px; }
+
+/* ---------- Dec 28: tablet comfort, drawer panel, update bar ---------- */
+@media (min-width: 600px) {
+    .home-card { max-width: 520px; }
+    .home-tile { min-height: 118px; font-size: 16px; }
+    .home-brand__mark { width: 82px; height: 82px; font-size: 33px; }
+    .home-brand__n { font-size: 26px; }
+    .home-brand__s { font-size: 14px; }
+    .home-join__in { font-size: 16px; padding: 14px 16px; }
+    .home-active__l { font-size: 13px; }
+    .home-active__hint { font-size: 12px; }
+    .home-active__close { font-size: 13px; }
+    .cls-rail { width: 62px; }
+    .cls-nav { font-size: 10.5px; padding: 7px 1px; }
+    .cls-nav .cls-ic { width: 20px; height: 20px; }
+    .cls-btn { font-size: 11px; min-height: 52px; padding: 7px 2px 6px; }
+    .cls-btn .cls-ic { width: 22px; height: 22px; }
+    .cls-h { font-size: 16px; }
+    .cls-sub { font-size: 12px; }
+    .cls-chip { font-size: 12px; padding: 4px 10px; }
+    .cls-name { font-size: 12px; }
+    .cls-badge { font-size: 10.5px; }
+    .cls-camoff, .cls-tile__wait { font-size: 12px; }
+    .cls-msg__text { font-size: 13px; }
+    .cls-msg__who { font-size: 10.5px; }
+    .cls-tabs button { font-size: 13px; padding: 8px 4px; }
+    .cls-person { font-size: 13px; }
+    .cls-tbtn { font-size: 12.5px; min-height: 42px; padding: 8px 14px; }
+    .cls-modal__title { font-size: 17px; }
+    .cls-card__n { font-size: 12.5px; }
+    .cls-card__t { font-size: 15px; }
+    .cls-pop__chip { font-size: 12.5px; padding: 7px 12px; }
+    .cls-pop__t { font-size: 12px; }
+    .cls-modal__x { width: 40px; height: 40px; font-size: 17px; }
+}
+
+.cls-panel__x {
+    display: none;
+    width: 34px; height: 34px; flex: none;
+    border: 1px solid var(--c-line); border-radius: 50%;
+    background: #f8f4ff; color: #4a3b6b;
+    font-family: inherit; font-size: 14px; line-height: 1;
+    cursor: pointer; place-items: center;
+}
+body.is-room .cls-tabs { align-items: center; }
+
+/* under 900px the chat/participants panel is a drawer so the video keeps the screen */
+@media (max-width: 899px) {
+    body.is-room .cls-app { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "rail main"; grid-template-rows: minmax(0, 1fr); }
+    body.is-room .cls-main { min-height: 0; }
+    body.is-room .cls-tiles { grid-template-columns: 1fr; grid-auto-rows: minmax(0, 1fr); flex: 1 1 auto; min-height: 0; }
+    body.is-room .cls-tile { aspect-ratio: auto; height: 100%; }
+    body.is-room .cls-tile--teacher { aspect-ratio: auto; }
+    body.is-room .cls-tiles[data-students="1"] { grid-template-columns: 1fr 1fr; }
+    body.is-room .cls-tiles[data-students="1"] .cls-tile--teacher { grid-column: 1; grid-row: 1 / -1; }
+    body.is-room .cls-panel {
+        position: fixed; z-index: 70; inset-block: 0; inset-inline-start: 0;
+        width: min(380px, 92vw); max-width: 92vw; padding: 10px;
+        border-radius: 0; transform: translateX(-101%); transition: transform .18s ease;
+    }
+    html[dir="rtl"] body.is-room .cls-panel { transform: translateX(101%); }
+    body.is-room.panel-open .cls-panel,
+    html[dir="rtl"] body.is-room.panel-open .cls-panel { transform: none; box-shadow: 0 0 0 100vmax rgb(30 18 62 / .32); }
+    body.is-room .cls-panel__x { display: grid; }
+    body.is-room .cls-panel .cls-tabs button { flex: 1 1 auto; }
+}
+
+body.is-room .pg-head { display: none; }
+body.is-room .cls-tiles[data-students="0"] .cls-tile--teacher { grid-column: 1 / -1; grid-row: 1 / -1; }
+/* on a tablet held upright: her tile on top, the students in a row underneath, nothing stretched */
+@media (max-width: 899px) and (orientation: portrait) {
+    body.is-room .cls-tiles { grid-template-columns: 1fr 1fr; grid-auto-rows: auto; align-content: center; }
+    body.is-room .cls-tile { aspect-ratio: 4 / 3; height: auto; }
+    body.is-room .cls-tile--teacher { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 16 / 9; }
+    body.is-room .cls-tiles[data-students="1"] { grid-template-columns: 1fr 1fr; }
+    body.is-room .cls-tiles[data-students="1"] .cls-tile:not(.cls-tile--teacher) { grid-column: 1 / -1; }
+}
+@media (min-width: 600px) {
+    .cls-modal .cls-canvas--board { height: min(72vh, 760px); }
+}
+body.is-room .pg { padding: 6px; }
+.cls-tile.is-failed .cls-tile__wait { color: #a8352f; font-weight: 600; }
+.cls-update {
+    position: fixed; z-index: 200;
+    inset-block-end: 12px; inset-inline: 12px;
+    padding: 12px 16px;
+    border: 1px solid var(--c-lav); border-radius: 14px;
+    background: var(--c-lav); color: #fff;
+    font-family: var(--cls-font); font-size: 14px; font-weight: 600;
+    box-shadow: 0 12px 30px -12px rgb(60 30 140 / .7);
+    cursor: pointer;
+}
 </style>
 <body>
 <main class="pg">
@@ -912,7 +1004,7 @@ body:not(.is-room) .home { min-height: 78vh; }
                 <div class="cls-top">
                     <div class="cls-top__title">
                         <p class="cls-h" id="roomTitle">حصة الرياضيات</p>
-                        <p class="cls-sub">العماد في الرياضيات</p>
+                        <p class="cls-sub" id="roomStatus">العماد في الرياضيات</p>
                     </div>
                     <div class="cls-chips">
                         <span class="cls-chip" data-icon="people" data-size="13"><span id="chipCount">1</span> موجودين</span>
@@ -970,6 +1062,7 @@ body:not(.is-room) .home { min-height: 78vh; }
                 <div class="cls-tabs" role="tablist">
                     <button type="button" role="tab" class="is-on" data-tab="chat" aria-selected="true">المحادثة</button>
                     <button type="button" role="tab" data-tab="people" aria-selected="false">المشاركات <span id="tabCount">1</span></button>
+                    <button type="button" class="cls-panel__x" id="panelClose" aria-label="اقفلي القائمة">✕</button>
                 </div>
                 <div class="cls-body" data-panel="chat">
                     <div class="cls-chatlog" id="chatLog"></div>
@@ -1043,6 +1136,7 @@ body:not(.is-room) .home { min-height: 78vh; }
                     <button type="button" class="cls-btool is-on" data-tool="pen" data-icon="pen" data-size="18" aria-label="قلم" title="قلم"></button>
                     <button type="button" class="cls-btool" data-tool="circle" data-icon="circle" data-size="18" aria-label="دايرة" title="دايرة"></button>
                     <button type="button" class="cls-btool" data-tool="diamond" data-icon="diamond" data-size="18" aria-label="معين" title="معين"></button>
+                    <button type="button" class="cls-btool" data-tool="line" data-icon="ruler" data-size="18" aria-label="مسطرة" title="مسطرة (خط مستقيم)"></button>
                     <span class="cls-bsep"></span>
                     <button type="button" class="cls-sw is-on" data-color="#7c5cf0" style="background:#7c5cf0" aria-label="لون بنفسجي"></button>
                     <button type="button" class="cls-sw" data-color="#e8443f" style="background:#e8443f" aria-label="لون أحمر"></button>
@@ -1165,6 +1259,7 @@ body:not(.is-room) .home { min-height: 78vh; }
         pen: '<path d="M5.2 18.8h3.1L18.5 8.6a1.9 1.9 0 0 0-2.7-2.7L5.6 16.1z"/><path d="M14.9 7 17 9.1"/>',
         circle: '<circle cx="12" cy="12" r="7.2"/>',
         diamond: '<path d="M12 4.6 19.4 12 12 19.4 4.6 12z"/>',
+        ruler: '<path d="M4.2 15.6 15.6 4.2l4.2 4.2L8.4 19.8z"/><path d="M7.2 12.6l1.7 1.7M9.9 9.9l1.7 1.7M12.6 7.2l1.7 1.7"/>',
         redo: '<path d="M16.4 8.4 19.6 11.6l-3.2 3.2"/><path d="M19.6 11.6h-9.4a5.4 5.4 0 0 0 0 10.8"/>',
         eraser: '<path d="M4.8 16.4 12 9.2l4.8 4.8-4 4H7.2z"/><path d="M12 9.2l3.6-3.6 4.8 4.8-3.6 3.6"/><path d="M9.6 20h9.6"/>',
         image: '<rect x="3.8" y="5.4" width="16.4" height="13.2" rx="2"/><circle cx="8.4" cy="9.8" r="1.4"/><path d="M4.6 16.8 9.6 12l3 2.6 2.8-2.4 4 3.6"/>'
@@ -1266,6 +1361,8 @@ body:not(.is-room) .home { min-height: 78vh; }
     function status(text, kind) {
         netStatus.textContent = text;
         netStatus.dataset.state = kind || 'idle';
+        var rs = $('#roomStatus');
+        if (rs) rs.textContent = text;
     }
     function note(text) {
         if (!mediaNote) return;
@@ -1331,6 +1428,23 @@ body:not(.is-room) .home { min-height: 78vh; }
     }
     function sendStream() { return app.hasMedia && app.local ? app.local : placeholder(); }
 
+    function withTimeout(p, ms) {
+        return new Promise(function (resolve) {
+            var done = false;
+            var t = setTimeout(function () {
+                if (done) return;
+                done = true;
+                resolve(null);
+            }, ms);
+            p.then(function (v) {
+                if (done) { if (v && v.getTracks) v.getTracks().forEach(function (x) { try { x.stop(); } catch (e) { } }); return; }
+                done = true; clearTimeout(t); resolve(v || null);
+            }, function () {
+                if (done) return;
+                done = true; clearTimeout(t); resolve(null);
+            });
+        });
+    }
     function getUserStream() {
         var md = navigator.mediaDevices;
         if (!md || !md.getUserMedia) return Promise.resolve(null);
@@ -1338,8 +1452,9 @@ body:not(.is-room) .home { min-height: 78vh; }
             audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
             video: { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: 'user' }
         };
-        return md.getUserMedia(want).catch(function () {
-            return md.getUserMedia({ audio: true }).catch(function () { return null; });
+        return withTimeout(md.getUserMedia(want), 9000).then(function (s) {
+            if (s) return s;
+            return withTimeout(md.getUserMedia({ audio: true }), 5000);
         });
     }
 
@@ -1447,12 +1562,41 @@ body:not(.is-room) .home { min-height: 78vh; }
             e.tile = buildTile(e);
             if (e.role === 'teacher') e.tile.classList.add('cls-tile--teacher');
             $('#tiles').appendChild(e.tile);
+            startWaitWatch(e);
         } else if (info) {
             if (info.name) e.name = info.name;
             if (info.role) e.role = info.role;
             updateTile(e);
         }
         return e;
+    }
+
+    function clearWaitWatch(e) {
+        if (!e) return;
+        if (e.watch) { clearTimeout(e.watch); e.watch = null; }
+        if (e.dropAt) { clearTimeout(e.dropAt); e.dropAt = null; }
+        e.failed = false;
+        if (e.tile) e.tile.classList.remove('is-failed');
+    }
+
+    /* a student whose connection never opens must not sit there as a ghost tile */
+    function startWaitWatch(e) {
+        if (!e || e.watch) return;
+        e.watch = setTimeout(function () {
+            e.watch = null;
+            if ((e.conn && e.conn.open) || e.stream) return;
+            e.failed = true;
+            if (e.waitEl) { e.waitEl.textContent = 'الاتصال مش راضي يتم'; e.waitEl.hidden = false; }
+            if (e.tile) e.tile.classList.add('is-failed');
+            refreshPeople();
+            e.dropAt = setTimeout(function () {
+                e.dropAt = null;
+                if ((e.conn && e.conn.open) || e.stream) return;
+                if (e.tile && e.tile.parentNode) e.tile.parentNode.removeChild(e.tile);
+                delete app.peers[e.id];
+                refreshPeople();
+            }, 20000);
+        }, 14000);
     }
 
     function wireConn(conn, id) {
@@ -1464,6 +1608,7 @@ body:not(.is-room) .home { min-height: 78vh; }
         e.conn = conn;
         conn.on('open', function () {
             e.dialing = false;
+            clearWaitWatch(e);
             if (app.role === 'student' && !app.joined) enterRoom();
             sendTo(id, { t: 'hello', name: app.name, role: app.role, mic: app.mic, cam: app.cam });
             if (app.role === 'teacher') sendRoster();
@@ -1581,7 +1726,13 @@ body:not(.is-room) .home { min-height: 78vh; }
         if (app.role === 'teacher') sendRoster();
     }
 
-    function countPeople() { return 1 + Object.keys(app.peers).length; }
+    function connectedPeers() {
+        return Object.keys(app.peers).filter(function (id) {
+            var e = app.peers[id];
+            return !!(e && ((e.conn && e.conn.open) || e.stream));
+        });
+    }
+    function countPeople() { return 1 + connectedPeers().length; }
 
     setInterval(function () {
         if (!app.joined || !app.peer) return;
@@ -1602,7 +1753,7 @@ body:not(.is-room) .home { min-height: 78vh; }
                 if (msg.role === 'teacher' || msg.role === 'student') e.role = msg.role;
                 e.mic = !!msg.mic; e.cam = !!msg.cam;
                 updateTile(e);
-                if (app.role === 'teacher') sendRoster();
+                if (app.role === 'teacher') { sendRoster(); sendTimer(); }
                 refreshPeople();
                 break;
             case 'roster':
@@ -1705,7 +1856,24 @@ body:not(.is-room) .home { min-height: 78vh; }
         setIcon(btnCam, app.cam ? 'cam' : 'camOff', 19);
     }
 
+    function tryMediaAgain() {
+        if (app.hasMedia) return;
+        note('بجرب أشغل الكاميرا والمايك…');
+        getUserStream().then(function (s) {
+            if (!s) {
+                note('لسه مفيش كاميرا أو مايك. اتأكدي إن المتصفح مسموح له بالكاميرا والمايك، واقفلي أي تطبيق تاني شغال عليهم، وجربي تاني.');
+                return;
+            }
+            app.local = s;
+            app.hasMedia = true;
+            renderSelf();
+            Object.keys(app.peers).forEach(function (id) { placeCall(id, true); });
+            note('الكاميرا والمايك شغالين.');
+            setTimeout(function () { note(''); }, 4000);
+        });
+    }
     function setMic(on) {
+        if (!app.hasMedia && on) { tryMediaAgain(); }
         app.mic = on;
         if (app.local) app.local.getAudioTracks().forEach(function (t) { t.enabled = on; });
         renderSelf();
@@ -1713,6 +1881,7 @@ body:not(.is-room) .home { min-height: 78vh; }
         refreshPeople();
     }
     function setCam(on) {
+        if (!app.hasMedia && on) { tryMediaAgain(); }
         app.cam = on;
         if (app.local) app.local.getVideoTracks().forEach(function (t) { t.enabled = on; });
         renderSelf();
@@ -1723,7 +1892,7 @@ body:not(.is-room) .home { min-height: 78vh; }
     function refreshPeople() {
         var list = $('#peopleList');
         var rows = [{ name: app.name, role: app.role, mic: app.mic, hand: app.hand }];
-        Object.keys(app.peers).forEach(function (id) {
+        connectedPeers().forEach(function (id) {
             var e = app.peers[id];
             rows.push({ name: e.name, role: e.role, mic: e.mic, hand: e.hand });
         });
@@ -1741,7 +1910,7 @@ body:not(.is-room) .home { min-height: 78vh; }
             list.appendChild(row);
         });
         hydrate(list);
-        $('#tiles').dataset.students = String(Object.keys(app.peers).length);
+        $('#tiles').dataset.students = String(connectedPeers().length);
         $('#chipCount').textContent = countPeople();
         $('#tabCount').textContent = countPeople();
     }
@@ -1801,6 +1970,9 @@ body:not(.is-room) .home { min-height: 78vh; }
             c.globalCompositeOperation = 'source-over';
             c.strokeStyle = s.color; c.lineWidth = s.size; c.lineCap = 'round'; c.lineJoin = 'round';
             c.beginPath();
+            if (s.shape === 'line') {
+                c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); return;
+            }
             if (s.shape === 'circle') {
                 c.ellipse((x1 + x2) / 2, (y1 + y2) / 2, Math.max(1, Math.abs(x2 - x1) / 2), Math.max(1, Math.abs(y2 - y1) / 2), 0, 0, Math.PI * 2);
             } else {
@@ -1921,7 +2093,7 @@ body:not(.is-room) .home { min-height: 78vh; }
     syncBoardButtons();
 
     function setTool(name) {
-        pen.shape = (name === 'circle' || name === 'diamond') ? name : null;
+        pen.shape = (name === 'circle' || name === 'diamond' || name === 'line') ? name : null;
         pen.erase = (name === 'erase');
         $$('.cls-btool[data-tool]').forEach(function (b) { b.classList.toggle('is-on', b.dataset.tool === name); });
         if (btnErase) btnErase.classList.toggle('is-on', pen.erase);
@@ -2044,7 +2216,7 @@ body:not(.is-room) .home { min-height: 78vh; }
         });
     }
     wireSounds('.cls-snd__chip', $('#sndNote'));
-    wireSounds('.cls-pop__chip', null);
+    wireSounds('.cls-pop__chip[data-sound]', null);
 
     var soundsPop = $('#soundsPop'), morePop = $('#morePop'), btnMore = $('#btnMore');
     function closePops() { if (soundsPop) soundsPop.hidden = true; if (morePop) morePop.hidden = true; }
@@ -2166,8 +2338,70 @@ body:not(.is-room) .home { min-height: 78vh; }
         return recAudio.dest.stream.getAudioTracks()[0] || null;
     }
 
+    var recStage = { timer: null, track: null };
+
+    function drawFit(g, src, x, y, w, h) {
+        var sw = src.videoWidth || src.width, sh = src.videoHeight || src.height;
+        if (!sw || !sh) return;
+        var k = Math.min(w / sw, h / sh);
+        var dw = sw * k, dh = sh * k;
+        g.drawImage(src, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+    }
+
+    /* what gets recorded is what the lesson looks like: the shared screen, or the board with faces on it */
+    function stageVideoTrack() {
+        if (app.sharing && shareTrack) return shareTrack;
+        var camTrack = app.local ? app.local.getVideoTracks()[0] : null;
+        var boardHas = strokes.length > 0 || Object.keys(remoteLive).length > 0;
+        var others = connectedPeers().map(function (id) { return app.peers[id]; })
+            .filter(function (e) { return e.video && e.video.videoWidth; });
+        if (!boardHas && !others.length) return camTrack || null;
+        if (!document.createElement('canvas').captureStream) return camTrack || null;
+        var cv = document.createElement('canvas');
+        cv.width = 1280; cv.height = 720;
+        var g = cv.getContext('2d');
+        if (!g) return camTrack || null;
+        var paint = function () {
+            g.fillStyle = '#ffffff';
+            g.fillRect(0, 0, cv.width, cv.height);
+            if (boardHas) {
+                g.drawImage(canvas, 0, 0, cv.width, cv.height);
+            } else if (selfVideo.videoWidth) {
+                drawFit(g, selfVideo, 0, 0, cv.width, cv.height);
+            } else if (others[0]) {
+                drawFit(g, others[0].video, 0, 0, cv.width, cv.height);
+            }
+            if (boardHas) {
+                if (selfVideo.videoWidth && app.cam) {
+                    var pw = 300, ph = 169, px = cv.width - pw - 20, py = cv.height - ph - 20;
+                    g.fillStyle = 'rgba(255,255,255,0.92)';
+                    g.fillRect(px - 4, py - 4, pw + 8, ph + 8);
+                    drawFit(g, selfVideo, px, py, pw, ph);
+                }
+                var sx = 20;
+                others.slice(0, 2).forEach(function (e) {
+                    g.fillStyle = 'rgba(255,255,255,0.92)';
+                    g.fillRect(sx - 4, cv.height - 173, 308, 173);
+                    drawFit(g, e.video, sx, cv.height - 169, 300, 169);
+                    sx += 316;
+                });
+            }
+        };
+        paint();
+        recStage.timer = setInterval(paint, 150);
+        var track = cv.captureStream(8).getVideoTracks()[0] || null;
+        recStage.track = track;
+        return track;
+    }
+    function stopStage() {
+        if (recStage.timer) { clearInterval(recStage.timer); recStage.timer = null; }
+        if (recStage.track) { try { recStage.track.stop(); } catch (e) { /* gone */ } recStage.track = null; }
+    }
+
     function buildRecStream() {
-        var video = app.local && app.local.getVideoTracks()[0];
+        var video = null;
+        try { video = stageVideoTrack(); } catch (e) { video = null; }
+        if (!video && app.local) video = app.local.getVideoTracks()[0] || null;
         var audio = null;
         try { audio = mixAllAudio(); } catch (e) { audio = null; }
         if (!audio && app.local && app.local.getAudioTracks()[0]) audio = app.local.getAudioTracks()[0];
@@ -2179,6 +2413,7 @@ body:not(.is-room) .home { min-height: 78vh; }
     }
 
     function recFail(err) {
+        stopStage();
         recState = 'error';
         recErrText.textContent = 'التسجيل مش راضي يبدأ على المتصفح ده.';
         recErrTech.textContent = [(err && err.name), (err && err.message)].filter(Boolean).join(' :: ') || 'خطأ مش معروف';
@@ -2233,6 +2468,7 @@ body:not(.is-room) .home { min-height: 78vh; }
                 recDownload.setAttribute('download', type.indexOf('mp4') >= 0 ? 'hesa.mp4' : 'hesa.webm');
                 recState = 'done';
                 stopRecTimer();
+                stopStage();
                 recPreview.srcObject = null;
                 if (recShare) recShare.hidden = !(navigator.share && navigator.canShare);
                 recView();
@@ -2269,6 +2505,7 @@ body:not(.is-room) .home { min-height: 78vh; }
         if (app.joined) return;
         app.joined = true;
         document.body.classList.add('is-room');
+        hideUpdateBar();
         document.body.classList.toggle('is-student', app.role === 'student');
         $('.pg').classList.add('is-room');
         $('#gate').hidden = true;
@@ -2287,6 +2524,10 @@ body:not(.is-room) .home { min-height: 78vh; }
         if (!shareSupported()) {
             $('#btnShare').classList.add('is-off');
             $('#btnShare').querySelector('span').textContent = 'مشاركة';
+            var ss = document.getElementById('shareScreen');
+            if (ss) { ss.disabled = true; ss.classList.add('is-off'); }
+            var sn = document.getElementById('shareNote');
+            if (sn) sn.textContent = 'مشاركة الشاشة مش موجودة في متصفح الموبايل والتابلت. البديل: السبورة (بتشتغل مع الطالبات في نفس اللحظة) أو صورة من الجهاز أو صورة ورقة بالكاميرا.';
         }
         renderSelf();
         refreshPeople();
@@ -2303,7 +2544,15 @@ body:not(.is-room) .home { min-height: 78vh; }
             b.setAttribute('aria-selected', on ? 'true' : 'false');
         });
         $$('[data-panel]').forEach(function (pn) { pn.hidden = pn.dataset.panel !== name; });
+        if (window.matchMedia && window.matchMedia('(max-width: 899px)').matches) {
+            var open = document.body.classList.contains('panel-open');
+            if (open && app.lastPanel === name) document.body.classList.remove('panel-open');
+            else document.body.classList.add('panel-open');
+            app.lastPanel = name;
+        }
     }
+    var panelClose = $('#panelClose');
+    if (panelClose) panelClose.addEventListener('click', function () { document.body.classList.remove('panel-open'); });
 
     function present(data, from) {
         if (!data) return;
@@ -2397,6 +2646,7 @@ body:not(.is-room) .home { min-height: 78vh; }
         });
         if (app.local) app.local.getTracks().forEach(function (t) { t.stop(); });
         try { if (app.peer) app.peer.destroy(); } catch (x) { /* already gone */ }
+        clearActive();
         window.location.href = window.location.pathname;
     }
 
@@ -2513,6 +2763,36 @@ body:not(.is-room) .home { min-height: 78vh; }
             $$('[data-panel]').forEach(function (p) { p.hidden = p.dataset.panel !== key; });
         });
     });
+
+    /* ---------- a newer build is live: say it instead of letting her see an old copy ---------- */
+    var BUILD = document.documentElement.getAttribute('data-build') || '';
+    function checkBuild() {
+        if (!BUILD || app.joined) return;
+        if (!/(\/|index\.html)$/.test(window.location.pathname)) return;
+        fetch('./index.html?ts=' + Date.now(), { cache: 'no-store' })
+            .then(function (r) { return r.ok ? r.text() : ''; })
+            .then(function (t) {
+                var m = /data-build="([^"]+)"/.exec(t || '');
+                if (!m || m[1] === BUILD) return;
+                var bar = document.getElementById('updateBar');
+                if (!bar) {
+                    bar = document.createElement('button');
+                    bar.type = 'button';
+                    bar.id = 'updateBar';
+                    bar.className = 'cls-update';
+                    bar.textContent = 'في نسخة أحدث من المنصة — اضغطي هنا للتحديث';
+                    bar.addEventListener('click', function () { window.location.reload(); });
+                    document.body.appendChild(bar);
+                }
+            })
+            .catch(function () { /* offline or slow */ });
+    }
+    function hideUpdateBar() {
+        var bar = document.getElementById('updateBar');
+        if (bar) bar.remove();
+    }
+    setTimeout(checkBuild, 3000);
+    setInterval(checkBuild, 90000);
 
     /* ---------- start ---------- */
     var pre = new URLSearchParams(window.location.search).get('code');
