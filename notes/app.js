@@ -261,7 +261,7 @@
   async function exportPNG() {
     const page = state.doc.pages[state.pageIdx];
     const { blob } = await Export.pageBlob(page, { scale: 2, name: state.nameOn });
-    Export.download(blob, safeName(state.doc.title) + '-صفحة-' + (state.pageIdx + 1) + '.png');
+    Export.download(blob, safeName(state.doc.title) + '-p' + (state.pageIdx + 1) + '.png');
     toast('الصورة اتنزلت');
   }
   async function exportPDF() {
@@ -274,7 +274,7 @@
     toast('بجهز الصفحات …', 60000);
     for (let i = 0; i < state.doc.pages.length; i++) {
       const { blob } = await Export.pageBlob(state.doc.pages[i], { scale: 2, name: state.nameOn });
-      Export.download(blob, safeName(state.doc.title) + '-' + (i + 1) + '.png');
+      Export.download(blob, safeName(state.doc.title) + '-p' + (i + 1) + '.png');
       await new Promise(r => setTimeout(r, 350));
     }
     toast('كل الصفحات اتنزلت');

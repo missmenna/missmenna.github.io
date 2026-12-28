@@ -38,22 +38,6 @@ button{font-family:inherit;cursor:pointer}
 #editor{background:#e9e1f6}
 #toolbar{display:flex;align-items:center;gap:4px;padding:6px 8px;background:#fff;border-bottom:1px solid #e6dcf7;
   overflow-x:auto;overflow-y:hidden;white-space:nowrap;flex:0 0 auto;scrollbar-width:none}
-@media (max-width:560px){
-  #toolbar{flex-wrap:wrap;white-space:normal;overflow-x:visible;gap:2px;padding:5px 6px}
-  .tb{min-width:34px;height:34px;font-size:14px;padding:0 6px}
-  .sep{display:none}
-  .grow{flex:1 1 100%;height:0}
-  #penPanel{top:auto;bottom:52px;left:6px;right:6px;width:auto;flex-direction:row;align-items:center;
-    gap:6px;padding:6px 8px;border-radius:14px}
-  .swatches{grid-template-columns:repeat(10,1fr);gap:3px;flex:1 1 auto}
-  .sw{width:100%;aspect-ratio:1;height:auto;border-radius:50%}
-  .sizes{flex-direction:row;width:auto;gap:2px}
-  .sz{width:20px;padding:2px 0}
-  #sizeRange{display:none}
-  .panelrow{width:auto;flex:0 0 auto}
-  .panelrow .mini{font-size:10px;padding:6px 6px}
-  #panelClose{top:-8px;right:auto;left:-6px}
-}
 #toolbar::-webkit-scrollbar{display:none}
 .tb{border:0;background:transparent;border-radius:10px;min-width:38px;height:38px;padding:0 9px;font-size:15px;color:#4b3570;flex:0 0 auto;font-weight:700}
 .tb:active{background:#efe6fb}
@@ -102,3 +86,22 @@ button{font-family:inherit;cursor:pointer}
 .hint{margin:2px 0 0;font-size:11.5px;color:#8a7ba6}
 .toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#2a1f3d;color:#fff;padding:10px 16px;
   border-radius:12px;font-size:13px;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:86vw;text-align:center}
+
+/* mobile last so it wins */
+@media (max-width:560px){
+  #toolbar{flex-wrap:wrap;white-space:normal;overflow-x:visible;gap:2px;padding:5px 6px}
+  .tb{min-width:34px;height:34px;font-size:14px;padding:0 6px}
+  .sep{display:none}
+  .grow{flex:1 1 100%;height:0}
+  #penPanel{top:auto;bottom:52px;left:6px;right:6px;width:auto;flex-direction:row;flex-wrap:wrap;align-items:center;
+    gap:6px;padding:8px 10px;border-radius:14px}
+  .swatches{grid-template-columns:repeat(10,1fr);gap:4px;flex:1 1 100%;order:2}
+  .sw{width:100%;aspect-ratio:1;height:auto;border-radius:50%}
+  .sizes{flex-direction:row;width:auto;gap:6px;order:1;flex:1 1 auto;justify-content:space-between}
+  .sz{width:22px;padding:2px 0}
+  .panelrow{display:none}
+  #sizeRange{display:none}
+  .panelrow{width:auto;flex:0 0 auto}
+  .panelrow .mini{font-size:10px;padding:6px 6px}
+  #panelClose{top:-8px;right:auto;left:-6px}
+}
