@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-build="20261228a">
+<html lang="ar" dir="rtl" data-build="20261228b">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -852,6 +852,15 @@ body:not(.is-room) .home { min-height: 78vh; }
 .home-tile--main:hover { background: var(--c-lav-d); border-color: var(--c-lav-d); }
 .home-tile .cls-ic { width: 26px; height: 26px; }
 
+/* ---------- Dec 28 b: door, noise, who-writes ---------- */
+.cls-door { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.cls-door__b { width: 100%; justify-content: center; }
+.cls-door__b.is-locked { background: #fdecec; color: #b3261e; border-color: #f5c2c0; }
+.cls-person__allow { font: inherit; font-size: 9.5px; line-height: 1.2; padding: 3px 7px; border-radius: 999px; border: 1px solid var(--c-line); background: #fff; color: var(--c-ink2); }
+.cls-person__allow.is-on { background: var(--c-lav-l); color: var(--c-lav-d); border-color: var(--c-lav); }
+.cls-board__live { margin: 0 0 6px; font-size: 11px; color: var(--c-lav-d); background: var(--c-lav-l); border-radius: 999px; padding: 4px 10px; display: inline-block; }
+.cls-noise-on { color: var(--c-lav-d); }
+
 /* ---------- Dec 28: tablet comfort, drawer panel, update bar ---------- */
 @media (min-width: 600px) {
     .home-card { max-width: 520px; }
@@ -1036,6 +1045,7 @@ body.is-room .pg { padding: 6px; }
                     <div class="cls-pop" id="morePop" hidden>
                         <p class="cls-pop__t">أدوات تانية</p>
                         <div class="cls-pop__chips">
+                            <button type="button" class="cls-pop__chip" id="moreNoise">إلغاء الضوضاء: شغال</button>
                             <button type="button" class="cls-pop__chip" id="moreSounds">أصوات التشجيع</button>
                             <button type="button" class="cls-pop__chip" id="moreTimer">المؤقت</button>
                             <button type="button" class="cls-pop__chip" id="moreRec">التسجيل</button>
@@ -1077,6 +1087,9 @@ body.is-room .pg { padding: 6px; }
                     </form>
                 </div>
                 <div class="cls-body" data-panel="people" hidden>
+                    <div class="cls-door" id="doorBox" hidden>
+                        <button type="button" class="cls-tbtn cls-door__b" id="btnDoor">باب الحصة: مفتوح</button>
+                    </div>
                     <div class="cls-people" id="peopleList"></div>
                 </div>
             </aside>
@@ -1101,7 +1114,11 @@ body.is-room .pg { padding: 6px; }
             <div class="cls-sheet">
                 <button type="button" class="cls-sheet__row" id="shareScreen">
                     <span class="cls-sheet__ic" data-icon="share" data-size="18"></span>
-                    <span class="cls-sheet__t">مشاركة الشاشة<small>من اللابتوب</small></span>
+                    <span class="cls-sheet__t">مشاركة نافذة أو تطبيق<small id="shareScreenSub">من اللابتوب: تختاري نافذة معينة مش الشاشة كلها</small></span>
+                </button>
+                <button type="button" class="cls-sheet__row" id="askShare" hidden>
+                    <span class="cls-sheet__ic" data-icon="share" data-size="18"></span>
+                    <span class="cls-sheet__t">اطلبي إذن المشاركة<small>ميس منة لازم تسمحلك الأول</small></span>
                 </button>
                 <button type="button" class="cls-sheet__row" id="shareBoard">
                     <span class="cls-sheet__ic" data-icon="board" data-size="18"></span>
@@ -1159,7 +1176,8 @@ body.is-room .pg { padding: 6px; }
                 <button type="button" class="cls-tbtn" id="btnClear">مسح الكل</button>
                 <button type="button" class="cls-tbtn cls-tbtn--go" id="btnSave" data-icon="save" data-size="13">حفظ صورة</button>
             </div>
-            <p class="cls-card__n" id="boardNote">الرسم بيظهر عند كل اللي في الحصة في نفس اللحظة.</p>
+            <p class="cls-board__live" id="boardWho" hidden></p>
+            <p class="cls-card__n" id="boardNote">السبورة مشتركة: اللي تكتب بيظهر عند الكل في نفس اللحظة.</p>
             <div class="cls-saved" id="savedBox" hidden>
                 <p class="cls-saved__t">الصورة جاهزة. على الموبايل اضغطي عليها مطولاً واحفظيها في الصور، أو حمّليها من اللينك.</p>
                 <img class="cls-saved__img" id="savedImg" alt="رسمة السبورة">
@@ -1221,6 +1239,18 @@ body.is-room .pg { padding: 6px; }
                 <p class="cls-card__n">لو التحميل مفتحش من هنا، اضغطي على الفيديو مطولاً واحفظيه.</p>
             </div>
         </div>
+        </div>
+    </div>
+
+    <div class="cls-modal" id="modal-pin" hidden>
+        <div class="cls-modal__panel" role="dialog" aria-modal="true">
+            <div class="cls-modal__head"><p class="cls-modal__title">كلمة سر المعلمة</p><button type="button" class="cls-modal__x" data-close aria-label="اقفلي">✕</button></div>
+            <div class="join-body">
+                <label class="cls-field"><span>كلمة السر</span><input id="pinInput" class="cls-input cls-input--wide" inputmode="numeric" autocomplete="off" placeholder="٤ أرقام"></label>
+                <button type="button" class="cls-tbtn cls-tbtn--go join-go" id="btnPinGo" data-icon="key" data-size="13">افتحي الحصة</button>
+                <p class="cls-card__n">الحصص والأكواد بتتعمل من عند ميس منة بس. أول مرة على الجهاز ده هتتكتب مرة واحدة وبعدها بتفتكرك ٣٠ يوم.</p>
+                <p class="cls-card__err" id="pinErr" hidden></p>
+            </div>
         </div>
     </div>
 
@@ -1359,8 +1389,11 @@ body.is-room .pg { padding: 6px; }
     var app = {
         role: null, code: '', name: '', peer: null, myId: '',
         local: null, hasMedia: false, peers: {}, joined: false,
-        mic: true, cam: true, sharing: false, recStream: null
+        mic: true, cam: true, sharing: false, recStream: null,
+        canShare: false, cap: 2, locked: false, noise: true, welcomed: false
     };
+    var TEACHER_PIN = '4713';
+    var TEACHER_OK_KEY = 'almd_teacher_ok';
 
     var netStatus = $('#netStatus'), gateErr = $('#gateErr'), mediaNote = $('#mediaNote');
     function status(text, kind) {
@@ -1503,7 +1536,8 @@ body.is-room .pg { padding: 6px; }
             });
             if (!conn) { gateError('مش قادرة أدخل الحصة.'); status('مش قادرة أدخل', 'bad'); return; }
             wireConn(conn, hostId(app.code));
-            setTimeout(function () {
+            app.joinTimer = setTimeout(function () {
+                app.joinTimer = null;
                 if (!app.joined) {
                     gateError('مفيش رد من الحصة. اتأكدي إن الكود صح وإن ميس منة فاتحة الحصة.');
                     status('مش لاقية الحصة', 'bad');
@@ -1614,9 +1648,12 @@ body.is-room .pg { padding: 6px; }
         conn.on('open', function () {
             e.dialing = false;
             clearWaitWatch(e);
-            if (app.role === 'student' && !app.joined) enterRoom();
             sendTo(id, { t: 'hello', name: app.name, role: app.role, mic: app.mic, cam: app.cam });
-            if (app.role === 'teacher') sendRoster();
+            if (app.role === 'teacher') {
+                if (!e.welcomed && !admit(e, id)) return;
+                sendRoster();
+            }
+            if (app.role === 'student') sendTo(id, { t: 'board-ask' });
             placeCall(id);
             refreshPeople();
             status(app.role === 'teacher' ? 'الحصة مفتوحة · ' + countPeople() + ' موجودين' : 'انتي في الحصة', 'ok');
@@ -1782,6 +1819,41 @@ body.is-room .pg { padding: 6px; }
             case 'timer':
                 if (app.role !== 'teacher') applyTimer(msg);
                 break;
+            case 'welcome':
+                app.cap = msg.cap || 2;
+                if (app.joinTimer) { clearTimeout(app.joinTimer); app.joinTimer = null; }
+                gateError('');
+                if (app.role === 'student' && !app.joined) enterRoom();
+                break;
+            case 'deny':
+                if (app.joinTimer) { clearTimeout(app.joinTimer); app.joinTimer = null; }
+                gateError(msg.why === 'locked'
+                    ? 'ميس منة قافلة باب الحصة دلوقتي. استني لحد ما تفتحه.'
+                    : 'الحصة كاملة — العدد المسموح ' + (app.cap || 2) + ' طالبات.');
+                status('الحصة مش فاضية', 'bad');
+                resetGate();
+                break;
+            case 'allow-share':
+                app.canShare = !!msg.on;
+                paintShareRow();
+                note(app.canShare ? 'ميس منة سمحتلك تشاركي شاشتك.' : 'مشاركة الشاشة اتقفلت تاني.');
+                setTimeout(function () { note(''); }, 5000);
+                break;
+            case 'ask-share':
+                addMsg(String((e && e.name) || 'طالبة'), 'بتطلب تشاركي شاشتها. اقبلي أو ارفضي من «المشاركات».', false);
+                chime();
+                refreshPeople();
+                break;
+            case 'board-ask':
+                if (app.role === 'teacher') sendTo(id, { t: 'board-state', strokes: strokes.slice(-800) });
+                break;
+            case 'board-state':
+                if (msg.strokes && msg.strokes.length < 5000) {
+                    strokes = msg.strokes.slice();
+                    remoteLive = {};
+                    paintBoard();
+                }
+                break;
             case 'present':
                 if (msg.data) present(String(msg.data), String(msg.from || ''));
                 break;
@@ -1896,10 +1968,10 @@ body.is-room .pg { padding: 6px; }
     /* ---------- people + chat ---------- */
     function refreshPeople() {
         var list = $('#peopleList');
-        var rows = [{ name: app.name, role: app.role, mic: app.mic, hand: app.hand }];
+        var rows = [{ name: app.name, role: app.role, mic: app.mic, hand: app.hand, id: '' }];
         connectedPeers().forEach(function (id) {
             var e = app.peers[id];
-            rows.push({ name: e.name, role: e.role, mic: e.mic, hand: e.hand });
+            rows.push({ name: e.name, role: e.role, mic: e.mic, hand: e.hand, id: id, allowShare: !!e.allowShare });
         });
         list.innerHTML = '';
         rows.forEach(function (r) {
@@ -1912,12 +1984,27 @@ body.is-room .pg { padding: 6px; }
                 '<span data-icon="' + (r.mic ? 'mic' : 'micOff') + '" data-size="13"></span>';
             row.querySelector('.cls-ava').textContent = String(r.name || 'ط').trim().charAt(0) || 'ط';
             row.querySelector('.cls-person__n').textContent = r.name;
+            if (app.role === 'teacher' && r.id) {
+                var allow = document.createElement('button');
+                allow.type = 'button';
+                allow.className = 'cls-person__allow' + (r.allowShare ? ' is-on' : '');
+                allow.textContent = r.allowShare ? 'مشاركة الشاشة: مسموح' : 'مشاركة الشاشة: ممنوع';
+                allow.addEventListener('click', function () {
+                    var e2 = app.peers[r.id];
+                    if (!e2) return;
+                    e2.allowShare = !e2.allowShare;
+                    sendTo(r.id, { t: 'allow-share', on: e2.allowShare });
+                    refreshPeople();
+                });
+                row.appendChild(allow);
+            }
             list.appendChild(row);
         });
         hydrate(list);
         $('#tiles').dataset.students = String(connectedPeers().length);
         $('#chipCount').textContent = countPeople();
         $('#tabCount').textContent = countPeople();
+        if (app.role === 'teacher') paintDoor();
     }
 
     function addMsg(who, text, mine) {
@@ -2014,18 +2101,18 @@ body.is-room .pg { padding: 6px; }
         try { canvas.setPointerCapture(e.pointerId); } catch (x) { /* synthetic pointer */ }
         var p = norm(e);
         if (pen.shape) {
-            drawing = { id: 'l' + (++sidSeq), color: pen.color, size: pen.size, erase: false, shape: pen.shape, points: [p, p] };
+            drawing = { id: 'l' + (++sidSeq), by: app.myId || 'me', color: pen.color, size: pen.size, erase: false, shape: pen.shape, points: [p, p] };
             strokes.push(drawing);
             paintBoard();
             return;
         }
-        drawing = { id: 'l' + (++sidSeq), color: pen.color, size: pen.erase ? 22 : pen.size, erase: pen.erase, points: [p] };
+        drawing = { id: 'l' + (++sidSeq), by: app.myId || 'me', color: pen.color, size: pen.erase ? 22 : pen.size, erase: pen.erase, points: [p] };
         strokes.push(drawing);
         redoStack.length = 0;
         pendingPts = [];
         c.setTransform(bv.dpr, 0, 0, bv.dpr, 0, 0);
         drawDot(c, p, drawing, bv.w, bv.h);
-        broadcast({ t: 'ds', sid: drawing.id, s: { color: drawing.color, size: drawing.size, erase: drawing.erase, p: p } });
+        broadcast({ t: 'ds', sid: drawing.id, by: app.name, s: { color: drawing.color, size: drawing.size, erase: drawing.erase, p: p } });
     });
     canvas.addEventListener('pointermove', function (e) {
         if (!drawing) return;
@@ -2058,11 +2145,22 @@ body.is-room .pg { padding: 6px; }
     canvas.addEventListener('pointerleave', function (e) { if (drawing && e.buttons === 0) endStroke(); });
     setInterval(function () {
         if (drawing && !drawing.shape && pendingPts.length) { broadcast({ t: 'dp', sid: drawing.id, pts: pendingPts }); pendingPts = []; }
-    }, 90);
+    }, 50);
 
+    var boardWho = $('#boardWho'), whoTimer = null;
+    function setBoardWho(text) {
+        if (!boardWho) return;
+        if (text) {
+            boardWho.textContent = text;
+            boardWho.hidden = false;
+        } else if (whoTimer) {
+            whoTimer = setTimeout(function () { boardWho.hidden = true; }, 1600);
+        }
+    }
     function onBoardMsg(msg) {
         var c = canvas.getContext('2d');
         if (msg.t === 'ds') {
+            if (msg.by && msg.by !== app.name) { if (whoTimer) clearTimeout(whoTimer); setBoardWho(msg.by + ' بتكتب على السبورة'); }
             fitBoard();
             remoteLive[msg.sid] = { color: msg.s.color, size: msg.s.size, erase: !!msg.s.erase, points: [msg.s.p] };
             if (c) { c.setTransform(bv.dpr, 0, 0, bv.dpr, 0, 0); drawDot(c, msg.s.p, remoteLive[msg.sid], bv.w, bv.h); }
@@ -2083,9 +2181,17 @@ body.is-room .pg { padding: 6px; }
             delete remoteLive[msg.sid];
             if (msg.s && msg.s.points) { strokes.push(msg.s); redoStack.length = 0; }
             paintBoard();
+            setBoardWho('');
             return;
         }
-        if (msg.t === 'undo') { strokes.pop(); paintBoard(); return; }
+        if (msg.t === 'undo') {
+            var by = msg.by || '';
+            var i = -1;
+            for (var k = strokes.length - 1; k >= 0; k--) { if (!by || strokes[k].by === by) { i = k; break; } }
+            if (i >= 0) strokes.splice(i, 1);
+            paintBoard();
+            return;
+        }
         if (msg.t === 'clear') { strokes.length = 0; redoStack.length = 0; remoteLive = {}; paintBoard(); }
     }
 
@@ -2123,11 +2229,14 @@ body.is-room .pg { padding: 6px; }
         this.textContent = pen.size > 5 ? 'قلم رفيع' : 'قلم تخين';
     });
     btnUndo.addEventListener('click', function () {
-        var s = strokes.pop();
-        if (!s) return;
-        redoStack.push(s);
+        var me = app.myId || 'me';
+        var at = -1;
+        for (var k = strokes.length - 1; k >= 0; k--) { if (strokes[k].by === me) { at = k; break; } }
+        if (at < 0) return;
+        var gone = strokes.splice(at, 1)[0];
+        redoStack.push(gone);
         paintBoard();
-        broadcast({ t: 'undo' });
+        broadcast({ t: 'undo', by: me });
     });
     if (btnRedo) btnRedo.addEventListener('click', function () {
         var s = redoStack.pop();
@@ -2262,11 +2371,20 @@ body.is-room .pg { padding: 6px; }
     }
     function toggleShare() {
         if (app.sharing) { stopShare(); return; }
+        if (app.role === 'student' && !app.canShare) {
+            note('مشاركة الشاشة محتاجة إذن ميس منة. اضغطي «مشاركة» وبعدها «اطلبي إذن المشاركة».');
+            openSheet('share');
+            return;
+        }
         if (!shareSupported()) {
             note('مشاركة الشاشة مش متاحة على المتصفح ده. كروم وسفاري على الموبايل مش بيدعموها، فالمشاركة بتبقى من اللابتوب (كروم أو إيدج). البديل دلوقتي: سبورة الحصة.');
             return;
         }
-        navigator.mediaDevices.getDisplayMedia({ video: true, audio: false }).then(function (s) {
+        var ask = { video: { displaySurface: 'window' }, audio: false, preferCurrentTab: false, selfBrowserSurface: 'exclude', surfaceSwitching: 'include', systemAudio: 'exclude' };
+        var picker;
+        try { picker = navigator.mediaDevices.getDisplayMedia(ask); }
+        catch (e) { picker = navigator.mediaDevices.getDisplayMedia({ video: true }); }
+        picker.then(function (s) {
             var t = s.getVideoTracks()[0];
             if (!t) return;
             shareTrack = t;
@@ -2279,7 +2397,12 @@ body.is-room .pg { padding: 6px; }
             selfAva.hidden = true;
             selfCamOff.hidden = true;
             $('#btnShare').classList.add('is-on');
-            note('بتشاركي شاشتك. اضغطي «مشاركة» تاني عشان ترجعي للكاميرا.');
+            var surf = '';
+            try { surf = (t.getSettings && t.getSettings().displaySurface) || ''; } catch (e) { surf = ''; }
+            if (surf === 'window') note('بتشاركي نافذة معينة. الطالبات شايفينها، وانتي بتتحكمي في التطبيق عادي. اضغطي «مشاركة» تاني عشان ترجعي للكاميرا.');
+            else if (surf === 'browser') note('بتشاركي تاب في المتصفح. لو عايزة نافذة معينة، اقفلي المشاركة واختاري «نافذة» من الشباك.');
+            else if (surf) note('بتشاركي الشاشة كلها. لو عايزة نافذة معينة بس، اقفلي المشاركة واضغطي «مشاركة» واختاري «نافذة».');
+            else note('بتشاركي شاشتك. اضغطي «مشاركة» تاني عشان ترجعي للكاميرا.');
         }).catch(function () { /* she cancelled the picker */ });
     }
     function stopShare() {
@@ -2357,16 +2480,15 @@ body.is-room .pg { padding: 6px; }
     function stageVideoTrack() {
         if (app.sharing && shareTrack) return shareTrack;
         var camTrack = app.local ? app.local.getVideoTracks()[0] : null;
-        var boardHas = strokes.length > 0 || Object.keys(remoteLive).length > 0;
-        var others = connectedPeers().map(function (id) { return app.peers[id]; })
-            .filter(function (e) { return e.video && e.video.videoWidth; });
-        if (!boardHas && !others.length) return camTrack || null;
         if (!document.createElement('canvas').captureStream) return camTrack || null;
         var cv = document.createElement('canvas');
         cv.width = 1280; cv.height = 720;
         var g = cv.getContext('2d');
         if (!g) return camTrack || null;
         var paint = function () {
+            var boardHas = strokes.length > 0 || Object.keys(remoteLive).length > 0;
+            var others = connectedPeers().map(function (id) { return app.peers[id]; })
+                .filter(function (e) { return e.video && e.video.videoWidth; });
             g.fillStyle = '#ffffff';
             g.fillRect(0, 0, cv.width, cv.height);
             if (boardHas) {
@@ -2523,8 +2645,14 @@ body.is-room .pg { padding: 6px; }
             $('#tileSelf').classList.remove('cls-tile--teacher');
             if ($('#moreRec')) $('#moreRec').hidden = true;
             if ($('#moreSounds')) $('#moreSounds').hidden = true;
+            if ($('#doorBox')) $('#doorBox').hidden = true;
+            if ($('#askShare')) $('#askShare').hidden = false;
             $('#timerGo').disabled = true;
             $('#timerReset').disabled = true;
+            paintShareRow();
+        } else if ($('#doorBox')) {
+            $('#doorBox').hidden = false;
+            paintDoor();
         }
         if (!shareSupported()) {
             $('#btnShare').classList.add('is-off');
@@ -2591,7 +2719,7 @@ body.is-room .pg { padding: 6px; }
     }
 
     /* ---------- floating sheets ---------- */
-    var SHEETS = ['share', 'board', 'timer', 'record', 'present', 'join'];
+    var SHEETS = ['share', 'board', 'timer', 'record', 'present', 'join', 'pin'];
     function openSheet(name) {
         SHEETS.forEach(function (n) {
             var m = document.getElementById('modal-' + n);
@@ -2653,6 +2781,140 @@ body.is-room .pg { padding: 6px; }
         try { if (app.peer) app.peer.destroy(); } catch (x) { /* already gone */ }
         clearActive();
         window.location.href = window.location.pathname;
+    }
+
+    /* ---------- who may start a lesson, and who may come in ---------- */
+    var pendingPin = null;
+    function teacherOk() {
+        try {
+            var v = parseInt(localStorage.getItem(TEACHER_OK_KEY) || '0', 10);
+            return !!v && (Date.now() - v) < 30 * 24 * 3600 * 1000;
+        } catch (e) { return false; }
+    }
+    function markTeacher() { try { localStorage.setItem(TEACHER_OK_KEY, String(Date.now())); } catch (e) { /* private mode */ } }
+    function askPin(then) {
+        if (teacherOk()) { then(); return; }
+        pendingPin = then;
+        openSheet('pin');
+        setTimeout(function () { var i = $('#pinInput'); if (i) { i.value = ''; i.focus(); } }, 80);
+    }
+    function tryPin() {
+        var v = ($('#pinInput').value || '').replace(/[^0-9]/g, '');
+        var err = $('#pinErr');
+        if (v === TEACHER_PIN) {
+            if (err) { err.hidden = true; err.textContent = ''; }
+            markTeacher();
+            closeSheets();
+            var f = pendingPin; pendingPin = null;
+            if (f) f();
+        } else if (err) {
+            err.textContent = 'كلمة السر غلط. الحصص والأكواد بتتعمل من عند ميس منة بس.';
+            err.hidden = false;
+        }
+    }
+
+    function studentPeers() {
+        return connectedPeers().filter(function (id) { return app.peers[id] && app.peers[id].role !== 'teacher'; });
+    }
+    function admit(e, id) {
+        if (app.locked) { denyJoin(id, 'locked'); return false; }
+        var others = studentPeers().filter(function (x) { return x !== id; }).length;
+        if (others >= app.cap) { denyJoin(id, 'full'); return false; }
+        e.welcomed = true;
+        sendTo(id, { t: 'welcome', code: app.code, cap: app.cap });
+        paintDoor();
+        return true;
+    }
+    function denyJoin(id, why) {
+        sendTo(id, { t: 'deny', why: why });
+        setTimeout(function () {
+            var e = app.peers[id];
+            if (!e) return;
+            try { if (e.conn) e.conn.close(); } catch (x) { /* already shut */ }
+            if (e.tile && e.tile.parentNode) e.tile.parentNode.removeChild(e.tile);
+            delete app.peers[id];
+            refreshPeople();
+        }, 700);
+    }
+    function paintDoor() {
+        var b = $('#btnDoor');
+        if (!b) return;
+        var n = studentPeers().length;
+        if (app.locked) {
+            b.textContent = 'باب الحصة: مقفول — مفيش طالبة جديدة تدخل';
+            b.classList.add('is-locked');
+        } else {
+            b.textContent = 'باب الحصة: مفتوح — ' + n + ' من ' + app.cap + ' طالبات، تقفليه في أي وقت';
+            b.classList.remove('is-locked');
+        }
+    }
+    function paintShareRow() {
+        var row = $('#shareScreen');
+        var sub = $('#shareScreenSub');
+        var ask = $('#askShare');
+        var isStudent = app.role === 'student';
+        if (row) {
+            if (isStudent && !app.canShare) {
+                row.classList.add('is-off');
+                if (sub) sub.textContent = 'محتاجة إذن ميس منة الأول';
+            } else if (!shareSupported()) {
+                row.classList.add('is-off');
+                if (sub) sub.textContent = 'من اللابتوب بس (كروم أو إيدج)';
+            } else {
+                row.classList.remove('is-off');
+                if (sub) sub.textContent = 'من اللابتوب: تختاري نافذة معينة مش الشاشة كلها';
+            }
+        }
+        if (ask) ask.hidden = !isStudent || app.canShare;
+    }
+
+    /* ---------- noise cancellation, on or off ---------- */
+    function audioTrack() { return app.local ? app.local.getAudioTracks()[0] : null; }
+    function paintNoise() {
+        var b = $('#moreNoise');
+        if (!b) return;
+        b.textContent = app.noise ? 'إلغاء الضوضاء: شغال' : 'إلغاء الضوضاء: مقفول';
+        b.classList.toggle('cls-noise-on', !!app.noise);
+    }
+    function noiseApplied(t) {
+        try { var st = t.getSettings ? t.getSettings() : {}; return st.noiseSuppression; } catch (e) { return undefined; }
+    }
+    function noiseSay(on, applied) {
+        paintNoise();
+        if (applied === undefined) note('المتصفح مش بيقول إذا إلغاء الضوضاء اتطبق على المايك. لو لسه فيه دوشة، قرّبي المايك أو اقفلي المروحة.');
+        else if (applied !== !!on) note(on ? 'المايك ده مش بيدعم إلغاء الضوضاء في المتصفح — الصوت هيفضل زي ما هو.' : 'إلغاء الضوضاء مقفول.');
+        else note(on ? 'إلغاء الضوضاء شغال: دوشة الخلفية والصدى بيتشالوا من صوتك.' : 'إلغاء الضوضاء مقفول — هيتسجل كل اللي حواليك.');
+        setTimeout(function () { note(''); }, 6000);
+    }
+    function applyNoise(on) {
+        app.noise = !!on;
+        var t = audioTrack();
+        if (!t) { paintNoise(); note('مفيش مايك مفتوح دلوقتي. افتحي المايك الأول.'); setTimeout(function () { note(''); }, 5000); return; }
+        var want = { noiseSuppression: !!on, echoCancellation: !!on, autoGainControl: !!on };
+        var reacquire = function () {
+            var md = navigator.mediaDevices;
+            if (!md || !md.getUserMedia) { noiseSay(on, noiseApplied(t)); return; }
+            md.getUserMedia({ audio: want, video: false }).then(function (st) {
+                var nt = st.getAudioTracks()[0];
+                if (!nt) { noiseSay(on, noiseApplied(t)); return; }
+                nt.enabled = app.mic;
+                try {
+                    app.local.getAudioTracks().forEach(function (x) { try { app.local.removeTrack(x); x.stop(); } catch (e) { /* gone */ } });
+                    app.local.addTrack(nt);
+                } catch (e) { /* stream locked */ }
+                Object.keys(app.peers).forEach(function (id) {
+                    var e = app.peers[id];
+                    var pc = e.call && e.call.peerConnection;
+                    if (!pc) return;
+                    pc.getSenders().forEach(function (sn) {
+                        if (sn.track && sn.track.kind === 'audio') { try { sn.replaceTrack(nt); } catch (x) { /* sender busy */ } }
+                    });
+                });
+                noiseSay(on, noiseApplied(nt));
+            }, function () { noiseSay(on, noiseApplied(t)); });
+        };
+        if (t.applyConstraints) t.applyConstraints(want).then(function () { noiseSay(on, noiseApplied(t)); }, reacquire);
+        else reacquire();
     }
 
     /* ---------- gate ---------- */
@@ -2722,11 +2984,25 @@ body.is-room .pg { padding: 6px; }
         openSheet('join');
         setTimeout(function () { $('#inName').focus(); }, 80);
     }
-    $('#btnHost').addEventListener('click', function () { startHost(''); });
+    $('#btnHost').addEventListener('click', function () { askPin(function () { startHost(''); }); });
     $('#btnJoin').addEventListener('click', openJoin);
     $('#btnJoinGo').addEventListener('click', joinRoom);
-    $('#btnResume').addEventListener('click', function () { startHost(loadActive()); });
+    $('#btnResume').addEventListener('click', function () { askPin(function () { startHost(loadActive()); }); });
     $('#btnCloseLesson').addEventListener('click', clearActive);
+    $('#btnPinGo').addEventListener('click', tryPin);
+    $('#pinInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') tryPin(); });
+    var moreNoise = $('#moreNoise');
+    if (moreNoise) moreNoise.addEventListener('click', function () { closePops(); applyNoise(!app.noise); });
+    var btnDoor = $('#btnDoor');
+    if (btnDoor) btnDoor.addEventListener('click', function () { app.locked = !app.locked; paintDoor(); });
+    var askShare = $('#askShare');
+    if (askShare) askShare.addEventListener('click', function () {
+        closeSheets();
+        if (app.canShare) { toggleShare(); return; }
+        broadcast({ t: 'ask-share', name: app.name });
+        note('بعتنا الطلب لميس منة. استني موافقتها.');
+        setTimeout(function () { note(''); }, 6000);
+    });
     $('#inName').addEventListener('keydown', function (e) { if (e.key === 'Enter') joinRoom(); });
     $('#inCode').addEventListener('keydown', function (e) { if (e.key === 'Enter') openJoin(); });
     $('#inCode').addEventListener('input', function () { this.value = cleanCode(this.value); gateError(''); });
@@ -2806,6 +3082,8 @@ body.is-room .pg { padding: 6px; }
     refreshPeople();
     renderSelf();
     paintBoard();
+    paintNoise();
+    paintShareRow();
     status('مش في حصة', 'idle');
 
     window.__almd = {
