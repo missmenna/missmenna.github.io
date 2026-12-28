@@ -206,7 +206,7 @@
       onSelect(sel) { const d = $('#delSelBtn'); if (d) d.disabled = !sel.length; },
       onPick(hex) {
         if (hex) { ink.setColor(hex); markSwatch(null, hex); toast('اللون ' + hex); }
-        ink.setTool('pen'); setToolUI('pen');
+        ink.setTool('pen'); setToolUI('pen'); if (narrow()) togglePanel(false);
       },
       onTextPlace(p) { placeText(p); },
       onView(scale) { $('#zoomLabel').textContent = Math.round(scale * 100) + '%'; }
@@ -244,7 +244,7 @@
       const b = document.createElement('button');
       b.className = 'pbtn' + (p.id === 'pen' ? ' on' : ''); b.dataset.pen = p.id; b.title = p.label;
       b.innerHTML = svg(p.icon) + '<span>' + p.label + '</span>';
-      b.onclick = () => { ink.setTool(p.id); setToolUI(p.id); };
+      b.onclick = () => { ink.setTool(p.id); setToolUI(p.id); if (innerWidth < 700) togglePanel(false); };
       wrap.appendChild(b);
     });
   }
@@ -255,7 +255,7 @@
       const b = document.createElement('button');
       b.className = 'pbtn'; b.dataset.shape = s.id; b.title = s.label;
       b.innerHTML = svg(s.icon) + '<span>' + s.label + '</span>';
-      b.onclick = () => { ink.setShape(s.id); ink.setTool('shape'); setToolUI('shape'); };
+      b.onclick = () => { ink.setShape(s.id); ink.setTool('shape'); setToolUI('shape'); if (innerWidth < 700) togglePanel(false); };
       wrap.appendChild(b);
     });
   }
@@ -293,6 +293,14 @@
     $$('.tbdot').forEach(x => x.classList.toggle('on', x.style.background && color && x.title === color));
   };
   const markSize = b => { $$('.sz').forEach(x => x.classList.remove('on')); b.classList.add('on'); };
+  const narrow = () => innerWidth < 700;
+  function togglePanel(force) {
+    const p = $('#penPanel');
+    const show = force === undefined ? p.classList.contains('hidden') : force;
+    p.classList.toggle('hidden', !show);
+    $('#panelToggle').classList.toggle('on', show);
+  }
+
   function setToolUI(tool) {
     $$('.tool').forEach(b => b.classList.toggle('on', b.dataset.tool === tool));
     $$('.shapebtn').forEach(b => b.classList.toggle('on', tool === 'shape' && b.dataset.shape === ink.S.shape));
@@ -411,9 +419,12 @@
     $('#expPng').onclick = exportPNG; $('#expPdfAll').onclick = exportPDF; $('#expPngAll').onclick = exportPNGAll;
     $('#expName').onchange = e => { state.nameOn = e.target.checked; $('#nameBtn').classList.toggle('on', state.nameOn); };
     $('#imgBtn').onclick = () => $('#imgInput').click();
+    $('#panelToggle').onclick = () => togglePanel();
+    $('#panelClose').onclick = () => togglePanel(false);
     $$('.ptab').forEach(t => t.onclick = () => {
       $$('.ptab').forEach(x => x.classList.remove('on')); t.classList.add('on');
       const k = t.dataset.ptab;
+      if (!k) return;
       $('#penList').classList.toggle('hidden', k !== 'pens');
       $('#sizeList').classList.toggle('hidden', k !== 'pens');
       $('#sizeRange').classList.toggle('hidden', k !== 'pens');

@@ -117,6 +117,7 @@
         <button class="tb tool" data-tool="dropper" title="عدسة لون"><svg class="ic"><use href="#i-dropper"/></svg></button>
         <button class="tb tool" data-tool="laser" title="ليزر"><svg class="ic"><use href="#i-laser"/></svg></button>
       </span>
+      <button class="tb" id="panelToggle" title="أدوات القلم"><svg class="ic"><use href="#i-pen"/></svg></button>
       <span class="sep"></span>
       <div id="tbColors"></div>
       <span class="grow"></span>
@@ -136,11 +137,12 @@
       <div id="textEditor" class="hidden"><input id="textInput" placeholder="اكتبي…" /></div>
     </div>
 
-    <aside id="penPanel">
+    <aside id="penPanel" class="hidden">
       <div class="ptabs">
         <button class="ptab on" data-ptab="pens">قلم</button>
         <button class="ptab" data-ptab="colors">لون</button>
         <button class="ptab" data-ptab="shapes">شكل</button>
+        <button class="ptab pclose" id="panelClose" title="قفل">✕</button>
       </div>
       <div class="pbody">
         <div id="penList" class="plist"></div>
