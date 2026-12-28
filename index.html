@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-build="20261228g">
+<html lang="ar" dir="rtl" data-build="20261228h">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1520,22 +1520,53 @@ body:not(.is-room) #teacherPraiseDock, body.is-student #teacherPraiseDock { disp
     /* ---------- room state ---------- */
     var PREFIX = 'almd-';
     var TEACHER_NAME = 'ميس منة الله عماد';
+    /* ---------- ICE: STUN + working TURN relay (Metered free trial) ---------- */
     var ICE = {
-        iceServers: [
+        stun: [
             { urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] },
-            { urls: 'stun:global.stun.twilio.com:3478' },
-            {
-                urls: ['turn:openrelay.metered.ca:80', 'turn:openrelay.metered.ca:443', 'turn:openrelay.metered.ca:443?transport=tcp'],
-                username: 'openrelayproject',
-                credential: 'openrelayproject'
-            }
-        ]
+            { urls: ['stun:stun.cloudflare.com:3478', 'stun:stun.relay.metered.ca:80'] }
+        ],
+        turn: [{
+            urls: [
+                'turn:global.relay.metered.ca:80',
+                'turn:global.relay.metered.ca:80?transport=tcp',
+                'turn:global.relay.metered.ca:443',
+                'turns:global.relay.metered.ca:443?transport=tcp'
+            ],
+            username: '7c136651533b1113a669d141',
+            credential: '3TxTo9dKdRINn07n'
+        }]
     };
+    function iceConfig(mode) {
+        var servers = ICE.stun.slice();
+        if (mode !== 'stun') servers = servers.concat(ICE.turn);
+        var cfg = { iceServers: servers, iceCandidatePoolSize: 2 };
+        if (mode === 'relay') cfg.iceTransportPolicy = 'relay';
+        return cfg;
+    }
+    function logIce(tag, pc) {
+        try {
+            if (!pc) return;
+            var sdp = (pc.localDescription && pc.localDescription.sdp) || '';
+            var types = {};
+            sdp.split('\n').forEach(function (line) {
+                var m = line.match(/a=candidate:\S+ \d+ \S+ \d+ \S+ \d+ typ (\w+)/);
+                if (m) types[m[1]] = (types[m[1]] || 0) + 1;
+            });
+            var diag = {
+                tag: tag, mode: app.iceMode, ice: pc.iceConnectionState,
+                conn: pc.connectionState, gather: pc.iceGatheringState, candidates: types
+            };
+            app.lastDiag = diag;
+            if (window.console && console.log) console.log('[العماد] اتصال', diag);
+        } catch (e) { /* diagnostics only */ }
+    }
     var app = {
         role: null, code: '', name: '', peer: null, myId: '',
         local: null, hasMedia: false, peers: {}, joined: false,
         mic: true, cam: true, sharing: false, recStream: null,
-        canShare: false, cap: 2, locked: false, noise: true, welcomed: false
+        canShare: false, cap: 2, locked: false, noise: true, welcomed: false,
+        attempt: 0, iceMode: 'all', lastDiag: null, idRetried: false, sigRetries: 0
     };
     var TEACHER_PIN = '4713';
     var TEACHER_OK_KEY = 'almd_teacher_ok';
@@ -1684,14 +1715,15 @@ body:not(.is-room) #teacherPraiseDock, body.is-student #teacherPraiseDock { disp
     }
 
     /* ---------- peer lifecycle ---------- */
-    function startPeer(id) {
+    function startPeer(id, mode) {
         if (typeof window.Peer === 'undefined') {
             gateError('مكتبة الاتصال مش اتحملت. اعملي تحديث للصفحة وجربي تاني.');
             status('مش قادرة أفتح الاتصال', 'bad');
             return;
         }
+        app.iceMode = mode || 'all';
         try {
-            app.peer = new Peer(id, { config: { iceServers: ICE.iceServers }, debug: 1 });
+            app.peer = new Peer(id, { config: iceConfig(app.iceMode), debug: 1 });
         } catch (e) {
             gateError('المتصفح مش قادر يفتح اتصال.');
             status('مش قادرة أفتح الاتصال', 'bad');
@@ -1716,22 +1748,54 @@ body:not(.is-room) #teacherPraiseDock, body.is-student #teacherPraiseDock { disp
             status('الحصة مفتوحة · مستنية الطالبات', 'ok');
             refreshPeople();
         } else {
-            status('بدور على الحصة…', 'wait');
+            status(app.attempt ? 'بنحاول مسار تاني للاتصال…' : 'بدور على الحصة…', 'wait');
             var conn = app.peer.connect(hostId(app.code), {
                 metadata: { name: app.name, role: 'student' },
                 reliable: true
             });
             if (!conn) { gateError('مش قادرة أدخل الحصة.'); status('مش قادرة أدخل', 'bad'); return; }
             wireConn(conn, hostId(app.code));
-            app.joinTimer = setTimeout(function () {
-                app.joinTimer = null;
-                if (!app.joined) {
-                    gateError('مفيش رد من الحصة. اتأكدي إن الكود صح وإن ميس منة فاتحة الحصة.');
-                    status('مش لاقية الحصة', 'bad');
-                    resetGate();
-                }
-            }, 12000);
+            armJoinTimer();
         }
+    }
+
+    /* student side: direct first, then relay, then relay-only, so a student on a
+       network that blocks direct peer traffic still gets in through the TURN server */
+    function armJoinTimer() {
+        if (app.joinTimer) { clearTimeout(app.joinTimer); app.joinTimer = null; }
+        var wait = app.attempt ? 18000 : 20000;
+        app.joinTimer = setTimeout(function () {
+            app.joinTimer = null;
+            if (app.joined) return;
+            retryJoin();
+        }, wait);
+    }
+
+    function clearJoinTiles() {
+        Object.keys(app.peers).forEach(function (id) {
+            var e = app.peers[id];
+            if (e.tile && e.tile.parentNode) e.tile.parentNode.removeChild(e.tile);
+        });
+        app.peers = {};
+    }
+
+    function retryJoin() {
+        var diag = app.lastDiag;
+        try { if (app.peer) app.peer.destroy(); } catch (e) { /* already gone */ }
+        app.peer = null;
+        clearJoinTiles();
+        app.attempt = (app.attempt || 0) + 1;
+        if (app.attempt <= 2) {
+            var mode = app.attempt === 1 ? 'turn' : 'relay';
+            if (window.console && console.log) console.log('[العماد] محاولة اتصال ' + app.attempt + ' بالوضع ' + mode, diag);
+            status(app.attempt === 1 ? 'المسار المباشر مش شغال، بنجرب سيرفر وسيط…' : 'بنحاول تاني بمسار الوسيط بس…', 'wait');
+            startPeer(null, mode);
+            return;
+        }
+        if (window.console && console.log) console.log('[العماد] الاتصال فشل بعد 3 محاولات', diag);
+        gateError('مفيش رد من الحصة. اتأكدي إن الكود صح وإن ميس منة فاتحة الحصة. لو الكود صح، جربي شبكة تانية (واي فاي بدل الداتا) واضغطي انضمي تاني.');
+        status('مش لاقية الحصة', 'bad');
+        resetGate();
     }
 
     function resetGate() {
@@ -1741,6 +1805,10 @@ body:not(.is-room) #teacherPraiseDock, body.is-student #teacherPraiseDock { disp
         app.joined = false;
         app.code = '';
         app.myId = '';
+        app.attempt = 0;
+        app.iceMode = 'all';
+        app.sigRetries = 0;
+        if (app.joinTimer) { clearTimeout(app.joinTimer); app.joinTimer = null; }
         if (app.local) { app.local.getTracks().forEach(function (t) { t.stop(); }); }
         app.local = null;
         app.hasMedia = false;
@@ -1755,6 +1823,16 @@ body:not(.is-room) #teacherPraiseDock, body.is-student #teacherPraiseDock { disp
             return;
         }
         if (type === 'unavailable-id') {
+            if (app.role === 'teacher' && !app.idRetried) {
+                app.idRetried = true;
+                status('بنجهز الحصة…', 'wait');
+                setTimeout(function () {
+                    try { if (app.peer) app.peer.destroy(); } catch (e) { /* gone */ }
+                    app.peer = null;
+                    startPeer(hostId(app.code), app.iceMode);
+                }, 2500);
+                return;
+            }
             gateError('الكود ده مستخدم دلوقتي. جرّبي تفتحي الحصة تاني.');
             status('الكود مش فاضي', 'bad');
             resetGate();
@@ -1768,6 +1846,15 @@ body:not(.is-room) #teacherPraiseDock, body.is-student #teacherPraiseDock { disp
         }
         if (type === 'network' || type === 'server-error' || type === 'socket-error') {
             status('في مشكلة في سيرفر الاتصال، بنحاول تاني…', 'wait');
+            app.sigRetries = (app.sigRetries || 0) + 1;
+            if (app.sigRetries <= 3 && !app.joined) {
+                setTimeout(function () {
+                    if (!app.peer || app.peer.open || app.peer.destroyed) return;
+                    try { app.peer.destroy(); } catch (e) { /* gone */ }
+                    app.peer = null;
+                    startPeer(app.role === 'teacher' ? hostId(app.code) : null, app.iceMode);
+                }, 1500 * app.sigRetries);
+            }
             return;
         }
         if (type === 'webrtc') return;
@@ -1835,6 +1922,8 @@ body:not(.is-room) #teacherPraiseDock, body.is-student #teacherPraiseDock { disp
         conn.on('open', function () {
             e.dialing = false;
             clearWaitWatch(e);
+            if (app.joinTimer) { clearTimeout(app.joinTimer); app.joinTimer = null; }
+            logIce('data-open', conn.peerConnection);
             sendTo(id, { t: 'hello', name: app.name, role: app.role, mic: app.mic, cam: app.cam });
             if (app.role === 'teacher') {
                 if (!e.welcomed && !admit(e, id)) return;
@@ -1876,6 +1965,7 @@ body:not(.is-room) #teacherPraiseDock, body.is-student #teacherPraiseDock { disp
             try { e.call.close(); } catch (x) { /* replace the stale one */ }
         }
         e.call = call;
+        setTimeout(function () { logIce('call-' + id, call.peerConnection); }, 2500);
         call.on('stream', function (stream) { setRemoteStream(id, stream); });
         call.on('close', function () { if (e.call === call) e.call = null; });
         call.on('error', function () { /* surfaced through tile state */ });
