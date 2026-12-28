@@ -23,6 +23,7 @@
         <input id="searchBox" placeholder="بحث" />
         <button id="importBtn2" class="tbtn">PDF +</button>
         <button id="blankBtn" class="tbtn primary">+ ورقة</button>
+        <button id="fsLib" class="tbtn icon" title="ملء الشاشة">⛶</button>
       </div>
       <div id="docList"></div>
     </main>
@@ -30,38 +31,53 @@
 
   <section id="editor" class="screen hidden">
     <header id="toolbar">
-      <button class="tb" id="backBtn" title="رجوع">‹</button>
-      <button class="tb" id="pagesBtn" title="صفحات">☰</button>
-      <button class="tb" id="searchBtn" title="بحث">⌕</button>
-      <button class="tb" id="exportBtn" title="مشاركة / تصدير">⤴</button>
+      <div class="tabs">
+        <button class="tab on" data-tab="file">ملف</button>
+        <button class="tab" data-tab="tools">أدوات</button>
+      </div>
       <span class="sep"></span>
-      <button class="tb" id="undoBtn" title="تراجع">↶</button>
-      <button class="tb" id="redoBtn" title="إعادة">↷</button>
+      <span class="group" data-grp="file">
+        <button class="tb" id="backBtn" title="رجوع">‹</button>
+        <button class="tb" id="pagesBtn" title="صفحات">☰</button>
+        <button class="tb" id="searchBtn" title="بحث">⌕</button>
+        <button class="tb" id="exportBtn" title="مشاركة / تصدير">⤴</button>
+        <button class="tb" id="undoBtn" title="تراجع">↶</button>
+        <button class="tb" id="redoBtn" title="إعادة">↷</button>
+      </span>
       <span class="sep"></span>
-      <button class="tb tool" data-tool="pen" title="قلم">✎</button>
-      <button class="tb tool" data-tool="fine" title="قلم رفيع">✐</button>
-      <button class="tb tool" data-tool="marker" title="ماركر">▮</button>
-      <button class="tb tool" data-tool="hl" title="هايلايتر">▤</button>
+      <span class="group" data-grp="tools">
+        <button class="tb tool" data-tool="pen" title="قلم">✎</button>
+        <button class="tb tool" data-tool="fine" title="قلم رفيع">﹒</button>
+        <button class="tb tool" data-tool="fountain" title="قلم حبر">✒</button>
+        <button class="tb tool" data-tool="pencil" title="رصاص">✎̸</button>
+        <button class="tb tool" data-tool="brush" title="فرشاة">🖌</button>
+        <button class="tb tool" data-tool="marker" title="ماركر">▮</button>
+        <button class="tb tool" data-tool="hl" title="هايلايتر">▤</button>
+        <button class="tb tool" data-tool="calligraphy" title="كاليجرافي">𝔸</button>
+        <span class="sep"></span>
+        <button class="tb tool" data-tool="eraser" title="ممحاة">⌫</button>
+        <button class="tb tool" data-tool="select" title="تحديد">⬚</button>
+        <button class="tb" id="imgBtn" title="صورة">🖼</button>
+        <button class="tb tool" data-tool="text" title="نص">T</button>
+        <span class="sep"></span>
+        <button class="tb shapebtn" data-shape="line" title="خط">／</button>
+        <button class="tb shapebtn" data-shape="rect" title="مستطيل">▭</button>
+        <button class="tb shapebtn" data-shape="ellipse" title="دايرة">◯</button>
+        <button class="tb shapebtn" data-shape="arrow" title="سهم">➔</button>
+        <button class="tb shapebtn" data-shape="triangle" title="مثلث">△</button>
+        <button class="tb shapebtn" data-shape="star" title="نجمة">☆</button>
+      </span>
       <span class="sep"></span>
       <div id="tbColors"></div>
-      <span class="sep"></span>
-      <button class="tb tool" data-tool="eraser" title="ممحاة">⌫</button>
-      <button class="tb tool" data-tool="select" title="تحديد">⬚</button>
-      <button class="tb" id="imgBtn" title="صورة">🖼</button>
-      <button class="tb tool" data-tool="text" title="نص">T</button>
-      <span class="sep"></span>
-      <button class="tb shapebtn" data-shape="line" title="خط">／</button>
-      <button class="tb shapebtn" data-shape="rect" title="مستطيل">▭</button>
-      <button class="tb shapebtn" data-shape="ellipse" title="دايرة">◯</button>
-      <button class="tb shapebtn" data-shape="arrow" title="سهم">➔</button>
-      <span class="sep"></span>
+      <span class="grow"></span>
       <button class="tb" id="gridBtn" title="شبكة">▦</button>
       <button class="tb tool" data-tool="laser" title="ليزر">◉</button>
-      <span class="grow"></span>
+      <span class="sep"></span>
       <button class="tb" id="zoomOut" title="تصغير">−</button>
       <span id="zoomLabel">100%</span>
       <button class="tb" id="zoomIn" title="تكبير">+</button>
-      <button class="tb" id="fitBtn" title="ملء">⤢</button>
+      <button class="tb" id="fitBtn" title="ملء الصفحة">⤢</button>
+      <button class="tb" id="fsEd" title="ملء الشاشة">⛶</button>
       <button class="tb" id="nameBtn" title="اسم في التصدير">اسم</button>
     </header>
 
@@ -70,16 +86,20 @@
       <div id="textEditor" class="hidden"><input id="textInput" placeholder="اكتبي…" /></div>
     </div>
 
-    <aside id="penPanel" class="panel">
-      <div class="sizes" id="sizes"></div>
-      <div class="swatches" id="swatches"></div>
-      <input type="range" id="sizeRange" min="1" max="24" step="0.5" />
-      <div class="panelrow">
-        <button class="mini" id="shapeBtn">▭</button>
-        <button class="mini" id="hlColorBtn">▤</button>
-        <button class="mini" id="delSelBtn" disabled>✕</button>
+    <aside id="penPanel">
+      <div class="ptabs">
+        <button class="ptab on" data-ptab="pens">قلم</button>
+        <button class="ptab" data-ptab="colors">لون</button>
+        <button class="ptab" data-ptab="shapes">شكل</button>
       </div>
-      <button class="mini x" id="panelClose">×</button>
+      <div class="pbody">
+        <div id="penList" class="pgrid"></div>
+        <div id="sizeList" class="sizes"></div>
+        <input type="range" id="sizeRange" min="1" max="24" step="0.5" />
+        <div id="colorGrid" class="swatches hidden"></div>
+        <input type="color" id="customColor" value="#d92b3a" />
+        <div id="shapeList" class="pgrid hidden"></div>
+      </div>
     </aside>
 
     <nav id="pagebar">
@@ -92,16 +112,13 @@
     </nav>
 
     <div id="pagesSheet" class="sheet hidden">
-      <div class="sheethead"><b>الصفحات</b><button class="mini" id="pagesClose">×</button></div>
+      <div class="sheethead"><button class="mini" id="pagesClose">‹ رجوع</button><b>الصفحات</b>
+        <span><button class="mini" id="addPage2">+ صفحة</button> <button class="mini" id="importPdfHere">+ PDF</button></span></div>
       <div id="thumbs" class="thumbs"></div>
-      <div class="sheetfoot">
-        <button class="mini" id="addPage2">+ صفحة</button>
-        <button class="mini" id="importPdfHere">+ PDF</button>
-      </div>
     </div>
 
     <div id="exportSheet" class="sheet hidden">
-      <div class="sheethead"><b>تصدير</b><button class="mini" id="exportClose">×</button></div>
+      <div class="sheethead"><button class="mini" id="exportClose">‹ رجوع</button><b>مشاركة / تصدير</b><span></span></div>
       <div class="exportbody">
         <button class="tbtn primary" id="expPng">الصفحة دي PNG</button>
         <button class="tbtn primary" id="expPdfAll">الملف كله PDF</button>
@@ -118,6 +135,7 @@
 <input type="file" id="imgInput" accept="image/*" hidden>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="store.js"></script>
+<script src="ink.js"></script>
 <script src="canvas.js"></script>
 <script src="export.js"></script>
 <script src="app.js"></script>

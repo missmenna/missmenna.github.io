@@ -2,44 +2,7 @@
 const Export = (() => {
   const NAME_TEXT = 'ميس منة الله عماد · العماد × الرياضيات';
 
-  function path(g, pts, size, color, hl, alpha) {
-    if (!pts || !pts.length) return;
-    g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
-    g.strokeStyle = color; g.lineWidth = hl ? Math.max(size * 2.6, 8) : size;
-    g.globalAlpha = hl ? 0.38 : (alpha || 1); if (hl) g.globalCompositeOperation = 'multiply';
-    if (pts.length === 1) { g.beginPath(); g.arc(pts[0].x, pts[0].y, g.lineWidth / 2, 0, 7); g.fillStyle = color; g.fill(); }
-    else {
-      g.beginPath(); g.moveTo(pts[0].x, pts[0].y);
-      for (let i = 1; i < pts.length - 1; i++) g.quadraticCurveTo(pts[i].x, pts[i].y, (pts[i].x + pts[i + 1].x) / 2, (pts[i].y + pts[i + 1].y) / 2);
-      g.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y); g.stroke();
-    }
-    g.restore();
-  }
-  function drawStroke(g, s) {
-    if (s.tool === 'image') { if (s.el) g.drawImage(s.el, s.x, s.y, s.w, s.h); return; }
-    if (s.tool === 'text') {
-      g.save(); g.fillStyle = s.color; g.direction = 'rtl'; g.textAlign = 'right';
-      g.font = `600 ${s.size * 5 + 14}px Cairo, Segoe UI, sans-serif`;
-      (s.text || '').split('\n').forEach((ln, i) => g.fillText(ln, s.x, s.y + i * (s.size * 5 + 20)));
-      g.restore(); return;
-    }
-    if (['rect', 'ellipse', 'line', 'arrow'].includes(s.tool)) {
-      g.save(); g.strokeStyle = s.color; g.lineWidth = s.size; g.lineCap = 'round'; g.beginPath();
-      const { x1, y1, x2, y2 } = s;
-      if (s.tool === 'rect') g.rect(Math.min(x1, x2), Math.min(y1, y2), Math.abs(x2 - x1), Math.abs(y2 - y1));
-      else if (s.tool === 'ellipse') g.ellipse((x1 + x2) / 2, (y1 + y2) / 2, Math.abs(x2 - x1) / 2, Math.abs(y2 - y1) / 2, 0, 0, 7);
-      else { g.moveTo(x1, y1); g.lineTo(x2, y2); }
-      g.stroke();
-      if (s.tool === 'arrow') {
-        const a = Math.atan2(y2 - y1, x2 - x1), L = 10 + s.size * 2;
-        g.beginPath(); g.moveTo(x2, y2);
-        g.lineTo(x2 - L * Math.cos(a - .4), y2 - L * Math.sin(a - .4));
-        g.moveTo(x2, y2); g.lineTo(x2 - L * Math.cos(a + .4), y2 - L * Math.sin(a + .4)); g.stroke();
-      }
-      g.restore(); return;
-    }
-    path(g, s.pts, s.size, s.color, s.tool === 'hl', s.alpha);
-  }
+  function drawStroke(g, s) { InkRender.drawStroke(g, s); }
 
   function renderPage(page, scale, opts) {
     opts = opts || {};
@@ -64,6 +27,7 @@ const Export = (() => {
       }
     }
     g.save(); g.scale(scale, scale);
+    g.beginPath(); g.rect(0, 0, page.w, page.h); g.clip();
     (page.strokes || []).forEach(s => drawStroke(g, s));
     g.restore();
     if (opts.name) {

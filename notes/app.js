@@ -2,7 +2,24 @@
 (() => {
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
-  const PALETTE = ['#1b1b1f', '#d92b3a', '#1565d8', '#1f9d55', '#f2c200', '#7c3aed', '#e8590c', '#e64980', '#0b7285', '#8a5a2b', '#495057', '#ffffff'];
+  const PALETTE = ['#000000', '#3b3b3b', '#6b6b6b', '#9e9e9e', '#d92b3a', '#e8590c', '#f2a100', '#f2c200',
+    '#8bc34a', '#1f9d55', '#0b7285', '#1565d8', '#3b5bdb', '#7048e8', '#7c3aed', '#e64980',
+    '#c2255c', '#8a5a2b', '#5d4037', '#00bcd4', '#ffffff', '#f8e1e7', '#e3f2fd', '#e8f5e9'];
+  const PENS = [
+    { id: 'pen', label: 'قلم', icon: '✎' },
+    { id: 'fine', label: 'رفيع', icon: '﹒' },
+    { id: 'fountain', label: 'حبر', icon: '✒' },
+    { id: 'pencil', label: 'رصاص', icon: '✎̸' },
+    { id: 'brush', label: 'فرشاة', icon: '🖌' },
+    { id: 'marker', label: 'ماركر', icon: '▮' },
+    { id: 'hl', label: 'هايلايتر', icon: '▤' },
+    { id: 'calligraphy', label: 'كاليجرافي', icon: '𝔸' }
+  ];
+  const SHAPES = [
+    { id: 'line', label: 'خط', icon: '／' }, { id: 'rect', label: 'مستطيل', icon: '▭' },
+    { id: 'ellipse', label: 'دايرة', icon: '◯' }, { id: 'arrow', label: 'سهم', icon: '➔' },
+    { id: 'triangle', label: 'مثلث', icon: '△' }, { id: 'star', label: 'نجمة', icon: '☆' }
+  ];
   const HL = ['#ffe14d', '#a8f0a0', '#ffb3c7', '#a5d8ff', '#e9d5ff', '#ffd8a8'];
   const SIZES = [1.5, 2.5, 3.5, 5, 8, 12];
 
@@ -183,7 +200,7 @@
         const page = state.doc.pages[state.pageIdx];
         pushHistory(page.strokes.concat(gone));
       },
-      onSelect(sel) { $('#delSelBtn').disabled = !sel.length; },
+      onSelect(sel) { const d = $('#delSelBtn'); if (d) d.disabled = !sel.length; },
       onTextPlace(p) { placeText(p); },
       onView(scale) { $('#zoomLabel').textContent = Math.round(scale * 100) + '%'; }
     });
@@ -213,6 +230,28 @@
   }
 
   /* ---------- tools UI ---------- */
+  function buildPenList() {
+    const wrap = $('#penList'); if (!wrap) return;
+    wrap.innerHTML = '';
+    PENS.forEach(p => {
+      const b = document.createElement('button');
+      b.className = 'pbtn' + (p.id === 'pen' ? ' on' : ''); b.dataset.pen = p.id; b.title = p.label;
+      b.textContent = p.icon;
+      b.onclick = () => { ink.setTool(p.id); setToolUI(p.id); };
+      wrap.appendChild(b);
+    });
+  }
+  function buildShapeList() {
+    const wrap = $('#shapeList'); if (!wrap) return;
+    wrap.innerHTML = '';
+    SHAPES.forEach(s => {
+      const b = document.createElement('button');
+      b.className = 'pbtn'; b.dataset.shape = s.id; b.title = s.label; b.textContent = s.icon;
+      b.onclick = () => { ink.setShape(s.id); ink.setTool('shape'); setToolUI('shape'); };
+      wrap.appendChild(b);
+    });
+  }
+
   function buildPalette() {
     const tb = $('#tbColors'); if (tb) {
       tb.innerHTML = '';
@@ -223,14 +262,14 @@
         tb.appendChild(d);
       });
     }
-    const sw = $('#swatches'); sw.innerHTML = '';
+    const sw = $('#colorGrid') || $('#swatches'); sw.innerHTML = '';
     PALETTE.forEach((c, i) => {
       const b = document.createElement('button'); b.className = 'sw' + (i === 0 ? ' on' : '');
       b.style.background = c; b.dataset.color = c;
       b.onclick = () => { ink.setColor(c); ink.setTool('pen'); setToolUI('pen'); markSwatch(b); if (ink.S.tool === 'hl') ink.setTool('pen'); };
       sw.appendChild(b);
     });
-    const sz = $('#sizes'); sz.innerHTML = '';
+    const sz = $('#sizes') || $('#sizeList'); sz.innerHTML = '';
     SIZES.forEach((v, i) => {
       const b = document.createElement('button'); b.className = 'sz' + (i === 1 ? ' on' : '');
       b.innerHTML = `<i style="width:${Math.min(v + 3, 14)}px;height:${Math.min(v + 3, 14)}px"></i>`;
@@ -249,7 +288,7 @@
   function setToolUI(tool) {
     $$('.tool').forEach(b => b.classList.toggle('on', b.dataset.tool === tool));
     $$('.shapebtn').forEach(b => b.classList.toggle('on', tool === 'shape' && b.dataset.shape === ink.S.shape));
-    $('#penPanel').classList.toggle('hidden', !(tool === 'pen' || tool === 'fine' || tool === 'marker' || tool === 'hl' || tool === 'eraser' || tool === 'select'));
+    $$('.pbtn').forEach(b => b.classList.toggle('on', b.dataset.pen === tool || (tool === 'shape' && b.dataset.shape === ink.S.shape)));
   }
 
   /* ---------- import / export ---------- */
@@ -364,10 +403,37 @@
     $('#expPng').onclick = exportPNG; $('#expPdfAll').onclick = exportPDF; $('#expPngAll').onclick = exportPNGAll;
     $('#expName').onchange = e => { state.nameOn = e.target.checked; $('#nameBtn').classList.toggle('on', state.nameOn); };
     $('#imgBtn').onclick = () => $('#imgInput').click();
-    $('#panelClose').onclick = () => $('#penPanel').classList.add('hidden');
-    $('#delSelBtn').onclick = () => { const n = ink.deleteSelected(); if (n) toast('اتحذف ' + n); saveSoon(); };
-    $('#shapeBtn').onclick = () => { const order = ['rect', 'ellipse', 'line', 'arrow']; const nx = order[(order.indexOf(ink.S.shape) + 1) % 4]; ink.setShape(nx); ink.setTool('shape'); setToolUI('shape'); $('#shapeBtn').textContent = ({ rect: '▭ مستطيل', ellipse: '◯ دايرة', line: '／ خط', arrow: '➔ سهم' })[nx]; };
-    $('#hlColorBtn').onclick = () => { const i = HL.indexOf(ink.S.hlColor); ink.S.hlColor = HL[(i + 1) % HL.length]; $('#hlColorBtn').style.background = ink.S.hlColor; ink.setTool('hl'); setToolUI('hl'); };
+    $$('.ptab').forEach(t => t.onclick = () => {
+      $$('.ptab').forEach(x => x.classList.remove('on')); t.classList.add('on');
+      const k = t.dataset.ptab;
+      $('#penList').classList.toggle('hidden', k !== 'pens');
+      $('#sizeList').classList.toggle('hidden', k !== 'pens');
+      $('#sizeRange').classList.toggle('hidden', k !== 'pens');
+      $('#colorGrid').classList.toggle('hidden', k !== 'colors');
+      $('#customColor').classList.toggle('hidden', k !== 'colors');
+      $('#shapeList').classList.toggle('hidden', k !== 'shapes');
+    });
+    $$('.tab').forEach(t => t.onclick = () => {
+      $$('.tab').forEach(x => x.classList.remove('on')); t.classList.add('on');
+      const grp = t.dataset.tab;
+      const el = document.querySelector('.group[data-grp="' + grp + '"]');
+      if (el) el.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+    });
+    $('#customColor').oninput = e => { ink.setColor(e.target.value); ink.setTool('pen'); setToolUI('pen'); };
+    const fsBtn = btn => btn && (btn.onclick = async () => {
+      try {
+        if (!document.fullscreenElement) await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
+        else await document.exitFullscreen();
+      } catch (err) { toast('المتصفح مش سامح بملء الشاشة'); }
+    });
+    fsBtn($('#fsLib')); fsBtn($('#fsEd'));
+    document.addEventListener('fullscreenchange', () => {
+      const on = !!document.fullscreenElement;
+      [$('#fsLib'), $('#fsEd')].forEach(b => { if (b) b.classList.toggle('on', on); });
+    });
+    if ($('#delSelBtn')) $('#delSelBtn').onclick = () => { const n = ink.deleteSelected(); if (n) toast('اتحذف ' + n); saveSoon(); };
+
+
     $('#textInput').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); commitText(); } if (e.key === 'Escape') { pendingText = null; $('#textEditor').classList.add('hidden'); } };
     $('#textInput').onblur = commitText;
     $('#pdfInput').onchange = async e => {
@@ -396,7 +462,7 @@
   /* ---------- boot ---------- */
   async function boot() {
     await DB.ready();
-    wire(); buildPalette();
+    wire(); buildPalette(); buildPenList(); buildShapeList();
     $('#gridBtn').classList.add('on');
     await loadLibrary();
     window.__app = { state, ink: () => ink, openDoc, createBlank, importPdfs, exportPNG, exportPDF, exportPNGAll };
