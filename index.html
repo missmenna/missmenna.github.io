@@ -931,6 +931,11 @@ body.is-room .cls-tiles[data-students="0"] .cls-tile--teacher { grid-column: 1 /
 @media (min-width: 600px) {
     .cls-modal .cls-canvas--board { height: min(72vh, 760px); }
 }
+/* alone in the room on a laptop or a tablet on its side: the video keeps its own shape */
+@media (min-width: 900px) {
+    body.is-room .cls-tiles[data-students="0"] { grid-template-rows: auto; align-content: center; }
+    body.is-room .cls-tiles[data-students="0"] .cls-tile--teacher { aspect-ratio: 16 / 9; height: auto; }
+}
 body.is-room .pg { padding: 6px; }
 .cls-tile.is-failed .cls-tile__wait { color: #a8352f; font-weight: 600; }
 .cls-update {
