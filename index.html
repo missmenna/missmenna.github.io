@@ -3329,7 +3329,19 @@ body.is-room .hm-head { display: none; }
         if (!AC) return null;
         if (!recAudio) recAudio = { ctx: new AC(), dest: null };
         if (recAudio.ctx.state === 'suspended') { try { recAudio.ctx.resume(); } catch (e) { /* stays suspended */ } }
-        if (!recAudio.dest) recAudio.dest = recAudio.ctx.createMediaStreamDestination();
+        if (!recAudio.dest) {
+            recAudio.dest = recAudio.ctx.createMediaStreamDestination();
+            /* مصدر ساكت بيخلّي مسار الصوت يبعت عينات على طول — من غيره الريكوردر بيقف ومابيسجلش ولا فريم */
+            try {
+                var keep = recAudio.ctx.createConstantSource ? recAudio.ctx.createConstantSource() : recAudio.ctx.createOscillator();
+                if (keep.offset) keep.offset.value = 0;
+                var keepGain = recAudio.ctx.createGain();
+                keepGain.gain.value = 0;
+                keep.connect(keepGain); keepGain.connect(recAudio.dest);
+                if (keep.start) keep.start();
+                recAudio.keep = keep;
+            } catch (e) { /* مسار الصوت هيشتغل بالمايك لو موجود */ }
+        }
         var add = function (stream) {
             if (!stream) return;
             var a = stream.getAudioTracks();
@@ -3441,11 +3453,73 @@ body.is-room .hm-head { display: none; }
     }
 
     function recFail(err) {
+        if (recWatch) { clearTimeout(recWatch); recWatch = null; }
         stopStage();
         recState = 'error';
         recErrText.textContent = 'التسجيل مش راضي يبدأ على المتصفح ده.';
         recErrTech.textContent = [(err && err.name), (err && err.message)].filter(Boolean).join(' :: ') || 'خطأ مش معروف';
         recView();
+    }
+
+    var recWatch = null;
+    function chunkBytes() { var n = 0; for (var i = 0; i < chunks.length; i++) n += (chunks[i] && chunks[i].size) || 0; return n; }
+
+    function pickRecMime(hasVideo) {
+        var wanted = hasVideo
+            ? ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4;codecs=avc1,mp4a.40.2', 'video/mp4']
+            : ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/mpeg'];
+        for (var i = 0; i < wanted.length; i++) {
+            if (window.MediaRecorder.isTypeSupported && !window.MediaRecorder.isTypeSupported(wanted[i])) continue;
+            return wanted[i];
+        }
+        return '';
+    }
+
+    function attachRecorder(stream, mime, audioRetry) {
+        var opts = mime ? { mimeType: mime } : undefined;
+        try { recorder = new MediaRecorder(stream, opts); } catch (e1) { recorder = null; }
+        if (!recorder) { try { recorder = new MediaRecorder(stream); } catch (e2) { recorder = null; } }
+        if (!recorder) { recFail({ name: 'مفيش تسجيل', message: 'المتصفح رافض يسجل على الجهاز ده' }); return false; }
+        chunks = [];
+        recorder.ondataavailable = function (ev) { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
+        recorder.onerror = function (ev) { recFail(ev && ev.error ? ev.error : { name: 'recorder', message: 'التسجيل وقف' }); };
+        recorder.onstop = function () {
+            if (recWatch) { clearTimeout(recWatch); recWatch = null; }
+            var type = recorder.mimeType || 'video/webm';
+            var total = chunkBytes();
+            stopRecTimer();
+            stopStage();
+            if (!total) {
+                recFail({ name: 'ملف فاضي', message: 'التسجيل طلع فاضي — المتصفح مابعتش ولا فريم. جربي تاني، ولو الكاميرا مقفولة افتحيها.' });
+                return;
+            }
+            var blob = new Blob(chunks, { type: type });
+            if (recUrl) { try { URL.revokeObjectURL(recUrl); } catch (e) { /* old url */ } }
+            recBlob = blob;
+            recUrl = URL.createObjectURL(blob);
+            recFile.src = recUrl;
+            recDownload.href = recUrl;
+            recDownload.setAttribute('download', type.indexOf('mp4') >= 0 ? 'hesa.mp4' : 'hesa.webm');
+            recState = 'done';
+            recPreview.srcObject = null;
+            if (recShare) recShare.hidden = !(navigator.share && navigator.canShare);
+            recView();
+        };
+        try { recorder.start(500); } catch (e3) { recFail(e3); return false; }
+        if (recWatch) clearTimeout(recWatch);
+        /* لو مفيش أي بيانات بعد ٣ ثواني، المسار الصوتي هو اللي قافل التسجيل — نسجل الصورة لوحدها */
+        recWatch = setTimeout(function () {
+            if (recState !== 'recording' || chunkBytes() > 0) return;
+            try { recorder.onstop = null; recorder.onerror = null; recorder.stop(); } catch (e4) { /* already stopped */ }
+            var vOnly = new MediaStream(stream.getVideoTracks());
+            if (!audioRetry && vOnly.getVideoTracks().length) {
+                note('الصوت مش راضي يتسجل — بجرب أسجل الصورة لوحدها.');
+                attachRecorder(vOnly, pickRecMime(true), true);
+            } else {
+                recFail({ name: 'مفيش بيانات', message: 'المتصفح مابيسجلش على الجهاز ده. جربي متصفح تاني (كروم) أو اعملي تحديث للصفحة.' });
+            }
+        }, 3000);
+        return true;
     }
 
     function startRec() {
@@ -3458,6 +3532,7 @@ body.is-room .hm-head { display: none; }
             return;
         }
         try {
+            if (recAudio && recAudio.ctx && recAudio.ctx.state === 'suspended') { try { recAudio.ctx.resume(); } catch (e) { /* stays suspended */ } }
             var stream = buildRecStream();
             if (!stream) {
                 recFail({ name: 'مفيش صوت ولا صورة', message: 'اتأكدي إن الكاميرا أو الميك مفتوحين' });
@@ -3470,41 +3545,7 @@ body.is-room .hm-head { display: none; }
             recPreview.srcObject = stream;
             var played = recPreview.play();
             if (played && played.catch) played.catch(function () {});
-            var wanted = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4;codecs=avc1,mp4a.40.2', 'video/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'];
-            recorder = null;
-            var streamNow = stream;
-            for (var i = 0; i < wanted.length && !recorder; i++) {
-                if (window.MediaRecorder.isTypeSupported && !window.MediaRecorder.isTypeSupported(wanted[i])) continue;
-                try { recorder = new MediaRecorder(streamNow, { mimeType: wanted[i] }); } catch (e1) { recorder = null; }
-            }
-            if (!recorder) { try { recorder = new MediaRecorder(streamNow); } catch (e2) { recorder = null; } }
-            if (!recorder) {
-                var audioOnly = new MediaStream(streamNow.getAudioTracks());
-                if (!audioOnly.getAudioTracks().length) { recFail({ name: 'مفيش تسجيل', message: 'المتصفح رافض يسجل الصورة أو الصوت' }); return; }
-                streamNow = audioOnly;
-                try { recorder = new MediaRecorder(audioOnly); } catch (e3) { recorder = null; }
-                if (!recorder) { recFail({ name: 'مفيش تسجيل', message: 'المتصفح رافض يسجل على الجهاز ده' }); return; }
-            }
-            chunks = [];
-            recorder.ondataavailable = function (ev) { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
-            recorder.onerror = function (ev) { recFail(ev && ev.error ? ev.error : { name: 'recorder', message: 'التسجيل وقف' }); };
-            recorder.onstop = function () {
-                var type = recorder.mimeType || 'video/webm';
-                var blob = new Blob(chunks, { type: type });
-                if (recUrl) { try { URL.revokeObjectURL(recUrl); } catch (e) { /* old url */ } }
-                recBlob = blob;
-                recUrl = URL.createObjectURL(blob);
-                recFile.src = recUrl;
-                recDownload.href = recUrl;
-                recDownload.setAttribute('download', type.indexOf('mp4') >= 0 ? 'hesa.mp4' : 'hesa.webm');
-                recState = 'done';
-                stopRecTimer();
-                stopStage();
-                recPreview.srcObject = null;
-                if (recShare) recShare.hidden = !(navigator.share && navigator.canShare);
-                recView();
-            };
-            recorder.start(1000);
+            if (!attachRecorder(stream, pickRecMime(hasVid), false)) return;
             recSec = 0; recClock.textContent = 'بيتسجل 00:00';
             stopRecTimer();
             recTimer = setInterval(function () { recSec++; recClock.textContent = 'بيتسجل ' + mmss(recSec); }, 1000);
