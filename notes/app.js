@@ -2,12 +2,12 @@
 (() => {
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
-  const PALETTE = ['#1b1b1f', '#1b2a6b', '#1565d8', '#d92b3a', '#1f9d55', '#7c3aed', '#e8590c', '#c2255c', '#0b7285', '#8a5a2b'];
+  const PALETTE = ['#1b1b1f', '#d92b3a', '#1565d8', '#1f9d55', '#f2c200', '#7c3aed', '#e8590c', '#e64980', '#0b7285', '#8a5a2b', '#495057', '#ffffff'];
   const HL = ['#ffe14d', '#a8f0a0', '#ffb3c7', '#a5d8ff', '#e9d5ff', '#ffd8a8'];
   const SIZES = [1.5, 2.5, 3.5, 5, 8, 12];
 
   const state = {
-    sections: [], docs: [], doc: null, pageIdx: 0, nameOn: false,
+    sections: [], docs: [], doc: null, pageIdx: 0, nameOn: false, curSection: null,
     undo: [], redo: [], filter: ''
   };
   let ink = null, saveTimer = 0, pendingText = null;
@@ -31,49 +31,55 @@
   }
 
   function renderLibrary() {
-    const wrap = $('#sectionsWrap'); wrap.innerHTML = '';
+    if (!state.curSection || !state.sections.some(s => s.id === state.curSection)) {
+      state.curSection = (state.sections[0] || {}).id;
+    }
+    const sec = state.sections.find(s => s.id === state.curSection) || state.sections[0];
+    $('#curSectionName').textContent = sec ? sec.name : '';
+    const list = $('#sectionList'); list.innerHTML = '';
+    state.sections.forEach(s => {
+      const n = state.docs.filter(d => d.sectionId === s.id).length;
+      const row = document.createElement('div');
+      row.className = 'secrow' + (sec && s.id === sec.id ? ' on' : '');
+      row.innerHTML = `<span class="nm">${esc(s.name)}</span><span class="cnt">${n}</span>` +
+        `<button class="del" title="تسمية">✎</button><button class="del" title="حذف">✕</button>`;
+      row.onclick = e => { if (e.target.tagName === 'BUTTON') return; state.curSection = s.id; renderLibrary(); };
+      const btns = row.querySelectorAll('.del');
+      btns[0].onclick = async () => {
+        const n2 = prompt('اسم القسم', s.name); if (n2 === null) return;
+        s.name = n2.trim() || s.name; await DB.putSection(s); await loadLibrary();
+      };
+      btns[1].onclick = async () => {
+        if (!confirm('تحذفي القسم ' + s.name + ' وكل ملفاته؟')) return;
+        for (const d of state.docs.filter(d => d.sectionId === s.id)) await DB.delDoc(d.id);
+        await DB.delSection(s.id); await loadLibrary();
+      };
+      list.appendChild(row);
+    });
+
+    const wrap = $('#docList'); wrap.innerHTML = '';
     const q = state.filter.trim().toLowerCase();
-    state.sections.forEach(sec => {
-      const docs = state.docs.filter(d => d.sectionId === sec.id && (!q || (d.title || '').toLowerCase().includes(q)));
-      const el = document.createElement('div'); el.className = 'sec';
-      el.innerHTML = `<div class="sechead"><h2>${esc(sec.name)}</h2><span class="cnt">${docs.length} ملف</span>
-        <button class="mini" data-act="rename">تسمية</button>
-        <button class="mini danger" data-act="delsec">حذف</button></div>
-        <div class="docs"></div>
-        <div class="secfoot"><button class="mini" data-act="blank">+ ورقة بيضا</button><button class="mini" data-act="pdf">+ PDF</button></div>`;
-      const docsEl = el.querySelector('.docs');
-      if (!docs.length) docsEl.innerHTML = '<p class="empty">مفيش ملفات هنا لسه.</p>';
-      docs.forEach(d => {
-        const row = document.createElement('div'); row.className = 'docrow';
-        row.innerHTML = `<div class="t"><b>${esc(d.title || 'بدون اسم')}</b><small>${d.pageCount} صفحة · ${fmtDate(d.updatedAt)}</small></div>
-          <div class="acts"><button class="mini" data-act="open">فتح</button><button class="mini" data-act="renamedoc">✎</button>
-          <button class="mini danger" data-act="deldoc">حذف</button></div>`;
-        row.querySelector('[data-act="open"]').onclick = () => openDoc(d.id);
-        row.querySelector('[data-act="renamedoc"]').onclick = async () => {
-          const n = prompt('اسم الملف', d.title || ''); if (n === null) return;
-          const full = await DB.getDoc(d.id); full.title = n.trim() || full.title; full.updatedAt = Date.now();
-          await DB.putDoc(full); await loadLibrary();
-        };
-        row.querySelector('[data-act="deldoc"]').onclick = async () => {
-          if (!confirm('تحذفي ' + (d.title || 'الملف') + '؟')) return;
-          await DB.delDoc(d.id); await loadLibrary();
-        };
-        docsEl.appendChild(row);
-      });
-      el.querySelector('[data-act="rename"]').onclick = async () => {
-        const n = prompt('اسم القسم', sec.name); if (n === null) return;
-        sec.name = n.trim() || sec.name; await DB.putSection(sec); await loadLibrary();
+    const docs = state.docs.filter(d => d.sectionId === (sec && sec.id) && (!q || (d.title || '').toLowerCase().includes(q)));
+    if (!docs.length) { wrap.innerHTML = '<p class="empty">مفيش ملفات هنا لسه — اضغطي "+ ورقة" أو "PDF +".</p>'; return; }
+    docs.forEach(d => {
+      const row = document.createElement('div'); row.className = 'docrow';
+      row.innerHTML = `<div class="nm">${esc(d.title || 'بدون اسم')}</div>
+        <div class="meta">${d.pageCount} صفحة · ${fmtDate(d.updatedAt)}</div>
+        <div class="acts"><button class="iconbtn" data-act="ren">✎</button><button class="iconbtn" data-act="del">✕</button></div>`;
+      row.onclick = e => { if (e.target.dataset.act) return; openDoc(d.id); };
+      row.querySelector('[data-act="ren"]').onclick = async () => {
+        const n = prompt('اسم الملف', d.title || ''); if (n === null) return;
+        const full = await DB.getDoc(d.id); full.title = n.trim() || full.title; full.updatedAt = Date.now();
+        await DB.putDoc(full); await loadLibrary();
       };
-      el.querySelector('[data-act="delsec"]').onclick = async () => {
-        if (!confirm('تحذفي القسم ' + sec.name + ' وكل ملفاته؟')) return;
-        for (const d of state.docs.filter(d => d.sectionId === sec.id)) await DB.delDoc(d.id);
-        await DB.delSection(sec.id); await loadLibrary();
+      row.querySelector('[data-act="del"]').onclick = async () => {
+        if (!confirm('تحذفي ' + (d.title || 'الملف') + '؟')) return;
+        await DB.delDoc(d.id); await loadLibrary();
       };
-      el.querySelector('[data-act="blank"]').onclick = () => createBlank(sec.id);
-      el.querySelector('[data-act="pdf"]').onclick = () => { state.importSection = sec.id; $('#pdfInput').click(); };
-      wrap.appendChild(el);
+      wrap.appendChild(row);
     });
   }
+
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   /* ---------- docs & pages ---------- */
@@ -208,6 +214,15 @@
 
   /* ---------- tools UI ---------- */
   function buildPalette() {
+    const tb = $('#tbColors'); if (tb) {
+      tb.innerHTML = '';
+      PALETTE.forEach((c, i) => {
+        const d = document.createElement('button');
+        d.className = 'tbdot' + (i === 0 ? ' on' : ''); d.style.background = c; d.title = c;
+        d.onclick = () => { ink.setColor(c); ink.setTool('pen'); setToolUI('pen'); markSwatch(null, c); };
+        tb.appendChild(d);
+      });
+    }
     const sw = $('#swatches'); sw.innerHTML = '';
     PALETTE.forEach((c, i) => {
       const b = document.createElement('button'); b.className = 'sw' + (i === 0 ? ' on' : '');
@@ -224,11 +239,17 @@
     });
     $('#sizeRange').oninput = e => { ink.setSize(parseFloat(e.target.value)); $$('.sz').forEach(x => x.classList.remove('on')); };
   }
-  const markSwatch = b => { $$('.sw').forEach(x => x.classList.remove('on')); b.classList.add('on'); };
+  const markSwatch = (b, color) => {
+    $$('.sw').forEach(x => x.classList.remove('on'));
+    if (b) b.classList.add('on');
+    else $$('.sw').forEach(x => { if (x.dataset.color === color) x.classList.add('on'); });
+    $$('.tbdot').forEach(x => x.classList.toggle('on', x.style.background && color && x.title === color));
+  };
   const markSize = b => { $$('.sz').forEach(x => x.classList.remove('on')); b.classList.add('on'); };
   function setToolUI(tool) {
     $$('.tool').forEach(b => b.classList.toggle('on', b.dataset.tool === tool));
-    $('#penPanel').classList.toggle('hidden', !(tool === 'pen' || tool === 'hl' || tool === 'eraser' || tool === 'select'));
+    $$('.shapebtn').forEach(b => b.classList.toggle('on', tool === 'shape' && b.dataset.shape === ink.S.shape));
+    $('#penPanel').classList.toggle('hidden', !(tool === 'pen' || tool === 'fine' || tool === 'marker' || tool === 'hl' || tool === 'eraser' || tool === 'select'));
   }
 
   /* ---------- import / export ---------- */
@@ -302,14 +323,25 @@
     $('#searchBox').oninput = e => { state.filter = e.target.value; renderLibrary(); };
     $('#addSectionBtn').onclick = async () => {
       const n = prompt('اسم القسم الجديد', 'ماث'); if (n === null) return;
-      await DB.putSection({ id: DB.uid(), name: n.trim() || 'قسم', order: state.sections.length + 1 });
-      await loadLibrary();
+      const sec = { id: DB.uid(), name: n.trim() || 'قسم', order: state.sections.length + 1 };
+      await DB.putSection(sec); state.curSection = sec.id; await loadLibrary();
     };
-    $('#blankBtn').onclick = () => createBlank(state.sections[0].id);
-    $('#importBtn2').onclick = () => { state.importSection = state.sections[0].id; $('#pdfInput').click(); };
+    $('#blankBtn').onclick = () => createBlank(state.curSection || state.sections[0].id);
+    $('#importBtn2').onclick = () => { state.importSection = state.curSection || state.sections[0].id; $('#pdfInput').click(); };
     $('#backBtn').onclick = async () => { await loadLibrary(); $('#editor').classList.add('hidden'); $('#library').classList.remove('hidden'); };
     $('#undoBtn').onclick = undo; $('#redoBtn').onclick = redo;
     $$('.tool').forEach(b => b.onclick = () => { ink.setTool(b.dataset.tool); setToolUI(b.dataset.tool); });
+    $$('.shapebtn').forEach(b => b.onclick = () => { ink.setShape(b.dataset.shape); ink.setTool('shape'); setToolUI('shape'); });
+    $('#searchBtn').onclick = () => {
+      const q = prompt('دوّري على إيه؟'); if (!q) return;
+      const needle = q.trim();
+      const pages = state.doc.pages;
+      for (let i = 0; i < pages.length; i++) {
+        const hit = (pages[i].strokes || []).some(s => s.tool === 'text' && (s.text || '').includes(needle));
+        if (hit) { gotoPage(i); toast('لقيتها في صفحة ' + (i + 1)); return; }
+      }
+      toast('مفيش نص فيه "' + needle + '"');
+    };
     $('#zoomIn').onclick = () => ink.zoomAt(1.25, innerWidth / 2, innerHeight / 2);
     $('#zoomOut').onclick = () => ink.zoomAt(1 / 1.25, innerWidth / 2, innerHeight / 2);
     $('#fitBtn').onclick = () => ink.fit();
@@ -367,7 +399,6 @@
     wire(); buildPalette();
     $('#gridBtn').classList.add('on');
     await loadLibrary();
-    $('#sectionsWrap').addEventListener('click', () => { });
     window.__app = { state, ink: () => ink, openDoc, createBlank, importPdfs, exportPNG, exportPDF, exportPNGAll };
   }
   boot();

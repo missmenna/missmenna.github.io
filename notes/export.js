@@ -2,11 +2,11 @@
 const Export = (() => {
   const NAME_TEXT = 'ميس منة الله عماد · العماد × الرياضيات';
 
-  function path(g, pts, size, color, hl) {
+  function path(g, pts, size, color, hl, alpha) {
     if (!pts || !pts.length) return;
     g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
     g.strokeStyle = color; g.lineWidth = hl ? Math.max(size * 2.6, 8) : size;
-    g.globalAlpha = hl ? 0.38 : 1; if (hl) g.globalCompositeOperation = 'multiply';
+    g.globalAlpha = hl ? 0.38 : (alpha || 1); if (hl) g.globalCompositeOperation = 'multiply';
     if (pts.length === 1) { g.beginPath(); g.arc(pts[0].x, pts[0].y, g.lineWidth / 2, 0, 7); g.fillStyle = color; g.fill(); }
     else {
       g.beginPath(); g.moveTo(pts[0].x, pts[0].y);
@@ -38,7 +38,7 @@ const Export = (() => {
       }
       g.restore(); return;
     }
-    path(g, s.pts, s.size, s.color, s.tool === 'hl');
+    path(g, s.pts, s.size, s.color, s.tool === 'hl', s.alpha);
   }
 
   function renderPage(page, scale, opts) {

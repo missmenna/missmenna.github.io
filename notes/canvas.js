@@ -55,13 +55,13 @@ function Ink(canvas, hooks) {
     g.stroke();
   }
 
-  function path(g, pts, size, color, hl) {
+  function path(g, pts, size, color, hl, alpha) {
     if (!pts.length) return;
     g.save();
     g.lineJoin = 'round'; g.lineCap = 'round';
     g.strokeStyle = color;
     g.lineWidth = hl ? Math.max(size * 2.6, 8) : size;
-    g.globalAlpha = hl ? 0.38 : 1;
+    g.globalAlpha = hl ? 0.38 : (alpha || 1);
     if (hl) g.globalCompositeOperation = 'multiply';
     if (pts.length === 1) {
       g.beginPath(); g.arc(pts[0].x, pts[0].y, g.lineWidth / 2, 0, 7); g.fillStyle = color; g.fill();
@@ -104,7 +104,7 @@ function Ink(canvas, hooks) {
       }
       g.restore(); return;
     }
-    path(g, s.pts, s.size, s.color, s.tool === 'hl');
+    path(g, s.pts, s.size, s.color, s.tool === 'hl', s.alpha);
   }
 
   function renderScene() {
@@ -112,7 +112,7 @@ function Ink(canvas, hooks) {
     g.setTransform(1, 0, 0, 1, 0, 0);
     g.clearRect(0, 0, scene.width, scene.height);
     g.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
-    g.fillStyle = '#ded4ee';
+    g.fillStyle = '#4b4d50';
     g.fillRect(0, 0, scene.width / S.dpr, scene.height / S.dpr);
     if (!S.page) return;
     g.save();
@@ -199,9 +199,11 @@ function Ink(canvas, hooks) {
   const pos = e => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
   const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
-  const sz = () => Math.max(0.6, S.size / Math.max(0.2, S.scale));
+  const MULT = { pen: 1, fine: 0.42, marker: 2.1, hl: 1, eraser: 1 };
+  const sz = t => Math.max(0.6, (S.size * (MULT[t] || 1)) / Math.max(0.2, S.scale));
   function newStroke(tool, p) {
-    const s = { id: DB.uid(), tool, color: tool === 'hl' ? S.hlColor : S.color, size: sz(), pts: [p] };
+    const s = { id: DB.uid(), tool, color: tool === 'hl' ? S.hlColor : S.color, size: sz(tool), pts: [p] };
+    if (tool === 'marker') s.alpha = 0.45;
     return s;
   }
 
@@ -238,7 +240,7 @@ function Ink(canvas, hooks) {
       return;
     }
     if (S.tool === 'shape') {
-      S.active = { id: DB.uid(), tool: S.shape, color: S.color, size: sz(), x1: pg.x, y1: pg.y, x2: pg.x, y2: pg.y };
+      S.active = { id: DB.uid(), tool: S.shape, color: S.color, size: sz('pen'), x1: pg.x, y1: pg.y, x2: pg.x, y2: pg.y };
       return;
     }
     if (S.tool === 'laser') { S.laser = [pg]; laserTick(); return; }
