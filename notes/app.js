@@ -258,7 +258,7 @@
       PALETTE.forEach((c, i) => {
         const d = document.createElement('button');
         d.className = 'tbdot' + (i === 0 ? ' on' : ''); d.style.background = c; d.title = c;
-        d.onclick = () => { ink.setColor(c); ink.setTool('pen'); setToolUI('pen'); markSwatch(null, c); };
+        d.onclick = () => { ink.setColor(c); markSwatch(null, c); };
         tb.appendChild(d);
       });
     }
@@ -266,7 +266,7 @@
     PALETTE.forEach((c, i) => {
       const b = document.createElement('button'); b.className = 'sw' + (i === 0 ? ' on' : '');
       b.style.background = c; b.dataset.color = c;
-      b.onclick = () => { ink.setColor(c); ink.setTool('pen'); setToolUI('pen'); markSwatch(b); if (ink.S.tool === 'hl') ink.setTool('pen'); };
+      b.onclick = () => { ink.setColor(c); markSwatch(b); };
       sw.appendChild(b);
     });
     const sz = $('#sizes') || $('#sizeList'); sz.innerHTML = '';
@@ -419,7 +419,7 @@
       const el = document.querySelector('.group[data-grp="' + grp + '"]');
       if (el) el.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
     });
-    $('#customColor').oninput = e => { ink.setColor(e.target.value); ink.setTool('pen'); setToolUI('pen'); };
+    $('#customColor').oninput = e => { ink.setColor(e.target.value); };
     const fsBtn = btn => btn && (btn.onclick = async () => {
       try {
         if (!document.fullscreenElement) await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
