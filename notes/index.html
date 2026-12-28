@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#f4eefc">
+<title>ورق — العماد</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%9C%8E%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+
+  <section id="library" class="screen">
+    <header class="libhead">
+      <div class="brand"><span class="logo">✎</span><div><b>ورق</b><small>العماد × الرياضيات</small></div></div>
+      <div class="libacts">
+        <input id="searchBox" placeholder="بحث في الملفات" />
+        <button id="addSectionBtn" class="btn ghost">+ قسم</button>
+      </div>
+    </header>
+    <div class="quickrow">
+      <button id="blankBtn" class="btn primary big">ورقة بيضا مخطططة</button>
+      <button id="importBtn2" class="btn big">استيراد PDF</button>
+    </div>
+    <div id="sectionsWrap"></div>
+  </section>
+
+  <section id="editor" class="screen hidden">
+    <header id="toolbar">
+      <button class="tb" id="backBtn" title="رجوع">‹ رجوع</button>
+      <span class="sep"></span>
+      <button class="tb" id="undoBtn" title="تراجع">↶</button>
+      <button class="tb" id="redoBtn" title="إعادة">↷</button>
+      <span class="sep"></span>
+      <button class="tb tool" data-tool="pen" title="قلم">✒️</button>
+      <button class="tb tool" data-tool="hl" title="هايلايتر">🖍️</button>
+      <button class="tb tool" data-tool="eraser" title="ممحاة">🧽</button>
+      <button class="tb tool" data-tool="select" title="تحديد">⬚</button>
+      <button class="tb tool" data-tool="hand" title="تحريك">✋</button>
+      <button class="tb tool" data-tool="text" title="نص">T</button>
+      <button class="tb tool" data-tool="shape" title="أشكال">▭</button>
+      <button class="tb tool" data-tool="laser" title="مؤشر ليزر">🔴</button>
+      <button class="tb" id="imgBtn" title="إدراج صورة">🖼️</button>
+      <span class="sep"></span>
+      <button class="tb" id="gridBtn" title="شبكة">▦</button>
+      <button class="tb" id="zoomOut" title="تصغير">−</button>
+      <button class="tb" id="zoomIn" title="تكبير">+</button>
+      <button class="tb" id="fitBtn" title="ملء الشاشة">⤢</button>
+      <span class="grow"></span>
+      <button class="tb" id="nameBtn" title="اسم في التصدير">اسم</button>
+      <button class="tb" id="exportBtn" title="تصدير">⬇ تصدير</button>
+      <button class="tb" id="pagesBtn" title="صفحات">☰</button>
+    </header>
+
+    <div id="stage">
+      <canvas id="paper"></canvas>
+      <div id="laserLayer"></div>
+      <div id="textEditor" class="hidden"><input id="textInput" placeholder="اكتبي…" /></div>
+    </div>
+
+    <aside id="penPanel" class="panel">
+      <div class="swatches" id="swatches"></div>
+      <div class="sizes" id="sizes"></div>
+      <input type="range" id="sizeRange" min="1" max="24" step="0.5" />
+      <div class="panelrow">
+        <button class="mini" id="shapeBtn">▭ مستطيل</button>
+        <button class="mini" id="hlColorBtn">هايلايتر</button>
+      </div>
+      <div class="panelrow">
+        <button class="mini" id="delSelBtn" disabled>حذف المحدد</button>
+      </div>
+      <button class="mini x" id="panelClose">×</button>
+    </aside>
+
+    <nav id="pagebar">
+      <button id="prevPage">›</button>
+      <div id="pageList"></div>
+      <button id="nextPage">‹</button>
+      <button id="addPage">+ صفحة</button>
+      <button id="delPage">حذف صفحة</button>
+      <span id="zoomLabel">100%</span>
+    </nav>
+
+    <div id="pagesSheet" class="sheet hidden">
+      <div class="sheethead"><b>الصفحات</b><button class="mini" id="pagesClose">×</button></div>
+      <div id="thumbs" class="thumbs"></div>
+      <div class="sheetfoot">
+        <button class="mini" id="addPage2">+ صفحة بيضا</button>
+        <button class="mini" id="importPdfHere">+ استيراد PDF</button>
+      </div>
+    </div>
+
+    <div id="exportSheet" class="sheet hidden">
+      <div class="sheethead"><b>تصدير</b><button class="mini" id="exportClose">×</button></div>
+      <div class="exportbody">
+        <button class="btn primary" id="expPng">الصفحة دي PNG</button>
+        <button class="btn primary" id="expPdfAll">الملف كله PDF</button>
+        <button class="btn" id="expPngAll">كل الصفحات PNG (ملف لكل صفحة)</button>
+        <label class="chk"><input type="checkbox" id="expName" /> اسم ميس منة في التصدير</label>
+        <p class="hint">من غير أي لوجو أو علامة مائية.</p>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+  </section>
+</div>
+<input type="file" id="pdfInput" accept="application/pdf" multiple hidden>
+<input type="file" id="imgInput" accept="image/*" hidden>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="store.js"></script>
+<script src="canvas.js"></script>
+<script src="export.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
