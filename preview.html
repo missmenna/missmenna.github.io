@@ -920,6 +920,14 @@ body.is-room .cls-tabs { align-items: center; }
 
 body.is-room .pg-head { display: none; }
 body.is-room .cls-tiles[data-students="0"] .cls-tile--teacher { grid-column: 1 / -1; grid-row: 1 / -1; }
+/* on a tablet held upright: her tile on top, the students in a row underneath, nothing stretched */
+@media (max-width: 899px) and (orientation: portrait) {
+    body.is-room .cls-tiles { grid-template-columns: 1fr 1fr; grid-auto-rows: auto; align-content: center; }
+    body.is-room .cls-tile { aspect-ratio: 4 / 3; height: auto; }
+    body.is-room .cls-tile--teacher { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 4 / 3; }
+    body.is-room .cls-tiles[data-students="1"] { grid-template-columns: 1fr 1fr; }
+    body.is-room .cls-tiles[data-students="1"] .cls-tile:not(.cls-tile--teacher) { grid-column: 1 / -1; }
+}
 @media (min-width: 600px) {
     .cls-modal .cls-canvas--board { height: min(72vh, 760px); }
 }
