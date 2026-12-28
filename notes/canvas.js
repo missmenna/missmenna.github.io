@@ -238,6 +238,8 @@ function Ink(canvas, hooks) {
 
   canvas.addEventListener('pointermove', e => {
     const v = S.pointers.get(e.pointerId); if (v) v.p = pos(e);
+    const raw = (S.active && S.active.pts && !S.gesture && !S.selRect && S.tool !== 'laser' && S.tool !== 'eraser')
+      ? (e.getCoalescedEvents ? e.getCoalescedEvents() : []) : [];
     if (S.gesture) {
       const g = S.gesture;
       if (g.pan) { S.tx = g.tx0 + (v.p.x - g.start.x); S.ty = g.ty0 + (v.p.y - g.start.y); }
@@ -267,9 +269,21 @@ function Ink(canvas, hooks) {
     if (S.tool === 'laser' && S.laser) { S.laser.push(pg); return; }
     if (S.active) {
       if (S.active.pts) {
-        const q = lastPt || pg;
-        if (dist(q, pg) * S.scale < 1.2) return;
-        S.active.pts.push(pg); lastPt = pg;
+        if (raw.length > 1) {
+          const r = canvas.getBoundingClientRect();
+          for (const ev of raw) {
+            const q = toPage(ev.clientX - r.left, ev.clientY - r.top, press(ev));
+            const lp = lastPt || q;
+            if (dist(lp, q) * S.scale < 0.7) continue;
+            const sm = { x: lp.x * 0.35 + q.x * 0.65, y: lp.y * 0.35 + q.y * 0.65, p: q.p };
+            S.active.pts.push(sm); lastPt = sm;
+          }
+        } else {
+          const lp = lastPt || pg;
+          if (dist(lp, pg) * S.scale < 0.7) return;
+          const sm = { x: lp.x * 0.45 + pg.x * 0.55, y: lp.y * 0.45 + pg.y * 0.55, p: pg.p };
+          S.active.pts.push(sm); lastPt = sm;
+        }
       } else { S.active.x2 = pg.x; S.active.y2 = pg.y; }
       requestRender(); return;
     }

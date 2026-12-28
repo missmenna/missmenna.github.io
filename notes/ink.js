@@ -3,6 +3,47 @@ const InkRender = (() => {
   const fract = v => { const x = Math.sin(v * 12.9898) * 43758.5453; return x - Math.floor(x); };
   const P = { pen: 1, fine: 0.38, fountain: 1, pencil: 0.8, brush: 1.7, marker: 2.3, hl: 3.2, calligraphy: 1.15 };
 
+  function smooth(pts, k) {
+    if (pts.length < 3) return pts;
+    const out = [pts[0]], n = pts.length;
+    const pr = i => (pts[i].p == null ? 0.5 : pts[i].p);
+    for (let i = 0; i < n - 1; i++) {
+      const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(n - 1, i + 2)];
+      for (let j = 1; j <= k; j++) {
+        const t = j / k, t2 = t * t, t3 = t2 * t;
+        const x = 0.5 * ((2 * p1.x) + (-p0.x + p2.x) * t + (2 * p0.x - 5 * p1.x + 4 * p2.x - p3.x) * t2 + (-p0.x + 3 * p1.x - 3 * p2.x + p3.x) * t3);
+        const y = 0.5 * ((2 * p1.y) + (-p0.y + p2.y) * t + (2 * p0.y - 5 * p1.y + 4 * p2.y - p3.y) * t2 + (-p0.y + 3 * p1.y - 3 * p2.y + p3.y) * t3);
+        out.push({ x, y, p: pr(i) + (pr(i + 1) - pr(i)) * t });
+      }
+    }
+    return out;
+  }
+
+  function strokeQuad(g, pts, width, color, alpha, comp) {
+    if (!pts.length) return;
+    g.save();
+    g.globalAlpha = alpha == null ? 1 : alpha;
+    if (comp) g.globalCompositeOperation = comp;
+    g.strokeStyle = color; g.fillStyle = color;
+    g.lineWidth = width; g.lineCap = 'round'; g.lineJoin = 'round';
+    if (pts.length < 3) {
+      g.beginPath();
+      g.moveTo(pts[0].x, pts[0].y);
+      g.lineTo(pts[pts.length - 1].x + 0.01, pts[pts.length - 1].y + 0.01);
+      g.stroke();
+      g.restore(); return;
+    }
+    g.beginPath();
+    g.moveTo(pts[0].x, pts[0].y);
+    for (let i = 1; i < pts.length - 1; i++) {
+      const mx = (pts[i].x + pts[i + 1].x) / 2, my = (pts[i].y + pts[i + 1].y) / 2;
+      g.quadraticCurveTo(pts[i].x, pts[i].y, mx, my);
+    }
+    g.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y);
+    g.stroke();
+    g.restore();
+  }
+
   function fillVar(g, pts, wAt, color, alpha, comp) {
     g.save();
     g.globalAlpha = alpha == null ? 1 : alpha;
@@ -34,35 +75,38 @@ const InkRender = (() => {
     const pts = s.pts || [];
     const base = s.size || 2;
     const n = pts.length;
-    const pr = i => (pts[i].p == null ? 0.5 : Math.max(0.05, pts[i].p));
-    const t = i => (n < 2 ? 0.5 : i / (n - 1));
-    const taper = (i, k) => { const x = t(i); return Math.min(1, k * x, k * (1 - x)); };
+    if (!n) return;
     const type = s.tool;
+    const sm = smooth(pts, n < 40 ? 6 : 3);
+    const M = sm.length;
+    const pr = i => { const q = sm[i] || sm[M - 1]; return q && q.p != null ? Math.max(0.05, q.p) : 0.5; };
+    const t = i => (M < 2 ? 0.5 : i / (M - 1));
+    const taper = (i, k) => { const x = t(i); return Math.min(1, k * x, k * (1 - x)); };
 
-    if (type === 'marker') return fillVar(g, pts, () => base * P.marker, s.color, 0.5);
-    if (type === 'hl') return fillVar(g, pts, () => base * P.hl, s.color, 0.33, 'multiply');
-    if (type === 'fine') return fillVar(g, pts, () => Math.max(0.5, base * P.fine), s.color, 1);
-    if (type === 'pen') return fillVar(g, pts, i => base * (0.85 + 0.3 * pr(i)), s.color, 1);
-    if (type === 'fountain') return fillVar(g, pts, (i) => base * (0.22 + 1.5 * pr(i)) * (0.45 + 0.55 * Math.min(1, 5 * taper(i, 5) + 0.35)), s.color, 1);
-    if (type === 'brush') return fillVar(g, pts, (i) => base * (0.15 + 2.1 * pr(i)) * Math.min(1, 6 * taper(i, 4) + 0.12), s.color, 0.97);
-    if (type === 'calligraphy') return fillVar(g, pts, (i, dx, dy) => base * 1.25 * Math.max(0.1, Math.abs(Math.sin(Math.atan2(dy, dx) - Math.PI / 4))), s.color, 1);
+    if (type === 'marker') return strokeQuad(g, sm, base * P.marker, s.color, 0.5);
+    if (type === 'hl') return strokeQuad(g, sm, base * P.hl, s.color, 0.33, 'multiply');
+    if (type === 'fine') return strokeQuad(g, sm, Math.max(0.5, base * P.fine), s.color, 1);
+    if (type === 'pen') return strokeQuad(g, sm, base * 1.05, s.color, 1);
+    if (type === 'fountain') return fillVar(g, sm, i => base * (0.22 + 1.5 * pr(i)) * (0.45 + 0.55 * Math.min(1, 5 * taper(i, 5) + 0.35)), s.color, 1);
+    if (type === 'brush') return fillVar(g, sm, i => base * (0.15 + 2.1 * pr(i)) * Math.min(1, 6 * taper(i, 4) + 0.12), s.color, 0.97);
+    if (type === 'calligraphy') return fillVar(g, sm, (i, dx, dy) => base * 1.25 * Math.max(0.1, Math.abs(Math.sin(Math.atan2(dy, dx) - Math.PI / 4))), s.color, 1);
     if (type === 'pencil') {
-      fillVar(g, pts, i => base * P.pencil * (0.7 + 0.5 * pr(i)), s.color, 0.55);
+      fillVar(g, sm, i => base * P.pencil * (0.7 + 0.5 * pr(i)), s.color, 0.55);
       g.save(); g.fillStyle = s.color;
-      for (let i = 0; i < n; i++) {
+      for (let i = 0; i < M; i += 1) {
         const w = base * P.pencil * (0.7 + 0.5 * pr(i));
-        for (let k = 0; k < 3; k++) {
+        for (let k = 0; k < 2; k++) {
           const r1 = fract(i * 3 + k), r2 = fract(i * 7 + k * 13);
-          g.globalAlpha = 0.10 + 0.12 * r1;
+          g.globalAlpha = 0.08 + 0.10 * r1;
           g.beginPath();
-          g.arc(pts[i].x + (r1 - .5) * w, pts[i].y + (r2 - .5) * w, Math.max(0.25, w * 0.14), 0, 7);
+          g.arc(sm[i].x + (r1 - .5) * w, sm[i].y + (r2 - .5) * w, Math.max(0.25, w * 0.13), 0, 7);
           g.fill();
         }
       }
       g.restore();
       return;
     }
-    fillVar(g, pts, i => base * (0.85 + 0.3 * pr(i)), s.color, 1);
+    fillVar(g, sm, i => base * (0.85 + 0.3 * pr(i)), s.color, 1);
   }
 
   function shape(g, s) {
