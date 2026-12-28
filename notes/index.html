@@ -1,29 +1,75 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#f7f7f7">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f6fa">
 <title>ورق</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cpath d='M8 24h16M10 18l8-8 3 3-8 8z' stroke='%23333' fill='none'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b5bd6'/%3E%3Cpath d='M9 23h14M11 18l7-7 3 3-7 7z' stroke='%23fff' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<div id="app">
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+  <symbol id="i-pages" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 10v10"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 16V4M8 8l4-4 4 4M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7L4 12l5 5"/><path d="M4 12h9a5 5 0 015 5v1"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 7l5 5-5 5"/><path d="M20 12h-9a5 5 0 00-5 5v1"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 10-10a2.1 2.1 0 00-3-3L5 16z"/><path d="M14.5 6.5l3 3"/></symbol>
+  <symbol id="i-fine" viewBox="0 0 24 24"><path d="M6 18L18 6"/><circle cx="19" cy="5" r="1.4"/></symbol>
+  <symbol id="i-fountain" viewBox="0 0 24 24"><path d="M5 19l5-1 8-8a2 2 0 00-3-3l-8 8z"/><path d="M15 6l3 3M5 19l2 1"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l3-.6L19 7.4a1.8 1.8 0 00-2.4-2.4L4.6 17z"/><path d="M15 6l3 3M4 20l.6-3"/></symbol>
+  <symbol id="i-brush" viewBox="0 0 24 24"><path d="M6 15c0 2-1 3-2 4 3 1 6 0 7-2s0-4-2-4-3 0-3 2z"/><path d="M11 12l8-8 2 2-8 8"/></symbol>
+  <symbol id="i-marker" viewBox="0 0 24 24"><rect x="7" y="3" width="7" height="9" rx="1.6"/><path d="M10.5 12v5l2 4 2-4v-5"/></symbol>
+  <symbol id="i-hl" viewBox="0 0 24 24"><path d="M4 17l4 1 9-9a1.8 1.8 0 00-2.6-2.6l-9 9z"/><path d="M4 21h9" stroke-width="3.4"/></symbol>
+  <symbol id="i-calligraphy" viewBox="0 0 24 24"><path d="M6 18c4 0 6-3 6-6S15 6 19 6"/><path d="M6 18l-2 2"/></symbol>
+  <symbol id="i-eraser" viewBox="0 0 24 24"><path d="M8 20h11"/><path d="M16 4l4 4-8 8H8l-3-3z"/></symbol>
+  <symbol id="i-select" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 011-1h3M20 8V5a1 1 0 00-1-1h-3M4 16v3a1 1 0 001 1h3M20 16v3a1 1 0 01-1 1h-3"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 16l-5-5-6 6"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6h14M12 6v13M9 19h6"/></symbol>
+  <symbol id="i-line" viewBox="0 0 24 24"><path d="M5 19L19 5"/></symbol>
+  <symbol id="i-rect" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1.5"/></symbol>
+  <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 20L20 4M20 4h-7M20 4v7"/></symbol>
+  <symbol id="i-triangle" viewBox="0 0 24 24"><path d="M12 4l8 15H4z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.8l6.1-.7z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></symbol>
+  <symbol id="i-laser" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2"/></symbol>
+  <symbol id="i-ruler" viewBox="0 0 24 24"><rect x="2.5" y="8.5" width="19" height="7" rx="1.5" transform="rotate(-8 12 12)"/><path d="M7 9.5v3M11 9v4M15 8.5v3M19 8v4"/></symbol>
+  <symbol id="i-dropper" viewBox="0 0 24 24"><path d="M4 20l1-4 9-9 3 3-9 9z"/><path d="M15 4l2-2 3 3-2 2z"/></symbol>
+  <symbol id="i-zoom-in" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></symbol>
+  <symbol id="i-zoom-out" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M8 11h6"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l4-1 10-10-3-3L5 16z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></symbol>
+</svg>
 
+<div id="app">
   <section id="library" class="screen">
     <aside id="sidebar">
       <div class="sidehead">الأقسام</div>
-      <button id="addSectionBtn" class="sideadd" title="قسم جديد">+ قسم</button>
+      <button id="addSectionBtn" class="sideadd"><svg class="ic"><use href="#i-plus"/></svg> قسم</button>
       <div id="sectionList"></div>
+      <button id="themeBtnLib" class="themeBtn" title="لايت / دارك"><svg class="ic"><use href="#i-moon"/></svg></button>
     </aside>
     <main id="fileArea">
       <div class="filehead">
         <h2 id="curSectionName">عام</h2>
-        <input id="searchBox" placeholder="بحث" />
-        <button id="importBtn2" class="tbtn">PDF +</button>
-        <button id="blankBtn" class="tbtn primary">+ ورقة</button>
-        <button id="fsLib" class="tbtn icon" title="ملء الشاشة">⛶</button>
+        <div class="headspacer"></div>
+        <div class="searchwrap"><svg class="ic"><use href="#i-search"/></svg><input id="searchBox" placeholder="بحث" /></div>
+        <button id="importBtn2" class="tbtn"><svg class="ic"><use href="#i-plus"/></svg> PDF</button>
+        <button id="blankBtn" class="tbtn primary"><svg class="ic"><use href="#i-plus"/></svg> ورقة</button>
+        <button id="fsLib" class="tbtn icon" title="ملء الشاشة"><svg class="ic"><use href="#i-full"/></svg></button>
       </div>
       <div id="docList"></div>
     </main>
@@ -37,47 +83,51 @@
       </div>
       <span class="sep"></span>
       <span class="group" data-grp="file">
-        <button class="tb" id="backBtn" title="رجوع">‹</button>
-        <button class="tb" id="pagesBtn" title="صفحات">☰</button>
-        <button class="tb" id="searchBtn" title="بحث">⌕</button>
-        <button class="tb" id="exportBtn" title="مشاركة / تصدير">⤴</button>
-        <button class="tb" id="undoBtn" title="تراجع">↶</button>
-        <button class="tb" id="redoBtn" title="إعادة">↷</button>
+        <button class="tb" id="backBtn" title="رجوع"><svg class="ic"><use href="#i-back"/></svg></button>
+        <button class="tb" id="pagesBtn" title="صفحات"><svg class="ic"><use href="#i-pages"/></svg></button>
+        <button class="tb" id="searchBtn" title="بحث"><svg class="ic"><use href="#i-search"/></svg></button>
+        <button class="tb" id="exportBtn" title="مشاركة / تصدير"><svg class="ic"><use href="#i-share"/></svg></button>
+        <button class="tb" id="undoBtn" title="تراجع"><svg class="ic"><use href="#i-undo"/></svg></button>
+        <button class="tb" id="redoBtn" title="إعادة"><svg class="ic"><use href="#i-redo"/></svg></button>
       </span>
       <span class="sep"></span>
       <span class="group" data-grp="tools">
-        <button class="tb tool" data-tool="pen" title="قلم">✎</button>
-        <button class="tb tool" data-tool="fine" title="قلم رفيع">﹒</button>
-        <button class="tb tool" data-tool="fountain" title="قلم حبر">✒</button>
-        <button class="tb tool" data-tool="pencil" title="رصاص">✎̸</button>
-        <button class="tb tool" data-tool="brush" title="فرشاة">🖌</button>
-        <button class="tb tool" data-tool="marker" title="ماركر">▮</button>
-        <button class="tb tool" data-tool="hl" title="هايلايتر">▤</button>
-        <button class="tb tool" data-tool="calligraphy" title="كاليجرافي">𝔸</button>
+        <button class="tb tool" data-tool="pen" title="قلم"><svg class="ic"><use href="#i-pen"/></svg></button>
+        <button class="tb tool" data-tool="fine" title="قلم رفيع"><svg class="ic"><use href="#i-fine"/></svg></button>
+        <button class="tb tool" data-tool="fountain" title="قلم حبر"><svg class="ic"><use href="#i-fountain"/></svg></button>
+        <button class="tb tool" data-tool="pencil" title="رصاص"><svg class="ic"><use href="#i-pencil"/></svg></button>
+        <button class="tb tool" data-tool="brush" title="فرشاة"><svg class="ic"><use href="#i-brush"/></svg></button>
+        <button class="tb tool" data-tool="marker" title="ماركر"><svg class="ic"><use href="#i-marker"/></svg></button>
+        <button class="tb tool" data-tool="hl" title="هايلايتر"><svg class="ic"><use href="#i-hl"/></svg></button>
+        <button class="tb tool" data-tool="calligraphy" title="كاليجرافي"><svg class="ic"><use href="#i-calligraphy"/></svg></button>
         <span class="sep"></span>
-        <button class="tb tool" data-tool="eraser" title="ممحاة">⌫</button>
-        <button class="tb tool" data-tool="select" title="تحديد">⬚</button>
-        <button class="tb" id="imgBtn" title="صورة">🖼</button>
-        <button class="tb tool" data-tool="text" title="نص">T</button>
+        <button class="tb tool" data-tool="eraser" title="ممحاة"><svg class="ic"><use href="#i-eraser"/></svg></button>
+        <button class="tb tool" data-tool="select" title="تحديد"><svg class="ic"><use href="#i-select"/></svg></button>
+        <button class="tb" id="imgBtn" title="صورة"><svg class="ic"><use href="#i-image"/></svg></button>
+        <button class="tb tool" data-tool="text" title="نص"><svg class="ic"><use href="#i-text"/></svg></button>
         <span class="sep"></span>
-        <button class="tb shapebtn" data-shape="line" title="خط">／</button>
-        <button class="tb shapebtn" data-shape="rect" title="مستطيل">▭</button>
-        <button class="tb shapebtn" data-shape="ellipse" title="دايرة">◯</button>
-        <button class="tb shapebtn" data-shape="arrow" title="سهم">➔</button>
-        <button class="tb shapebtn" data-shape="triangle" title="مثلث">△</button>
-        <button class="tb shapebtn" data-shape="star" title="نجمة">☆</button>
+        <button class="tb shapebtn" data-shape="line" title="خط"><svg class="ic"><use href="#i-line"/></svg></button>
+        <button class="tb shapebtn" data-shape="rect" title="مستطيل"><svg class="ic"><use href="#i-rect"/></svg></button>
+        <button class="tb shapebtn" data-shape="ellipse" title="دايرة"><svg class="ic"><use href="#i-circle"/></svg></button>
+        <button class="tb shapebtn" data-shape="arrow" title="سهم"><svg class="ic"><use href="#i-arrow"/></svg></button>
+        <button class="tb shapebtn" data-shape="triangle" title="مثلث"><svg class="ic"><use href="#i-triangle"/></svg></button>
+        <button class="tb shapebtn" data-shape="star" title="نجمة"><svg class="ic"><use href="#i-star"/></svg></button>
+        <span class="sep"></span>
+        <button class="tb tool" data-tool="ruler" title="مسطرة"><svg class="ic"><use href="#i-ruler"/></svg></button>
+        <button class="tb tool" data-tool="dropper" title="عدسة لون"><svg class="ic"><use href="#i-dropper"/></svg></button>
+        <button class="tb tool" data-tool="laser" title="ليزر"><svg class="ic"><use href="#i-laser"/></svg></button>
       </span>
       <span class="sep"></span>
       <div id="tbColors"></div>
       <span class="grow"></span>
-      <button class="tb" id="gridBtn" title="شبكة">▦</button>
-      <button class="tb tool" data-tool="laser" title="ليزر">◉</button>
+      <button class="tb" id="gridBtn" title="شبكة"><svg class="ic"><use href="#i-grid"/></svg></button>
       <span class="sep"></span>
-      <button class="tb" id="zoomOut" title="تصغير">−</button>
+      <button class="tb" id="zoomOut" title="تصغير"><svg class="ic"><use href="#i-zoom-out"/></svg></button>
       <span id="zoomLabel">100%</span>
-      <button class="tb" id="zoomIn" title="تكبير">+</button>
-      <button class="tb" id="fitBtn" title="ملء الصفحة">⤢</button>
-      <button class="tb" id="fsEd" title="ملء الشاشة">⛶</button>
+      <button class="tb" id="zoomIn" title="تكبير"><svg class="ic"><use href="#i-zoom-in"/></svg></button>
+      <button class="tb" id="fitBtn" title="ملء الصفحة"><svg class="ic"><use href="#i-fit"/></svg></button>
+      <button class="tb" id="fsEd" title="ملء الشاشة"><svg class="ic"><use href="#i-full"/></svg></button>
+      <button class="tb" id="themeBtn" title="لايت / دارك"><svg class="ic"><use href="#i-moon"/></svg></button>
       <button class="tb" id="nameBtn" title="اسم في التصدير">اسم</button>
     </header>
 
@@ -93,32 +143,33 @@
         <button class="ptab" data-ptab="shapes">شكل</button>
       </div>
       <div class="pbody">
-        <div id="penList" class="pgrid"></div>
+        <div id="penList" class="plist"></div>
         <div id="sizeList" class="sizes"></div>
         <input type="range" id="sizeRange" min="1" max="24" step="0.5" />
         <div id="colorGrid" class="swatches hidden"></div>
         <input type="color" id="customColor" value="#d92b3a" />
-        <div id="shapeList" class="pgrid hidden"></div>
+        <div id="shapeList" class="plist hidden"></div>
       </div>
     </aside>
 
     <nav id="pagebar">
-      <button id="prevPage">‹</button>
+      <button id="prevPage"><svg class="ic"><use href="#i-back"/></svg></button>
       <div id="pageList"></div>
-      <button id="nextPage">›</button>
+      <button id="nextPage" class="flip"><svg class="ic"><use href="#i-back"/></svg></button>
       <span class="pbsep"></span>
-      <button id="addPage">+</button>
-      <button id="delPage">✕</button>
+      <button id="addPage"><svg class="ic"><use href="#i-plus"/></svg></button>
+      <button id="delPage"><svg class="ic"><use href="#i-trash"/></svg></button>
     </nav>
 
     <div id="pagesSheet" class="sheet hidden">
-      <div class="sheethead"><button class="mini" id="pagesClose">‹ رجوع</button><b>الصفحات</b>
-        <span><button class="mini" id="addPage2">+ صفحة</button> <button class="mini" id="importPdfHere">+ PDF</button></span></div>
+      <div class="sheethead"><button class="mini" id="pagesClose"><svg class="ic"><use href="#i-back"/></svg> رجوع</button><b>الصفحات</b>
+        <span><button class="mini" id="addPage2"><svg class="ic"><use href="#i-plus"/></svg> صفحة</button>
+        <button class="mini" id="importPdfHere"><svg class="ic"><use href="#i-plus"/></svg> PDF</button></span></div>
       <div id="thumbs" class="thumbs"></div>
     </div>
 
     <div id="exportSheet" class="sheet hidden">
-      <div class="sheethead"><button class="mini" id="exportClose">‹ رجوع</button><b>مشاركة / تصدير</b><span></span></div>
+      <div class="sheethead"><button class="mini" id="exportClose"><svg class="ic"><use href="#i-back"/></svg> رجوع</button><b>مشاركة / تصدير</b><span></span></div>
       <div class="exportbody">
         <button class="tbtn primary" id="expPng">الصفحة دي PNG</button>
         <button class="tbtn primary" id="expPdfAll">الملف كله PDF</button>
@@ -133,11 +184,11 @@
 </div>
 <input type="file" id="pdfInput" accept="application/pdf" multiple hidden>
 <input type="file" id="imgInput" accept="image/*" hidden>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="store.js"></script>
-<script src="ink.js"></script>
-<script src="canvas.js"></script>
-<script src="export.js"></script>
-<script src="app.js"></script>
+<script src="vendor/pdf.min.js" defer></script>
+<script src="store.js" defer></script>
+<script src="ink.js" defer></script>
+<script src="canvas.js" defer></script>
+<script src="export.js" defer></script>
+<script src="app.js" defer></script>
 </body>
 </html>

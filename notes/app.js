@@ -6,20 +6,23 @@
     '#8bc34a', '#1f9d55', '#0b7285', '#1565d8', '#3b5bdb', '#7048e8', '#7c3aed', '#e64980',
     '#c2255c', '#8a5a2b', '#5d4037', '#00bcd4', '#ffffff', '#f8e1e7', '#e3f2fd', '#e8f5e9'];
   const PENS = [
-    { id: 'pen', label: 'قلم', icon: '✎' },
-    { id: 'fine', label: 'رفيع', icon: '﹒' },
-    { id: 'fountain', label: 'حبر', icon: '✒' },
-    { id: 'pencil', label: 'رصاص', icon: '✎̸' },
-    { id: 'brush', label: 'فرشاة', icon: '🖌' },
-    { id: 'marker', label: 'ماركر', icon: '▮' },
-    { id: 'hl', label: 'هايلايتر', icon: '▤' },
-    { id: 'calligraphy', label: 'كاليجرافي', icon: '𝔸' }
+    { id: 'pen', label: 'قلم', icon: 'pen' },
+    { id: 'fine', label: 'رفيع', icon: 'fine' },
+    { id: 'fountain', label: 'حبر', icon: 'fountain' },
+    { id: 'pencil', label: 'رصاص', icon: 'pencil' },
+    { id: 'brush', label: 'فرشاة', icon: 'brush' },
+    { id: 'marker', label: 'ماركر', icon: 'marker' },
+    { id: 'hl', label: 'هايلايتر', icon: 'hl' },
+    { id: 'calligraphy', label: 'كاليجرافي', icon: 'calligraphy' },
+    { id: 'ruler', label: 'مسطرة', icon: 'ruler' },
+    { id: 'dropper', label: 'عدسة لون', icon: 'dropper' }
   ];
   const SHAPES = [
-    { id: 'line', label: 'خط', icon: '／' }, { id: 'rect', label: 'مستطيل', icon: '▭' },
-    { id: 'ellipse', label: 'دايرة', icon: '◯' }, { id: 'arrow', label: 'سهم', icon: '➔' },
-    { id: 'triangle', label: 'مثلث', icon: '△' }, { id: 'star', label: 'نجمة', icon: '☆' }
+    { id: 'line', label: 'خط', icon: 'line' }, { id: 'rect', label: 'مستطيل', icon: 'rect' },
+    { id: 'ellipse', label: 'دايرة', icon: 'circle' }, { id: 'arrow', label: 'سهم', icon: 'arrow' },
+    { id: 'triangle', label: 'مثلث', icon: 'triangle' }, { id: 'star', label: 'نجمة', icon: 'star' }
   ];
+  const svg = id => '<svg class="ic"><use href="#i-' + id + '"/></svg>';
   const HL = ['#ffe14d', '#a8f0a0', '#ffb3c7', '#a5d8ff', '#e9d5ff', '#ffd8a8'];
   const SIZES = [1.5, 2.5, 3.5, 5, 8, 12];
 
@@ -201,6 +204,10 @@
         pushHistory(page.strokes.concat(gone));
       },
       onSelect(sel) { const d = $('#delSelBtn'); if (d) d.disabled = !sel.length; },
+      onPick(hex) {
+        if (hex) { ink.setColor(hex); markSwatch(null, hex); toast('اللون ' + hex); }
+        ink.setTool('pen'); setToolUI('pen');
+      },
       onTextPlace(p) { placeText(p); },
       onView(scale) { $('#zoomLabel').textContent = Math.round(scale * 100) + '%'; }
     });
@@ -236,7 +243,7 @@
     PENS.forEach(p => {
       const b = document.createElement('button');
       b.className = 'pbtn' + (p.id === 'pen' ? ' on' : ''); b.dataset.pen = p.id; b.title = p.label;
-      b.textContent = p.icon;
+      b.innerHTML = svg(p.icon) + '<span>' + p.label + '</span>';
       b.onclick = () => { ink.setTool(p.id); setToolUI(p.id); };
       wrap.appendChild(b);
     });
@@ -246,7 +253,8 @@
     wrap.innerHTML = '';
     SHAPES.forEach(s => {
       const b = document.createElement('button');
-      b.className = 'pbtn'; b.dataset.shape = s.id; b.title = s.label; b.textContent = s.icon;
+      b.className = 'pbtn'; b.dataset.shape = s.id; b.title = s.label;
+      b.innerHTML = svg(s.icon) + '<span>' + s.label + '</span>';
       b.onclick = () => { ink.setShape(s.id); ink.setTool('shape'); setToolUI('shape'); };
       wrap.appendChild(b);
     });
@@ -420,6 +428,8 @@
       if (el) el.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
     });
     $('#customColor').oninput = e => { ink.setColor(e.target.value); };
+    initTheme();
+    [$('#themeBtn'), $('#themeBtnLib')].forEach(b => { if (b) b.onclick = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', true); });
     const fsBtn = btn => btn && (btn.onclick = async () => {
       try {
         if (!document.fullscreenElement) await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
@@ -465,6 +475,26 @@
       if (k === '-') ink.zoomAt(1 / 1.25, innerWidth / 2, innerHeight / 2);
       if (k === 'delete' || k === 'backspace') { if (ink.S.sel.length) { ink.deleteSelected(); saveSoon(); } }
     });
+  }
+
+  /* ---------- theme ---------- */
+  function applyTheme(t) {
+    document.documentElement.dataset.theme = t;
+    const icon = t === 'dark' ? 'sun' : 'moon';
+    [$('#themeBtn'), $('#themeBtnLib')].forEach(b => { const u = b && b.querySelector('use'); if (u) u.setAttribute('href', '#i-' + icon); });
+    const meta = document.querySelector('meta[name=theme-color]');
+    if (meta) meta.setAttribute('content', t === 'dark' ? '#0d0f13' : '#f5f6fa');
+    if (ink) ink.refresh();
+  }
+  function setTheme(t, save) {
+    applyTheme(t);
+    if (save) { try { localStorage.setItem('wq-theme', t); } catch (e) { } }
+  }
+  function initTheme() {
+    let t = null;
+    try { t = localStorage.getItem('wq-theme'); } catch (e) { }
+    if (!t) t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    applyTheme(t);
   }
 
   /* ---------- boot ---------- */

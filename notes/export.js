@@ -111,7 +111,7 @@ const Export = (() => {
   async function prepWorker() {
     if (workerReady || typeof pdfjsLib === 'undefined') return;
     workerReady = true;
-    const url = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    const url = 'vendor/pdf.worker.min.js';
     try {
       const t = await (await fetch(url)).text();
       pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([t], { type: 'text/javascript' }));

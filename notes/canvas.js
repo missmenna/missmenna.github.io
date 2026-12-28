@@ -9,9 +9,19 @@ function Ink(canvas, hooks) {
     sel: [], selRect: null, moveStart: null
   };
   const scene = document.createElement('canvas');
+  const C = { stage: '#eef0f5', paper: '#ffffff', g1: '#dbe6f5', g2: '#c3d6ee' };
+  function readColors() {
+    try {
+      const cs = getComputedStyle(document.documentElement);
+      const g = k => (cs.getPropertyValue(k) || '').trim();
+      C.stage = g('--stage') || C.stage; C.paper = g('--paper') || C.paper;
+      C.g1 = g('--grid1') || C.g1; C.g2 = g('--grid2') || C.g2;
+    } catch (e) { }
+  }
   let dirty = true, raf = 0, lastPt = null;
 
   function resize() {
+    readColors();
     const r = canvas.getBoundingClientRect();
     S.dpr = Math.min(window.devicePixelRatio || 1, 2.5);
     canvas.width = Math.max(1, Math.round(r.width * S.dpr));
@@ -44,12 +54,12 @@ function Ink(canvas, hooks) {
 
   function drawGrid(g, p) {
     const step = 40;
-    g.strokeStyle = '#cfe0f5'; g.lineWidth = 1 / S.scale;
+    g.strokeStyle = C.g1; g.lineWidth = 1 / S.scale;
     g.beginPath();
     for (let x = step; x < p.w; x += step) { g.moveTo(x, 0); g.lineTo(x, p.h); }
     for (let y = step; y < p.h; y += step) { g.moveTo(0, y); g.lineTo(p.w, y); }
     g.stroke();
-    g.strokeStyle = '#b7cdea'; g.lineWidth = 1.6 / S.scale;
+    g.strokeStyle = C.g2; g.lineWidth = 1.6 / S.scale;
     g.beginPath();
     for (let x = step * 5; x < p.w; x += step * 5) { g.moveTo(x, 0); g.lineTo(x, p.h); }
     for (let y = step * 5; y < p.h; y += step * 5) { g.moveTo(0, y); g.lineTo(p.w, y); }
@@ -63,12 +73,12 @@ function Ink(canvas, hooks) {
     g.setTransform(1, 0, 0, 1, 0, 0);
     g.clearRect(0, 0, scene.width, scene.height);
     g.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
-    g.fillStyle = '#4b4d50';
+    g.fillStyle = C.stage;
     g.fillRect(0, 0, scene.width / S.dpr, scene.height / S.dpr);
     if (!S.page) return;
     g.save();
     g.translate(S.tx, S.ty); g.scale(S.scale, S.scale);
-    g.fillStyle = '#fff'; g.shadowColor = 'rgba(60,30,110,.18)'; g.shadowBlur = 18 / S.scale;
+    g.fillStyle = C.paper; g.shadowColor = 'rgba(15,23,42,.18)'; g.shadowBlur = 18 / S.scale;
     g.fillRect(0, 0, S.page.w, S.page.h); g.shadowBlur = 0;
     if (S.page.bg && S.page.bg.type === 'image' && S.page.bg.el) {
       g.drawImage(S.page.bg.el, 0, 0, S.page.w, S.page.h);
@@ -177,6 +187,11 @@ function Ink(canvas, hooks) {
 
     const pg = toPage(p.x, p.y, press(e));
     if (S.tool === 'hand') { S.gesture = { pan: true, start: p, tx0: S.tx, ty0: S.ty }; return; }
+    if (S.tool === 'dropper') { pickColor(p); return; }
+    if (S.tool === 'ruler') {
+      S.active = { id: DB.uid(), tool: 'line', color: S.color, size: sz(), x1: pg.x, y1: pg.y, x2: pg.x, y2: pg.y };
+      return;
+    }
     if (S.tool === 'eraser') {
       S.active = { id: DB.uid(), tool: 'eraser', pts: [pg], removed: [] };
       eraseAt(pg); return;
@@ -199,6 +214,15 @@ function Ink(canvas, hooks) {
     lastPt = pg;
     invalidate();
   });
+
+  function pickColor(p) {
+    try {
+      const x = Math.round(p.x * S.dpr), y = Math.round(p.y * S.dpr);
+      const d = ctx.getImageData(x, y, 1, 1).data;
+      const hex = '#' + [d[0], d[1], d[2]].map(v => v.toString(16).padStart(2, '0')).join('');
+      if (H.onPick) H.onPick(hex);
+    } catch (e) { if (H.onPick) H.onPick(null); }
+  }
 
   function eraseAt(pg) {
     const r = Math.max(10 / S.scale, S.size * 2);
@@ -288,6 +312,7 @@ function Ink(canvas, hooks) {
 
   return {
     S, resize, fit, zoomAt, invalidate, requestRender,
+    refresh() { readColors(); dirty = true; requestRender(); },
     setPage(page) { S.page = page; S.sel = []; S.active = null; fit(); },
     setTool(t) { S.tool = t; },
     setColor(c) { S.color = c; },
