@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-build="20261228d">
+<html lang="ar" dir="rtl" data-build="20261228e">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1003,6 +1003,40 @@ body.is-room.panel-open .cls-panel .cls-chatlog { flex: 1 1 auto; min-height: 0;
   #modal-board .cls-boardtools { max-height: 30dvh; }
 }
 
+
+/* Current classroom tools: timer modes, teacher dock, and live student reactions */
+.cls-lesson-meta { flex: 0 0 auto; margin: -2px 0 0; padding: 4px 8px; border-radius: 8px; background: #fff; color: #6a5d86; font-size: 10px; line-height: 1.5; text-align: center; }
+.cls-timer-options { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; padding: 8px; border: 1px solid var(--c-line); border-radius: 12px; background: #fbf9ff; }
+.cls-timer-options label { display: flex; flex-direction: column; gap: 4px; color: var(--c-ink2); font-size: 11px; }
+.cls-timer-options select, .cls-timer-options input { min-height: 38px; padding: 6px 9px; border: 1px solid var(--c-line); border-radius: 9px; background: #fff; color: var(--c-ink); font: inherit; }
+#timerMinutes { width: 92px; }
+#timerModeLabel { padding: 3px 8px; border-radius: 999px; background: #efe9ff; color: #5b3fd0; font-size: 10px; }
+#chipModeLabel { font-size: 9px; font-weight: 600; color: #5b3fd0; }
+.cls-reaction-controls { position: fixed; z-index: 185; inset-inline: 0; bottom: calc(74px + env(safe-area-inset-bottom)); display: flex; justify-content: center; pointer-events: none; }
+.cls-reaction-controls[hidden], .cls-praise-dock[hidden] { display: none !important; }
+.cls-reaction-controls__inner { display: flex; align-items: center; gap: 5px; padding: 6px 8px; border: 1px solid #e4daff; border-radius: 999px; background: rgb(255 255 255 / .96); box-shadow: 0 6px 20px rgb(60 30 140 / .14); pointer-events: auto; }
+.cls-reaction-button { width: 42px; height: 42px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: #f8f4ff; font-size: 23px; line-height: 1; cursor: pointer; touch-action: manipulation; }
+.cls-reaction-button:active { transform: scale(.9); background: #efe9ff; }
+.cls-reaction-layer { position: fixed; inset: 0; z-index: 220; overflow: hidden; pointer-events: none; }
+.cls-reaction-bubble { position: absolute; display: flex; align-items: center; gap: 8px; max-width: min(250px, 75vw); padding: 8px 14px 8px 10px; border: 1px solid rgb(124 92 240 / .22); border-radius: 999px; background: rgb(255 255 255 / .97); color: #4a3b6b; box-shadow: 0 8px 26px rgb(45 20 95 / .22); direction: rtl; animation: almd-reaction-float 2.6s cubic-bezier(.2,.75,.2,1) forwards; }
+.cls-reaction-emoji { font-size: 32px; line-height: 1; }
+.cls-reaction-name { overflow: hidden; font-size: 12px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+@keyframes almd-reaction-float { 0% { opacity: 0; transform: translateY(18px) scale(.72); } 12% { opacity: 1; transform: translateY(0) scale(1.08); } 70% { opacity: 1; } 100% { opacity: 0; transform: translateY(-220px) scale(1.02); } }
+.cls-praise-dock { position: fixed; z-index: 205; inset-inline-start: 4px; top: 50%; display: flex; flex-direction: column; align-items: stretch; gap: 5px; width: 38px; max-height: 70dvh; overflow: hidden; padding: 5px; border: 1px solid var(--c-line); border-radius: 12px; background: rgb(255 255 255 / .97); box-shadow: 0 8px 24px rgb(40 20 85 / .2); transform: translateY(-50%); transition: width .16s ease; }
+.cls-praise-dock.is-open { width: min(132px, 42vw); }
+.cls-praise-dock__toggle { min-height: 34px; padding: 5px 4px; border: 0; border-radius: 8px; background: #efe9ff; color: #5b3fd0; font: inherit; font-size: 11px; font-weight: 600; line-height: 1.1; writing-mode: vertical-rl; cursor: pointer; touch-action: manipulation; }
+.cls-praise-dock.is-open .cls-praise-dock__toggle { writing-mode: horizontal-tb; }
+.cls-praise-dock__body { display: none; flex-direction: column; gap: 5px; }
+.cls-praise-dock.is-open .cls-praise-dock__body { display: flex; }
+.cls-praise-dock__body button { min-height: 34px; padding: 6px 5px; border: 1px solid var(--c-line); border-radius: 8px; background: #f8f4ff; color: #5b3fd0; font: inherit; font-size: 11px; cursor: pointer; touch-action: manipulation; }
+.cls-praise-dock__status { margin: 0; padding: 4px; color: #5b3fd0; font-size: 10px; text-align: center; }
+body:not(.is-room) #teacherPraiseDock, body.is-student #teacherPraiseDock { display: none !important; }
+@media (max-width: 640px) {
+  .cls-lesson-meta { font-size: 9px; }
+  .cls-reaction-controls { bottom: calc(78px + env(safe-area-inset-bottom)); }
+  .cls-reaction-button { width: 40px; height: 40px; font-size: 22px; }
+}
+
 </style>
 <body>
 <main class="pg">
@@ -1068,11 +1102,12 @@ body.is-room.panel-open .cls-panel .cls-chatlog { flex: 1 1 auto; min-height: 0;
                     </div>
                     <div class="cls-chips">
                         <span class="cls-chip" data-icon="people" data-size="13"><span id="chipCount">1</span> موجودين</span>
-                        <span class="cls-chip cls-chip--timer" id="chipTimer" data-icon="timer" data-size="13"><span id="chipTime">45:00</span></span>
+                        <span class="cls-chip cls-chip--timer" id="chipTimer" data-icon="timer" data-size="13"><span id="chipModeLabel">تنازلي</span><span id="chipTime">45:00</span></span>
                         <span class="cls-chip cls-chip--rec" id="chipRec" data-icon="rec" data-size="11" hidden>بيتسجل</span>
                     </div>
                 </div>
 
+                <p class="cls-lesson-meta" id="lessonTimeMeta" aria-live="polite">الحصة بدأت الآن · مستنية أول طالبة</p>
                 <div class="cls-tiles" id="tiles">
                     <div class="cls-tile cls-tile--teacher" id="tileSelf">
                         <span class="cls-badge" id="selfBadge">المعلمة</span>
@@ -1116,6 +1151,15 @@ body.is-room.panel-open .cls-panel .cls-chatlog { flex: 1 1 auto; min-height: 0;
                         <button type="button" class="cls-btn cls-btn--leave" id="btnLeave" data-icon="leave" data-size="19"><span>خروج</span></button>
                     </div>
                     <p class="cls-bar__note" id="mediaNote" hidden></p>
+                    <div class="cls-reaction-controls" id="reactionControls" hidden aria-label="تفاعلات الطالبات">
+                        <div class="cls-reaction-controls__inner">
+                            <button type="button" class="cls-reaction-button" data-reaction="heart" aria-label="قلب" title="قلب">❤️</button>
+                            <button type="button" class="cls-reaction-button" data-reaction="like" aria-label="إعجاب" title="إعجاب">👍</button>
+                            <button type="button" class="cls-reaction-button" data-reaction="clap" aria-label="تصفيق" title="تصفيق">👏</button>
+                            <button type="button" class="cls-reaction-button" data-reaction="laugh" aria-label="ضحك" title="ضحك">😂</button>
+                            <button type="button" class="cls-reaction-button" data-reaction="question" aria-label="استفهام" title="استفهام">❓</button>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -1227,9 +1271,6 @@ body.is-room.panel-open .cls-panel .cls-chatlog { flex: 1 1 auto; min-height: 0;
                     <button type="button" class="cls-btool" id="btnRedo" data-icon="redo" data-size="18" aria-label="إعادة" title="إعادة"></button>
                     <button type="button" class="cls-btool" id="btnErase" data-icon="eraser" data-size="18" aria-label="ممحاة" title="ممحاة"></button>
                     <button type="button" class="cls-btool" data-open="calculator" aria-label="آلة حاسبة علمية" title="آلة حاسبة علمية">آلة حاسبة</button>
-                    <span class="cls-praise" id="teacherPraise" hidden aria-label="تشجيع خاص بالمعلمة">
-                        <button type="button" data-praise="أحسنت">أحسنت</button><button type="button" data-praise="ممتاز">ممتاز</button><button type="button" data-praise="برافو">برافو</button><span id="teacherPraiseStatus" class="cls-praise__status" hidden aria-live="polite"></span>
-                    </span>
                 </div>
                 <div class="cls-pad"><canvas id="board" class="cls-canvas cls-canvas--board"></canvas></div>
             </div>
@@ -1281,6 +1322,12 @@ body.is-room.panel-open .cls-panel .cls-chatlog { flex: 1 1 auto; min-height: 0;
             </div>
         <div class="cls-card" id="tool-timer">
             <p class="cls-card__t">مؤقت الحصة</p>
+            <div class="cls-timer-options" id="timerOptions" hidden>
+                <label>نوع المؤقت<select id="timerMode"><option value="down">تنازلي</option><option value="up">تصاعدي</option></select></label>
+                <label id="timerMinutesRow">المدة بالدقائق<input id="timerMinutes" type="number" min="1" max="240" step="1" value="45" inputmode="numeric"></label>
+                <button type="button" class="cls-tbtn cls-tbtn--go" id="timerApply">تطبيق</button>
+            </div>
+            <span id="timerModeLabel">تنازلي</span>
             <div class="cls-ring" id="ringTimer">
                 <svg viewBox="0 0 80 80" aria-hidden="true">
                     <circle cx="40" cy="40" r="34" fill="none" stroke="#e6dcff" stroke-width="7"></circle>
@@ -1342,6 +1389,16 @@ body.is-room.panel-open .cls-panel .cls-chatlog { flex: 1 1 auto; min-height: 0;
         </div>
     </div>
 
+    <aside class="cls-praise-dock" id="teacherPraiseDock" hidden aria-label="تشجيع خاص بالمعلمة">
+        <button type="button" class="cls-praise-dock__toggle" id="teacherPraiseToggle" aria-expanded="false" aria-controls="teacherPraisePanel">تشجيع</button>
+        <div class="cls-praise-dock__body" id="teacherPraisePanel">
+            <button type="button" data-praise="أحسنت">أحسنت</button>
+            <button type="button" data-praise="ممتاز">ممتاز</button>
+            <button type="button" data-praise="برافو">برافو</button>
+            <p id="teacherPraiseStatus" class="cls-praise-dock__status" hidden aria-live="polite"></p>
+        </div>
+    </aside>
+    <div class="cls-reaction-layer" id="reactionLayer" aria-hidden="true"></div>
     <p class="pg-end" id="pgEnd">العماد في الرياضيات · ميس منة الله عماد</p>
 </main>
 <script src="./peerjs.min.js"></script>
@@ -1482,6 +1539,48 @@ body.is-room.panel-open .cls-panel .cls-chatlog { flex: 1 1 auto; min-height: 0;
     };
     var TEACHER_PIN = '4713';
     var TEACHER_OK_KEY = 'almd_teacher_ok';
+    var lessonStartedAt = 0, firstStudentAt = 0;
+    var REACTION_EMOJI = { heart: '❤️', like: '👍', clap: '👏', laugh: '😂', question: '❓' };
+    var lastReactionAt = 0;
+    var CLOCK_KEY = 'almd_lesson_clock';
+    function formatCairoClock(ms) {
+        if (!ms) return '';
+        try { return new Intl.DateTimeFormat('ar-EG', { hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true, timeZone: 'Africa/Cairo' }).format(new Date(ms)); }
+        catch (e) { return new Date(ms).toLocaleTimeString(); }
+    }
+    function updateLessonTimes() {
+        var line = $('#lessonTimeMeta');
+        if (!line) return;
+        if (!lessonStartedAt) { line.textContent = 'الحصة شغالة دلوقتي'; return; }
+        var elapsed = Math.max(0, Math.floor((Date.now() - lessonStartedAt) / 60000));
+        var elapsedText = elapsed < 1 ? 'أقل من دقيقة' : elapsed + ' دقيقة';
+        var first = firstStudentAt ? ('أول طالبة دخلت ' + formatCairoClock(firstStudentAt)) : 'مستنية أول طالبة';
+        line.textContent = 'بدأت الحصة ' + formatCairoClock(lessonStartedAt) + ' · بقالها ' + elapsedText + ' · ' + first;
+    }
+    function saveLessonClock() {
+        if (!lessonStartedAt || !app.code) return;
+        try { localStorage.setItem(CLOCK_KEY, JSON.stringify({ code: app.code, startedAt: lessonStartedAt, firstStudentAt: firstStudentAt || 0 })); } catch (e) { /* private mode */ }
+    }
+    function restoreLessonClock(code) {
+        var saved = null;
+        try { saved = JSON.parse(localStorage.getItem(CLOCK_KEY) || 'null'); } catch (e) { saved = null; }
+        if (saved && saved.code === code && Number(saved.startedAt) > 0) {
+            lessonStartedAt = Number(saved.startedAt); firstStudentAt = Number(saved.firstStudentAt) || 0;
+        } else { lessonStartedAt = Date.now(); firstStudentAt = 0; }
+        updateLessonTimes();
+    }
+    function sendLessonClock(id) {
+        if (app.role !== 'teacher') return;
+        var msg = { t: 'lesson-clock', startedAt: lessonStartedAt, firstStudentAt: firstStudentAt || 0 };
+        if (id) sendTo(id, msg); else broadcast(msg);
+    }
+    function receiveLessonClock(msg) {
+        var start = Number(msg && msg.startedAt), first = Number(msg && msg.firstStudentAt);
+        if (start > 0) lessonStartedAt = start;
+        firstStudentAt = first > 0 ? first : 0;
+        updateLessonTimes();
+    }
+    setInterval(updateLessonTimes, 15000);
 
     var netStatus = $('#netStatus'), gateErr = $('#gateErr'), mediaNote = $('#mediaNote');
     function status(text, kind) {
@@ -1883,7 +1982,7 @@ body.is-room.panel-open .cls-panel .cls-chatlog { flex: 1 1 auto; min-height: 0;
                 if (msg.role === 'teacher' || msg.role === 'student') e.role = msg.role;
                 e.mic = !!msg.mic; e.cam = !!msg.cam;
                 updateTile(e);
-                if (app.role === 'teacher') { sendRoster(); sendTimer(); }
+                if (app.role === 'teacher') { sendRoster(); sendLessonClock(id); sendTimer(); }
                 refreshPeople();
                 break;
             case 'roster':
@@ -1907,8 +2006,15 @@ body.is-room.panel-open .cls-panel .cls-chatlog { flex: 1 1 auto; min-height: 0;
             case 'timer':
                 if (app.role !== 'teacher') applyTimer(msg);
                 break;
+            case 'lesson-clock':
+                if (app.role !== 'teacher') receiveLessonClock(msg);
+                break;
+            case 'reaction':
+                if (e && e.role === 'student') showReaction(msg.key, e.name || msg.name || 'طالبة');
+                break;
             case 'welcome':
                 app.cap = msg.cap || 2;
+                receiveLessonClock(msg);
                 if (app.joinTimer) { clearTimeout(app.joinTimer); app.joinTimer = null; }
                 gateError('');
                 if (app.role === 'student' && !app.joined) enterRoom();
@@ -2378,7 +2484,18 @@ body.is-room.panel-open .cls-panel .cls-chatlog { flex: 1 1 auto; min-height: 0;
         activePaper = ['plain','lined','squared','coords'].indexOf(this.value) >= 0 ? this.value : 'plain'; rememberPage(); paintBoard();
         broadcast({ t: 'board-pages', pages: pageSnapshot(), page: activePage });
     });
-    $$('[data-praise]').forEach(function (b) { b.addEventListener('click', function () { playSound(b.dataset.praise); var hint = $('#teacherPraiseStatus'); if (hint) { hint.textContent = b.dataset.praise; hint.hidden = false; setTimeout(function () { hint.hidden = true; }, 1500); } }); });
+    var praiseDock = $('#teacherPraiseDock'), praiseToggle = $('#teacherPraiseToggle'), praisePanel = $('#teacherPraisePanel');
+    praiseToggle.addEventListener('click', function () {
+        var open = praiseDock.classList.toggle('is-open');
+        praiseToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        praiseToggle.textContent = open ? 'إغلاق' : 'تشجيع';
+    });
+    $$('[data-praise]').forEach(function (b) { b.addEventListener('click', function () {
+        if (app.role !== 'teacher') return;
+        playSound(b.dataset.praise);
+        var hint = $('#teacherPraiseStatus');
+        if (hint) { hint.textContent = b.dataset.praise; hint.hidden = false; setTimeout(function () { hint.hidden = true; }, 1600); }
+    }); });
     $('#btnSave').addEventListener('click', function () {
         var out = document.createElement('canvas');
         out.width = canvas.width; out.height = canvas.height;
@@ -2450,58 +2567,129 @@ body.is-room.panel-open .cls-panel .cls-chatlog { flex: 1 1 auto; min-height: 0;
     $('#calcAngle').addEventListener('click', function () { calcDegrees = !calcDegrees; this.textContent = calcDegrees ? 'درجات' : 'راديان'; calcResult.textContent = calcDegrees ? 'الزوايا بالدرجات.' : 'الزوايا بالراديان.'; });
     calcDisplay.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); var b = document.querySelector('[data-calc="="]'); if (b) b.click(); } });
 
-    /* ---------- timer, synced from the teacher ---------- */
-    var LESSON = 45 * 60, CIRC = 2 * Math.PI * 34;
-    var left = LESSON, running = false, rang = false, tickId = null;
-    var chipTime = $('#chipTime'), ringTime = $('#ringTime'), ringArc = $('#ringArc'),
-        chipTimer = $('#chipTimer'), ringTimer = $('#ringTimer'), timerGo = $('#timerGo'),
-        timerLabel = $('#timerGoLabel'), timerNote = $('#timerNote');
-
-    function paintTimer() {
-        chipTime.textContent = mmss(left);
-        ringTime.textContent = mmss(left);
-        ringArc.setAttribute('stroke-dasharray', (CIRC * (left / LESSON)) + ' ' + CIRC);
-        chipTimer.classList.toggle('is-out', left === 0);
-        ringTimer.classList.toggle('is-out', left === 0);
-        setIcon(timerGo, running ? 'pause' : 'play', 13);
-        timerLabel.textContent = running ? 'وقفي' : (left === 0 ? 'من الأول' : 'ابدئي');
-        if (app.role === 'student') timerNote.textContent = 'المؤقت بيتحرك مع ميس منة.';
-        else timerNote.textContent = left === 0
-            ? 'الوقت خلص، وطلع صوت. اضغطي «من الأول» تبدأي من 45 تاني.'
-            : running ? 'المؤقت ماشي، وهتسمعي صوت لما يخلص.' : 'المؤقت واقف. اضغطي ابدئي.';
+    /* ---------- timer, teacher-selected mode, synced to the room ---------- */
+    var TIMER_DEFAULT = 45 * 60, CIRC = 2 * Math.PI * 34;
+    var timerMode = 'down', timerDuration = TIMER_DEFAULT, timerElapsed = 0, timerStartedAt = 0, running = false, rang = false, tickId = null;
+    var chipTime = $('#chipTime'), chipModeLabel = $('#chipModeLabel'), ringTime = $('#ringTime'), ringArc = $('#ringArc'),
+        chipTimer = $('#chipTimer'), ringTimer = $('#ringTimer'), timerGo = $('#timerGo'), timerLabel = $('#timerGoLabel'), timerNote = $('#timerNote'), timerOptions = $('#timerOptions'),
+        timerModeSelect = $('#timerMode'), timerMinutesInput = $('#timerMinutes'), timerMinutesRow = $('#timerMinutesRow'), timerModeLabel = $('#timerModeLabel');
+    function timerElapsedNow() {
+        if (timerMode === 'up' && lessonStartedAt > 0) return Math.max(0, Math.floor((Date.now() - lessonStartedAt) / 1000));
+        return Math.max(0, timerElapsed + (running && timerStartedAt ? Math.floor((Date.now() - timerStartedAt) / 1000) : 0));
     }
-    function startTicker() {
-        if (tickId) return;
-        tickId = setInterval(function () {
-            if (left > 0) {
-                left--;
-                if (left === 0) { running = false; stopTicker(); if (!rang) { rang = true; chime(); } }
-                paintTimer();
-            }
-        }, 1000);
+    function timerDisplaySeconds() {
+        var elapsed = timerElapsedNow();
+        return timerMode === 'up' ? elapsed : Math.max(0, timerDuration - elapsed);
+    }
+    function formatTimerValue(value) {
+        var sec = Math.max(0, Math.floor(Number(value) || 0));
+        var hours = Math.floor(sec / 3600), mins = Math.floor((sec % 3600) / 60), secs = sec % 60;
+        function pad(n) { return n < 10 ? '0' + n : String(n); }
+        return hours ? (hours + ':' + pad(mins) + ':' + pad(secs)) : (pad(Math.floor(sec / 60)) + ':' + pad(secs));
+    }
+    function syncTimerControls() {
+        if (timerModeSelect) timerModeSelect.value = timerMode;
+        if (timerMinutesInput) timerMinutesInput.value = String(Math.max(1, Math.round(timerDuration / 60)));
+        if (timerMinutesRow) timerMinutesRow.hidden = timerMode !== 'down';
+        if (timerOptions) timerOptions.hidden = app.role !== 'teacher';
+    }
+    function paintTimer() {
+        var display = timerDisplaySeconds(), ratio;
+        var base = timerMode === 'down' ? Math.max(1, timerDuration) : 3600;
+        ratio = timerMode === 'down' ? (display / base) : ((display % base) / base);
+        chipTime.textContent = formatTimerValue(display);
+        ringTime.textContent = formatTimerValue(display);
+        if (chipModeLabel) chipModeLabel.textContent = timerMode === 'up' ? 'تصاعدي' : 'تنازلي';
+        if (timerModeLabel) timerModeLabel.textContent = timerMode === 'up' ? 'مؤقت تصاعدي' : 'مؤقت تنازلي';
+        ringArc.setAttribute('stroke-dasharray', (CIRC * ratio) + ' ' + CIRC);
+        chipTimer.classList.toggle('is-out', timerMode === 'down' && display === 0);
+        ringTimer.classList.toggle('is-out', timerMode === 'down' && display === 0);
+        setIcon(timerGo, running ? 'pause' : 'play', 13);
+        timerGo.disabled = timerMode === 'up';
+        $('#timerReset').disabled = timerMode === 'up';
+        timerLabel.textContent = timerMode === 'up' ? 'من بداية الحصة' : (running ? 'وقفي' : (display === 0 ? 'من الأول' : (timerElapsedNow() ? 'كملي' : 'ابدئي')));
+        if (app.role === 'student') timerNote.textContent = timerMode === 'up' ? 'المؤقت التصاعدي بيحسب من بداية الحصة.' : 'المؤقت التنازلي بيتحرك مع ميس منة.';
+        else if (timerMode === 'up') timerNote.textContent = 'المؤقت التصاعدي بيحسب تلقائيًا من بداية الحصة.';
+        else timerNote.textContent = display === 0 ? 'الوقت خلص. اضغطي من الأول لإعادة العد التنازلي.' : running ? 'المؤقت التنازلي شغال.' : 'حددي الدقائق واضغطي تطبيق.';
+        syncTimerControls();
     }
     function stopTicker() { if (tickId) { clearInterval(tickId); tickId = null; } }
-    function sendTimer() { if (app.role === 'teacher') broadcast({ t: 'timer', left: left, running: running }); }
-    function applyTimer(msg) {
-        left = Number(msg.left) || 0;
-        running = !!msg.running;
-        rang = left === 0;
-        stopTicker();
-        if (running) startTicker();
+    function timerTick() {
+        if (!running) return;
+        if (timerMode === 'down' && timerElapsedNow() >= timerDuration) {
+            timerElapsed = timerDuration; timerStartedAt = 0; running = false; stopTicker();
+            if (!rang) { rang = true; chime(); sendTimer(); }
+        }
         paintTimer();
     }
-    timerGo.addEventListener('click', function () {
+    function startTicker() { if (!tickId) tickId = setInterval(timerTick, 1000); }
+    function sendTimer() {
+        if (app.role === 'teacher') broadcast({ t: 'timer', mode: timerMode, duration: timerDuration, elapsed: timerElapsedNow(), running: running, sentAt: Date.now(), lessonStartedAt: lessonStartedAt, firstStudentAt: firstStudentAt || 0 });
+    }
+    function applyTimer(msg) {
+        timerMode = msg.mode === 'up' ? 'up' : 'down';
+        timerDuration = Math.min(240 * 60, Math.max(60, Number(msg.duration) || TIMER_DEFAULT));
+        timerElapsed = Math.max(0, Number(msg.elapsed) || 0);
+        running = !!msg.running;
+        if (running) timerElapsed += Math.max(0, Math.floor((Date.now() - (Number(msg.sentAt) || Date.now())) / 1000));
+        timerStartedAt = running ? Date.now() : 0;
+        rang = timerMode === 'down' && timerElapsed >= timerDuration;
+        if (lessonStartedAt === 0 && Number(msg.lessonStartedAt) > 0) lessonStartedAt = Number(msg.lessonStartedAt);
+        if (Number(msg.firstStudentAt) > 0) firstStudentAt = Number(msg.firstStudentAt);
+        stopTicker(); if (running) startTicker();
+        updateLessonTimes(); paintTimer();
+    }
+    function applyTimerSettings() {
         if (app.role !== 'teacher') return;
-        if (running) { running = false; stopTicker(); }
-        else { if (left === 0) { left = LESSON; rang = false; } running = true; startTicker(); }
+        timerMode = timerModeSelect.value === 'up' ? 'up' : 'down';
+        if (timerMode === 'down') {
+            var minutes = Math.max(1, Math.min(240, parseInt(timerMinutesInput.value, 10) || 45));
+            timerMinutesInput.value = String(minutes); timerDuration = minutes * 60;
+        }
+        timerElapsed = 0; timerStartedAt = 0; running = timerMode === 'up'; rang = false; stopTicker();
+        if (running) startTicker();
+        paintTimer(); sendTimer();
+    }
+    timerModeSelect.addEventListener('change', function () { syncTimerControls(); });
+    $('#timerApply').addEventListener('click', applyTimerSettings);
+    timerGo.addEventListener('click', function () {
+        if (app.role !== 'teacher' || timerMode === 'up') return;
+        if (running) { timerElapsed = timerElapsedNow(); timerStartedAt = 0; running = false; stopTicker(); }
+        else {
+            if (timerMode === 'down' && timerElapsed >= timerDuration) { timerElapsed = 0; rang = false; }
+            timerStartedAt = Date.now(); running = true; startTicker();
+        }
         paintTimer(); sendTimer();
     });
     $('#timerReset').addEventListener('click', function () {
-        if (app.role !== 'teacher') return;
-        running = false; stopTicker(); left = LESSON; rang = false; paintTimer(); sendTimer();
+        if (app.role !== 'teacher' || timerMode === 'up') return;
+        running = false; stopTicker(); timerElapsed = 0; timerStartedAt = 0; rang = false; paintTimer(); sendTimer();
     });
     setInterval(function () { if (app.role === 'teacher' && running) sendTimer(); }, 20000);
     paintTimer();
+
+
+    function showReaction(key, name) {
+        var emoji = REACTION_EMOJI[key], layer = $('#reactionLayer');
+        if (!emoji || !layer) return;
+        var bubble = document.createElement('div'); bubble.className = 'cls-reaction-bubble';
+        bubble.style.left = (12 + Math.random() * 72) + '%';
+        bubble.style.bottom = 'calc(105px + env(safe-area-inset-bottom))';
+        var icon = document.createElement('span'); icon.className = 'cls-reaction-emoji'; icon.textContent = emoji;
+        var label = document.createElement('span'); label.className = 'cls-reaction-name'; label.textContent = String(name || 'طالبة').slice(0, 40);
+        bubble.appendChild(icon); bubble.appendChild(label); layer.appendChild(bubble);
+        setTimeout(function () { if (bubble.parentNode) bubble.parentNode.removeChild(bubble); }, 2750);
+    }
+    $$('[data-reaction]').forEach(function (button) {
+        button.addEventListener('click', function () {
+            if (app.role !== 'student' || !app.joined) return;
+            var now = Date.now(), key = button.dataset.reaction;
+            if (!REACTION_EMOJI[key] || now - lastReactionAt < 650) return;
+            lastReactionAt = now;
+            showReaction(key, app.name);
+            broadcast({ t: 'reaction', key: key, name: String(app.name || 'طالبة').slice(0, 40) });
+        });
+    });
 
     /* ---------- sounds ---------- */
     function wireSounds(selector, noteEl) {
@@ -2848,6 +3036,7 @@ body.is-room.panel-open .cls-panel .cls-chatlog { flex: 1 1 auto; min-height: 0;
         }
         renderSelf();
         refreshPeople();
+        updateLessonTimes();
         setTimeout(paintBoard, 80);
         addMsg('الحصة', app.role === 'teacher'
             ? 'الحصة مفتوحة. الكود ' + app.code + ' — ابعتيه للطالبات.'
@@ -3009,7 +3198,13 @@ body.is-room.panel-open .cls-panel .cls-chatlog { flex: 1 1 auto; min-height: 0;
         var others = studentPeers().filter(function (x) { return x !== id; }).length;
         if (others >= app.cap) { denyJoin(id, 'full'); return false; }
         e.welcomed = true;
-        sendTo(id, { t: 'welcome', code: app.code, cap: app.cap });
+        if (e.role === 'student' && !firstStudentAt) {
+            firstStudentAt = Date.now();
+            saveLessonClock();
+            updateLessonTimes();
+            sendLessonClock();
+        }
+        sendTo(id, { t: 'welcome', code: app.code, cap: app.cap, startedAt: lessonStartedAt, firstStudentAt: firstStudentAt || 0 });
         paintDoor();
         return true;
     }
@@ -3105,11 +3300,15 @@ body.is-room.panel-open .cls-panel .cls-chatlog { flex: 1 1 auto; min-height: 0;
         else reacquire();
     }
 
+    var praiseDock = $('#teacherPraiseDock'), praiseToggle = $('#teacherPraiseToggle');
+    praiseToggle.addEventListener('click', function () { var open = praiseDock.classList.toggle('is-open'); praiseToggle.setAttribute('aria-expanded', open ? 'true' : 'false'); praiseToggle.textContent = open ? 'إغلاق' : 'تشجيع'; });
     /* ---------- role-specific classroom hints and teacher tools ---------- */
     function applyRoleOnlyUI() {
-        var nameHint = $('#chatNameHint'), praise = $('#teacherPraise');
+        var nameHint = $('#chatNameHint'), praise = $('#teacherPraiseDock'), reactions = $('#reactionControls'), timerOptions = $('#timerOptions');
         if (nameHint) nameHint.hidden = app.role !== 'student';
         if (praise) praise.hidden = app.role !== 'teacher';
+        if (reactions) reactions.hidden = app.role !== 'student';
+        if (timerOptions) timerOptions.hidden = app.role !== 'teacher';
     }
 
     /* ---------- gate ---------- */
@@ -3118,6 +3317,8 @@ body.is-room.panel-open .cls-panel .cls-chatlog { flex: 1 1 auto; min-height: 0;
         gateError('');
         app.role = 'teacher';
         app.name = TEACHER_NAME;
+        if (fixedCode) restoreLessonClock(fixedCode);
+        else { lessonStartedAt = Date.now(); firstStudentAt = 0; updateLessonTimes(); }
         applyRoleOnlyUI();
         closeSheets();
         status('بفتح الكاميرا والمايك…', 'wait');
@@ -3125,7 +3326,9 @@ body.is-room.panel-open .cls-panel .cls-chatlog { flex: 1 1 auto; min-height: 0;
             if (s) { app.local = s; app.hasMedia = true; }
             else note('مفيش كاميرا أو مايك. الحصة هتفتح من غيرهم، وتقدري تسمعي وتشوفي الطالبات.');
             app.code = fixedCode || makeCode();
+            if (!lessonStartedAt) lessonStartedAt = Date.now();
             saveActive(app.code);
+            updateLessonTimes();
             status('بفتح الحصة…', 'wait');
             startPeer(hostId(app.code));
         });
@@ -3136,13 +3339,16 @@ body.is-room.panel-open .cls-panel .cls-chatlog { flex: 1 1 auto; min-height: 0;
 
     function saveActive(code) {
         try { localStorage.setItem(ACTIVE_KEY, code); } catch (e) { /* private mode */ }
+        app.code = code;
+        saveLessonClock();
         paintActive();
     }
     function loadActive() {
         try { return localStorage.getItem(ACTIVE_KEY) || ''; } catch (e) { return ''; }
     }
     function clearActive() {
-        try { localStorage.removeItem(ACTIVE_KEY); } catch (e) { /* private mode */ }
+        try { localStorage.removeItem(ACTIVE_KEY); localStorage.removeItem(CLOCK_KEY); } catch (e) { /* private mode */ }
+        lessonStartedAt = 0; firstStudentAt = 0; updateLessonTimes();
         paintActive();
     }
     function paintActive() {
