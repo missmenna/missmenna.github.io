@@ -456,6 +456,14 @@
       if (!state.doc) return;
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); redo(); }
+      if (e.target && e.target.tagName === 'INPUT') return;
+      const k = e.key.toLowerCase();
+      const map = { p: 'pen', b: 'brush', f: 'fountain', m: 'marker', e: 'eraser', h: 'hand', t: 'text', s: 'select', l: 'laser', v: 'hand' };
+      if (map[k]) { ink.setTool(map[k]); setToolUI(map[k]); }
+      if (k === 'g') { $('#gridBtn').click(); }
+      if (k === '+' || k === '=') ink.zoomAt(1.25, innerWidth / 2, innerHeight / 2);
+      if (k === '-') ink.zoomAt(1 / 1.25, innerWidth / 2, innerHeight / 2);
+      if (k === 'delete' || k === 'backspace') { if (ink.S.sel.length) { ink.deleteSelected(); saveSoon(); } }
     });
   }
 
