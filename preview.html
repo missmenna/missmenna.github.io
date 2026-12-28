@@ -488,7 +488,7 @@ button.cls-btn { cursor: pointer; }
 .cls-student__s { margin: 0; font-size: 10px; line-height: 1.65; color: var(--c-ink2); }
 
 .cls-bar__note { margin: 6px 0 0; font-size: 9.5px; line-height: 1.6; text-align: center; color: #a8322e; }
-.cls-tile__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cls-tile__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: rgb(30 18 62 / .06); }
 .cls-chip--timer.is-out { background: #fdecea; border-color: #f3c9c6; color: #a8322e; }
 .cls-btn.is-rec { background: #fdecea; border-color: #f3c9c6; color: #a8322e; }
 button.cls-pop__chip { font-family: inherit; cursor: pointer; }
@@ -912,17 +912,22 @@ body.is-room .cls-tabs { align-items: center; }
         border-radius: 0; transform: translateX(-101%); transition: transform .18s ease;
     }
     html[dir="rtl"] body.is-room .cls-panel { transform: translateX(101%); }
-    body.is-room.panel-open .cls-panel { transform: none; box-shadow: 0 0 0 100vmax rgb(30 18 62 / .32); }
+    body.is-room.panel-open .cls-panel,
+    html[dir="rtl"] body.is-room.panel-open .cls-panel { transform: none; box-shadow: 0 0 0 100vmax rgb(30 18 62 / .32); }
     body.is-room .cls-panel__x { display: grid; }
     body.is-room .cls-panel .cls-tabs button { flex: 1 1 auto; }
 }
 
 body.is-room .pg-head { display: none; }
+body.is-room .cls-tiles[data-students="0"] .cls-tile--teacher { grid-column: 1 / -1; grid-row: 1 / -1; }
+@media (min-width: 600px) {
+    .cls-modal .cls-canvas--board { height: min(72vh, 760px); }
+}
 body.is-room .pg { padding: 6px; }
 .cls-tile.is-failed .cls-tile__wait { color: #a8352f; font-weight: 600; }
 .cls-update {
     position: fixed; z-index: 200;
-    inset-block-start: 10px; inset-inline: 12px;
+    inset-block-end: 12px; inset-inline: 12px;
     padding: 12px 16px;
     border: 1px solid var(--c-lav); border-radius: 14px;
     background: var(--c-lav); color: #fff;
@@ -2487,6 +2492,7 @@ body.is-room .pg { padding: 6px; }
         if (app.joined) return;
         app.joined = true;
         document.body.classList.add('is-room');
+        hideUpdateBar();
         document.body.classList.toggle('is-student', app.role === 'student');
         $('.pg').classList.add('is-room');
         $('#gate').hidden = true;
@@ -2749,6 +2755,7 @@ body.is-room .pg { padding: 6px; }
     var BUILD = document.documentElement.getAttribute('data-build') || '';
     function checkBuild() {
         if (!BUILD || app.joined) return;
+        if (!/(\/|index\.html)$/.test(window.location.pathname)) return;
         fetch('./index.html?ts=' + Date.now(), { cache: 'no-store' })
             .then(function (r) { return r.ok ? r.text() : ''; })
             .then(function (t) {
@@ -2766,6 +2773,10 @@ body.is-room .pg { padding: 6px; }
                 }
             })
             .catch(function () { /* offline or slow */ });
+    }
+    function hideUpdateBar() {
+        var bar = document.getElementById('updateBar');
+        if (bar) bar.remove();
     }
     setTimeout(checkBuild, 3000);
     setInterval(checkBuild, 90000);
