@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-build="20261228b">
+<html lang="ar" dir="rtl" data-build="20261228c">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -957,6 +957,51 @@ body.is-room .pg { padding: 6px; }
     box-shadow: 0 12px 30px -12px rgb(60 30 140 / .7);
     cursor: pointer;
 }
+
+/* Fullscreen panels and usable whiteboard on every form factor */
+body.has-sheet { overflow: hidden; overscroll-behavior: none; }
+.cls-modal { position: fixed; inset: 0; z-index: 110; display: grid; place-items: stretch; padding: 0; overflow: hidden; background: #fff; }
+.cls-modal__panel { width: 100vw; height: 100dvh; max-width: none; max-height: 100dvh; min-height: 0; overflow: auto; border: 0; border-radius: 0; padding: calc(8px + env(safe-area-inset-top)) 10px calc(8px + env(safe-area-inset-bottom)); box-shadow: none; }
+.cls-modal__head { flex: 0 0 auto; min-height: 34px; }
+body.is-room.panel-open .cls-panel { position: fixed !important; z-index: 120 !important; inset: 0 !important; width: 100vw !important; max-width: none !important; height: 100dvh !important; min-height: 100dvh !important; padding: calc(8px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom)) !important; border-radius: 0 !important; transform: none !important; box-shadow: none !important; overflow: auto; }
+body.is-room.panel-open .cls-panel__x { display: grid; }
+body.is-room.panel-open .cls-panel .cls-tabs { flex: 0 0 auto; }
+body.is-room.panel-open .cls-panel .cls-body[data-panel="chat"] { flex: 1 1 auto; min-height: 0; }
+body.is-room.panel-open .cls-panel .cls-chatlog { flex: 1 1 auto; min-height: 0; max-height: none; }
+#modal-board .cls-modal__panel { overflow: hidden; }
+#modal-board #tool-board { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; overflow: hidden; }
+#modal-board .cls-boardwrap { display: flex; flex: 1 1 auto; flex-direction: column; gap: 6px; min-height: 0; }
+#modal-board .cls-boardtools { order: 1; flex: 0 0 auto; display: flex; flex-direction: row; flex-wrap: wrap; align-content: flex-start; justify-content: center; gap: 3px; width: 100%; max-height: 32dvh; overflow-y: auto; padding: 5px; border-radius: 10px; }
+#modal-board .cls-boardtools .cls-btool { width: auto; min-width: 34px; height: 34px; padding: 0 6px; font-size: 11px; line-height: 1.1; white-space: nowrap; touch-action: manipulation; }
+#modal-board .cls-boardtools .cls-sw { width: 24px; height: 24px; flex: 0 0 24px; }
+#modal-board .cls-boardtools .cls-bsep { width: 1px; height: 23px; flex: 0 0 1px; margin: 4px 2px; }
+#modal-board .cls-pad { order: 2; display: flex; flex: 1 1 auto; min-width: 0; min-height: 0; }
+#modal-board .cls-canvas--board { width: 100%; height: 100%; min-height: 0; flex: 1 1 auto; touch-action: none; }
+#modal-board .cls-boardfoot { display: flex; flex: 0 0 auto; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; padding-block-start: 5px; }
+#modal-board .cls-boardfoot .cls-tbtn { margin: 0; padding: 7px 9px; }
+#modal-board #boardNote { display: none; }
+.cls-pagebar { display: flex; flex: 0 0 auto; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; padding: 3px 0; }
+.cls-pagebar button, .cls-pagebar select { min-height: 34px; padding: 5px 9px; border: 1px solid var(--c-line); border-radius: 9px; background: #fff; color: var(--c-ink); font: inherit; touch-action: manipulation; }
+.cls-pagebar button:disabled { opacity: .45; }
+#boardPageLabel { min-width: 72px; text-align: center; font-size: 12px; }
+.cls-praise { display: inline-flex; align-items: center; gap: 3px; padding-inline: 3px; }
+.cls-praise button { min-height: 30px; padding: 3px 7px; border: 1px solid #e4daff; border-radius: 8px; background: #f8f4ff; color: #5b3fd0; font: inherit; font-size: 11px; touch-action: manipulation; }
+.cls-calc { display: flex; flex: 1 1 auto; min-height: 0; flex-direction: column; gap: 10px; }
+.cls-calc__display { width: 100%; min-height: 54px; padding: 10px; border: 1px solid var(--c-line); border-radius: 12px; font: 20px/1.4 ui-monospace, monospace; direction: ltr; text-align: end; }
+.cls-calc__keys { display: grid; flex: 1 1 auto; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(44px, 1fr); gap: 8px; }
+.cls-praise__status { padding: 3px 6px; color: #5b3fd0; font-size: 11px; font-weight: 700; }
+.cls-calc__keys button { border: 1px solid var(--c-line); border-radius: 12px; background: #f8f4ff; color: var(--c-ink); font-family: inherit; font-size: 17px; font-weight: 600; touch-action: manipulation; }
+.cls-calc__keys button[data-calc="="] { background: var(--c-lav); color: #fff; }
+.cls-calcnote { margin: 0; font-size: 12px; color: var(--c-ink2); }
+.cls-chat-name-hint { margin: 0; padding: 5px 8px; border-radius: 8px; background: #f4efff; color: #5b3fd0; font-size: 12px; }
+.cls-present { width: 100%; height: 100%; max-height: none; flex: 1 1 auto; object-fit: contain; }
+#presentPdf { width: 100%; height: 100%; flex: 1 1 auto; border: 0; }
+@media (max-width: 640px) {
+  .cls-modal { padding: 0; align-items: stretch; }
+  .cls-modal__panel { width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0; }
+  #modal-board .cls-boardtools { max-height: 30dvh; }
+}
+
 </style>
 <body>
 <main class="pg">
@@ -1081,6 +1126,7 @@ body.is-room .pg { padding: 6px; }
                 </div>
                 <div class="cls-body" data-panel="chat">
                     <div class="cls-chatlog" id="chatLog"></div>
+                    <p class="cls-chat-name-hint" id="chatNameHint" hidden>من فضلك اكتب اسمك في الحصة عشان نعرف نرد عليك</p>
                     <form class="cls-chatform" id="chatForm" autocomplete="off">
                         <input id="chatInput" placeholder="رسالة…" aria-label="رسالة">
                         <button type="submit" aria-label="ابعتي" data-icon="send" data-size="14"></button>
@@ -1131,18 +1177,18 @@ body.is-room .pg { padding: 6px; }
                 </label>
                 <label class="cls-sheet__row" for="shareImage">
                     <span class="cls-sheet__ic" data-icon="image" data-size="18"></span>
-                    <span class="cls-sheet__t">صورة من الجهاز<small>ورقة أو تمرين</small></span>
-                    <input type="file" id="shareImage" accept="image/*" hidden>
+                    <span class="cls-sheet__t">PDF أو صورة من الجهاز<small>مشاركة الملف داخل الحصة</small></span>
+                    <input type="file" id="shareImage" accept="image/*,application/pdf" hidden>
                 </label>
             </div>
-            <p class="cls-card__n" id="shareNote">مشاركة الشاشة بتشتغل من اللابتوب. السبورة والصورة بيشوفهم كل اللي في الحصة.</p>
+            <p class="cls-card__n" id="shareNote">مشاركة الشاشة من الكمبيوتر في المتصفحات اللي بتدعمها. من الموبايل أو التابلت شاركي ملف PDF أو صورة داخل الحصة.</p>
         </div>
     </div>
 
     <div class="cls-modal" id="modal-present" hidden>
         <div class="cls-modal__panel cls-modal__panel--wide" role="dialog" aria-modal="true">
             <div class="cls-modal__head"><p class="cls-modal__title">صورة مشاركة</p><button type="button" class="cls-modal__x" data-close aria-label="اقفلي">✕</button></div>
-            <img id="presentImg" class="cls-present" alt="صورة مشاركة">
+            <img id="presentImg" class="cls-present" alt="صورة مشاركة"><iframe id="presentPdf" title="ملف PDF مشارك" class="cls-present" hidden></iframe>
             <p class="cls-card__n" id="presentFrom"></p>
         </div>
     </div>
@@ -1155,21 +1201,44 @@ body.is-room .pg { padding: 6px; }
             <p class="cls-card__t">السبورة</p>
             <div class="cls-boardwrap">
                 <div class="cls-boardtools" aria-label="أدوات السبورة">
-                    <button type="button" class="cls-btool is-on" data-tool="pen" data-icon="pen" data-size="18" aria-label="قلم" title="قلم"></button>
-                    <button type="button" class="cls-btool" data-tool="circle" data-icon="circle" data-size="18" aria-label="دايرة" title="دايرة"></button>
-                    <button type="button" class="cls-btool" data-tool="diamond" data-icon="diamond" data-size="18" aria-label="معين" title="معين"></button>
-                    <button type="button" class="cls-btool" data-tool="line" data-icon="ruler" data-size="18" aria-label="مسطرة" title="مسطرة (خط مستقيم)"></button>
-                    <span class="cls-bsep"></span>
+                    <button type="button" class="cls-btool is-on" data-tool="pen" aria-label="قلم" title="قلم">قلم</button>
+                    <button type="button" class="cls-btool" data-tool="highlight" aria-label="هايلايتر شفاف" title="هايلايتر شفاف">هايلايتر</button>
+                    <span class="cls-bsep" aria-hidden="true"></span>
+                    <button type="button" class="cls-btool" data-tool="rectangle" aria-label="مستطيل" title="مستطيل">▭</button>
+                    <button type="button" class="cls-btool" data-tool="square" aria-label="مربع" title="مربع">□</button>
+                    <button type="button" class="cls-btool" data-tool="circle" aria-label="دائرة" title="دائرة">○</button>
+                    <button type="button" class="cls-btool" data-tool="triangle" aria-label="مثلث" title="مثلث">△</button>
+                    <button type="button" class="cls-btool" data-tool="line" aria-label="مسطرة وخط مستقيم" title="مسطرة / خط مستقيم">خط</button>
+                    <button type="button" class="cls-btool" data-tool="arrow" aria-label="سهم" title="سهم">↗</button>
+                    <button type="button" class="cls-btool" data-tool="grid" aria-label="شبكة إحداثيات" title="شبكة إحداثيات">▦</button>
+                    <button type="button" class="cls-btool" data-tool="arc" aria-label="قوس" title="قوس">⌒</button>
+                    <span class="cls-bsep" aria-hidden="true"></span>
                     <button type="button" class="cls-sw is-on" data-color="#7c5cf0" style="background:#7c5cf0" aria-label="لون بنفسجي"></button>
                     <button type="button" class="cls-sw" data-color="#e8443f" style="background:#e8443f" aria-label="لون أحمر"></button>
                     <button type="button" class="cls-sw" data-color="#2f9e7a" style="background:#2f9e7a" aria-label="لون أخضر"></button>
                     <button type="button" class="cls-sw" data-color="#2c2140" style="background:#2c2140" aria-label="لون أسود"></button>
-                    <span class="cls-bsep"></span>
+                    <button type="button" class="cls-sw" data-color="#168aad" style="background:#168aad" aria-label="لون أزرق"></button>
+                    <button type="button" class="cls-sw" data-color="#f08c00" style="background:#f08c00" aria-label="لون برتقالي"></button>
+                    <button type="button" class="cls-sw" data-color="#d63384" style="background:#d63384" aria-label="لون وردي"></button>
+                    <button type="button" class="cls-sw" data-color="#ffd43b" style="background:#ffd43b" aria-label="لون أصفر"></button>
+                    <span class="cls-bsep" aria-hidden="true"></span>
                     <button type="button" class="cls-btool" id="btnUndo" data-icon="undo" data-size="18" aria-label="تراجع" title="تراجع"></button>
                     <button type="button" class="cls-btool" id="btnRedo" data-icon="redo" data-size="18" aria-label="إعادة" title="إعادة"></button>
                     <button type="button" class="cls-btool" id="btnErase" data-icon="eraser" data-size="18" aria-label="ممحاة" title="ممحاة"></button>
+                    <button type="button" class="cls-btool" data-open="calculator" aria-label="آلة حاسبة علمية" title="آلة حاسبة علمية">آلة حاسبة</button>
+                    <span class="cls-praise" id="teacherPraise" hidden aria-label="تشجيع خاص بالمعلمة">
+                        <button type="button" data-praise="أحسنت">أحسنت</button><button type="button" data-praise="ممتاز">ممتاز</button><button type="button" data-praise="برافو">برافو</button><span id="teacherPraiseStatus" class="cls-praise__status" hidden aria-live="polite"></span>
+                    </span>
                 </div>
                 <div class="cls-pad"><canvas id="board" class="cls-canvas cls-canvas--board"></canvas></div>
+            </div>
+            <div class="cls-pagebar" aria-label="صفحات السبورة">
+                <button type="button" id="boardPrev" aria-label="الصفحة السابقة">السابق</button>
+                <span id="boardPageLabel">صفحة 1 من 1</span>
+                <button type="button" id="boardNext" aria-label="الصفحة التالية">التالي</button>
+                <button type="button" id="boardAddPage">صفحة جديدة</button>
+                <label for="boardPaper">شكل الصفحة</label>
+                <select id="boardPaper" aria-label="شكل الصفحة"><option value="plain">سادة</option><option value="lined">مسطر</option><option value="squared">مربعات</option><option value="coords">إحداثيات</option></select>
             </div>
             <div class="cls-row cls-boardfoot">
                 <button type="button" class="cls-tbtn" id="btnSize">قلم تخين</button>
@@ -1187,6 +1256,24 @@ body.is-room .pg { padding: 6px; }
         </div>
     </div>
 
+    <div class="cls-modal" id="modal-calculator" hidden>
+        <div class="cls-modal__panel" role="dialog" aria-modal="true" aria-label="آلة حاسبة علمية">
+            <div class="cls-modal__head"><p class="cls-modal__title">آلة حاسبة علمية</p><button type="button" class="cls-modal__x" data-close aria-label="إغلاق">✕</button></div>
+            <div class="cls-calc">
+                <input id="calcDisplay" class="cls-calc__display" inputmode="decimal" aria-label="التعبير الرياضي" autocomplete="off">
+                <div class="cls-calc__keys">
+                    <button type="button" data-calc="sin(">sin</button><button type="button" data-calc="cos(">cos</button><button type="button" data-calc="tan(">tan</button><button type="button" data-calc="log(">log</button>
+                    <button type="button" data-calc="sqrt(">√</button><button type="button" data-calc="^2">x²</button><button type="button" data-calc="pi">π</button><button type="button" data-calc="(">(</button>
+                    <button type="button" data-calc=")">)</button><button type="button" data-calc="7">7</button><button type="button" data-calc="8">8</button><button type="button" data-calc="9">9</button>
+                    <button type="button" data-calc="4">4</button><button type="button" data-calc="5">5</button><button type="button" data-calc="6">6</button><button type="button" data-calc="/">÷</button>
+                    <button type="button" data-calc="1">1</button><button type="button" data-calc="2">2</button><button type="button" data-calc="3">3</button><button type="button" data-calc="*">×</button>
+                    <button type="button" data-calc="0">0</button><button type="button" data-calc=".">.</button><button type="button" data-calc="-">−</button><button type="button" data-calc="+">+</button>
+                    <button type="button" id="calcClear">مسح</button><button type="button" id="calcAngle">درجات</button><button type="button" data-calc="^">^</button><button type="button" data-calc="=">=</button>
+                </div>
+                <p class="cls-calcnote" id="calcResult" aria-live="polite">الزوايا بالدرجات. اضغطي = للحساب.</p>
+            </div>
+        </div>
+    </div>
     <div class="cls-modal" id="modal-timer" hidden>
         <div class="cls-modal__panel" role="dialog" aria-modal="true">
             <div class="cls-modal__head"><p class="cls-modal__title">مؤقت الحصة</p><button type="button" class="cls-modal__x" data-close aria-label="اقفلي">✕</button>
@@ -1813,7 +1900,7 @@ body.is-room .pg { padding: 6px; }
             case 'state':
                 if (e) { e.mic = !!msg.mic; e.cam = !!msg.cam; updateTile(e); refreshPeople(); }
                 break;
-            case 'ds': case 'dp': case 'de': case 'undo': case 'clear':
+            case 'ds': case 'dp': case 'de': case 'undo': case 'clear': case 'board-pages':
                 onBoardMsg(msg);
                 break;
             case 'timer':
@@ -1845,17 +1932,14 @@ body.is-room .pg { padding: 6px; }
                 refreshPeople();
                 break;
             case 'board-ask':
-                if (app.role === 'teacher') sendTo(id, { t: 'board-state', strokes: strokes.slice(-800) });
+                if (app.role === 'teacher') sendTo(id, { t: 'board-state', strokes: strokes.slice(-800), pages: pageSnapshot(), page: activePage });
                 break;
             case 'board-state':
-                if (msg.strokes && msg.strokes.length < 5000) {
-                    strokes = msg.strokes.slice();
-                    remoteLive = {};
-                    paintBoard();
-                }
+                if (Array.isArray(msg.pages) && msg.pages.length) applyBoardPages(msg.pages, msg.page);
+                else if (msg.strokes && msg.strokes.length < 5000) { strokes = msg.strokes.slice(); boardPages = [{ strokes: strokes, paper: 'plain' }]; activePage = 0; activePaper = 'plain'; remoteLive = {}; paintBoard(); }
                 break;
             case 'present':
-                if (msg.data) present(String(msg.data), String(msg.from || ''));
+                if (msg.data) present(String(msg.data), String(msg.from || ''), msg.kind);
                 break;
             case 'bye':
                 if (e) { if (e.stream) e.stream.getTracks().forEach(function (t) { t.stop(); }); }
@@ -2032,7 +2116,8 @@ body.is-room .pg { padding: 6px; }
     /* ---------- whiteboard, shared live ---------- */
     var canvas = $('#board');
     var strokes = [], redoStack = [], remoteLive = {}, drawing = null, pendingPts = [], sidSeq = 0;
-    var pen = { color: '#7c5cf0', size: 3.5, erase: false, shape: null };
+    var pen = { color: '#7c5cf0', size: 3.5, erase: false, highlight: false, shape: null };
+    var boardPages = [{ strokes: strokes, paper: 'plain' }], activePage = 0, activePaper = 'plain';
     var bv = { w: 0, h: 0, dpr: 1 };
 
     function fitBoard() {
@@ -2043,51 +2128,103 @@ body.is-room .pg { padding: 6px; }
         if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
         bv.w = r.width; bv.h = r.height; bv.dpr = dpr;
     }
-    function drawSeg(c, a, b, s, W, H) {
-        c.globalCompositeOperation = s.erase ? 'destination-out' : 'source-over';
-        c.strokeStyle = s.color; c.fillStyle = s.color;
-        c.lineWidth = s.size; c.lineCap = 'round'; c.lineJoin = 'round';
+    function drawSeg(c, a, b, st, W, H) {
+        c.globalCompositeOperation = st.erase ? 'destination-out' : 'source-over';
+        c.globalAlpha = st.highlight ? 0.3 : 1;
+        c.strokeStyle = st.color; c.fillStyle = st.color;
+        c.lineWidth = st.size; c.lineCap = 'round'; c.lineJoin = 'round';
         c.beginPath(); c.moveTo(a.x * W, a.y * H); c.lineTo(b.x * W, b.y * H); c.stroke();
+        c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
     }
-    function drawDot(c, p, s, W, H) {
-        c.globalCompositeOperation = s.erase ? 'destination-out' : 'source-over';
-        c.fillStyle = s.color;
-        c.beginPath(); c.arc(p.x * W, p.y * H, Math.max(0.5, s.size / 2), 0, Math.PI * 2); c.fill();
+    function drawDot(c, p, st, W, H) {
+        c.globalCompositeOperation = st.erase ? 'destination-out' : 'source-over';
+        c.globalAlpha = st.highlight ? 0.3 : 1;
+        c.fillStyle = st.color;
+        c.beginPath(); c.arc(p.x * W, p.y * H, Math.max(0.5, st.size / 2), 0, Math.PI * 2); c.fill();
+        c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
     }
-    function drawFull(c, s, W, H) {
-        if (!s.points || !s.points.length) return;
-        if (s.shape) {
-            var a = s.points[0], z = s.points[s.points.length - 1];
-            var x1 = a.x * W, y1 = a.y * H, x2 = z.x * W, y2 = z.y * H;
-            c.globalCompositeOperation = 'source-over';
-            c.strokeStyle = s.color; c.lineWidth = s.size; c.lineCap = 'round'; c.lineJoin = 'round';
-            c.beginPath();
-            if (s.shape === 'line') {
-                c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); return;
-            }
-            if (s.shape === 'circle') {
-                c.ellipse((x1 + x2) / 2, (y1 + y2) / 2, Math.max(1, Math.abs(x2 - x1) / 2), Math.max(1, Math.abs(y2 - y1) / 2), 0, 0, Math.PI * 2);
-            } else {
-                c.moveTo((x1 + x2) / 2, y1); c.lineTo(x2, (y1 + y2) / 2); c.lineTo((x1 + x2) / 2, y2); c.lineTo(x1, (y1 + y2) / 2); c.closePath();
-            }
-            c.stroke();
-            return;
+    function drawFull(c, st, W, H) {
+        if (!st.points || !st.points.length) return;
+        var a = st.points[0], z = st.points[st.points.length - 1];
+        var x1 = a.x * W, y1 = a.y * H, x2 = z.x * W, y2 = z.y * H;
+        if (st.shape === 'stamp') {
+            c.save(); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+            c.fillStyle = st.color || '#5b3fd0'; c.font = '700 22px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(st.text || 'أحسنت', x1, y1); c.restore(); return;
         }
-        if (s.points.length === 1) { drawDot(c, s.points[0], s, W, H); return; }
-        for (var i = 1; i < s.points.length; i++) drawSeg(c, s.points[i - 1], s.points[i], s, W, H);
-        c.globalCompositeOperation = 'source-over';
+        if (st.shape) {
+            c.save(); c.globalCompositeOperation = 'source-over'; c.globalAlpha = st.highlight ? 0.3 : 1;
+            c.strokeStyle = st.color; c.fillStyle = st.color; c.lineWidth = st.size; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath();
+            var l = Math.min(x1, x2), r = Math.max(x1, x2), t = Math.min(y1, y2), b = Math.max(y1, y2), w = r - l, h = b - t;
+            if (st.shape === 'line') { c.moveTo(x1, y1); c.lineTo(x2, y2); }
+            else if (st.shape === 'circle') c.ellipse((x1 + x2) / 2, (y1 + y2) / 2, Math.max(1, w / 2), Math.max(1, h / 2), 0, 0, Math.PI * 2);
+            else if (st.shape === 'rectangle') c.rect(l, t, w, h);
+            else if (st.shape === 'square') { var side = Math.max(w, h); c.rect(x2 >= x1 ? x1 : x1 - side, y2 >= y1 ? y1 : y1 - side, side, side); }
+            else if (st.shape === 'triangle') { c.moveTo((x1 + x2) / 2, t); c.lineTo(r, b); c.lineTo(l, b); c.closePath(); }
+            else if (st.shape === 'diamond') { c.moveTo((x1 + x2) / 2, t); c.lineTo(r, (y1 + y2) / 2); c.lineTo((x1 + x2) / 2, b); c.lineTo(l, (y1 + y2) / 2); c.closePath(); }
+            else if (st.shape === 'arrow') {
+                var ang = Math.atan2(y2 - y1, x2 - x1), head = Math.max(10, st.size * 3);
+                c.moveTo(x1, y1); c.lineTo(x2, y2); c.moveTo(x2, y2); c.lineTo(x2 - head * Math.cos(ang - Math.PI / 6), y2 - head * Math.sin(ang - Math.PI / 6)); c.moveTo(x2, y2); c.lineTo(x2 - head * Math.cos(ang + Math.PI / 6), y2 - head * Math.sin(ang + Math.PI / 6));
+            } else if (st.shape === 'grid') {
+                c.rect(l, t, w, h);
+                var stepX = Math.max(8, w / 8), stepY = Math.max(8, h / 8);
+                for (var gx = l + stepX; gx < r; gx += stepX) { c.moveTo(gx, t); c.lineTo(gx, b); }
+                for (var gy = t + stepY; gy < b; gy += stepY) { c.moveTo(l, gy); c.lineTo(r, gy); }
+                c.moveTo(l, (t + b) / 2); c.lineTo(r, (t + b) / 2); c.moveTo((l + r) / 2, t); c.lineTo((l + r) / 2, b);
+            } else if (st.shape === 'arc') c.ellipse((x1 + x2) / 2, (y1 + y2) / 2, Math.max(1, w / 2), Math.max(1, h / 2), 0, Math.PI, Math.PI * 2);
+            c.stroke(); c.restore(); return;
+        }
+        if (st.points.length === 1) { drawDot(c, st.points[0], st, W, H); return; }
+        for (var i = 1; i < st.points.length; i++) drawSeg(c, st.points[i - 1], st.points[i], st, W, H);
+        c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+    }
+    function drawBoardPaper(c) {
+        c.save(); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+        c.fillStyle = '#fff'; c.fillRect(0, 0, bv.w, bv.h);
+        if (activePaper !== 'plain') {
+            var gap = 28;
+            c.lineWidth = 1; c.strokeStyle = activePaper === 'lined' ? '#dce5f6' : '#e7e0f4';
+            for (var x = 0; x <= bv.w; x += gap) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, bv.h); c.stroke(); }
+            for (var y = 0; y <= bv.h; y += gap) { c.beginPath(); c.moveTo(0, y); c.lineTo(bv.w, y); c.stroke(); }
+            if (activePaper === 'lined') { c.clearRect(0, 0, bv.w, bv.h); c.fillStyle = '#fff'; c.fillRect(0, 0, bv.w, bv.h); c.strokeStyle = '#dce5f6'; for (var ly = gap; ly < bv.h; ly += gap) { c.beginPath(); c.moveTo(0, ly); c.lineTo(bv.w, ly); c.stroke(); } }
+            if (activePaper === 'coords') { c.lineWidth = 2; c.strokeStyle = '#a89bd0'; c.beginPath(); c.moveTo(bv.w / 2, 0); c.lineTo(bv.w / 2, bv.h); c.moveTo(0, bv.h / 2); c.lineTo(bv.w, bv.h / 2); c.stroke(); }
+        }
+        c.restore();
+    }
+    function rememberPage() { boardPages[activePage] = { strokes: strokes, paper: activePaper }; }
+    function pageSnapshot() { rememberPage(); return boardPages.slice(0, 20).map(function (p) { return { strokes: (p.strokes || []).slice(-800), paper: p.paper || 'plain' }; }); }
+    function updatePageNav() {
+        var label = $('#boardPageLabel'), prev = $('#boardPrev'), next = $('#boardNext'), paper = $('#boardPaper');
+        if (label) label.textContent = 'صفحة ' + (activePage + 1) + ' من ' + boardPages.length;
+        if (prev) prev.disabled = activePage <= 0;
+        if (next) next.disabled = activePage >= boardPages.length - 1;
+        if (paper) paper.value = activePaper;
+    }
+    function applyBoardPages(pages, page) {
+        if (Array.isArray(pages) && pages.length && pages.length <= 20) {
+            boardPages = pages.map(function (p) { return { strokes: Array.isArray(p.strokes) ? p.strokes.slice(-800) : [], paper: ['plain','lined','squared','coords'].indexOf(p.paper) >= 0 ? p.paper : 'plain' }; });
+        }
+        activePage = Math.max(0, Math.min(boardPages.length - 1, Number(page) || 0));
+        var current = boardPages[activePage] || { strokes: [], paper: 'plain' };
+        strokes = current.strokes; redoStack = []; activePaper = current.paper; remoteLive = {};
+        updatePageNav(); paintBoard();
+    }
+    function switchBoardPage(index, announce) {
+        rememberPage();
+        if (index < 0 || index >= boardPages.length) return;
+        activePage = index; strokes = boardPages[index].strokes; redoStack = []; activePaper = boardPages[index].paper || 'plain'; remoteLive = {};
+        updatePageNav(); paintBoard();
+        if (announce) broadcast({ t: 'board-pages', pages: pageSnapshot(), page: activePage });
     }
     function paintBoard() {
         var c = canvas.getContext('2d');
         if (!c) return;
         fitBoard();
-        c.setTransform(1, 0, 0, 1, 0, 0);
-        c.clearRect(0, 0, canvas.width, canvas.height);
-        c.setTransform(bv.dpr, 0, 0, bv.dpr, 0, 0);
-        strokes.forEach(function (s) { drawFull(c, s, bv.w, bv.h); });
+        c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, canvas.width, canvas.height);
+        c.setTransform(bv.dpr, 0, 0, bv.dpr, 0, 0); drawBoardPaper(c);
+        strokes.forEach(function (st) { drawFull(c, st, bv.w, bv.h); });
         Object.keys(remoteLive).forEach(function (k) { drawFull(c, remoteLive[k], bv.w, bv.h); });
-        c.globalCompositeOperation = 'source-over';
-        syncBoardButtons();
+        c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+        syncBoardButtons(); updatePageNav();
     }
     function norm(e) {
         var r = canvas.getBoundingClientRect();
@@ -2095,24 +2232,16 @@ body.is-room .pg { padding: 6px; }
     }
 
     canvas.addEventListener('pointerdown', function (e) {
-        var c = canvas.getContext('2d');
-        if (!c) return;
-        fitBoard();
-        try { canvas.setPointerCapture(e.pointerId); } catch (x) { /* synthetic pointer */ }
+        var c = canvas.getContext('2d'); if (!c) return;
+        fitBoard(); try { canvas.setPointerCapture(e.pointerId); } catch (x) { /* capture may be unavailable */ }
         var p = norm(e);
-        if (pen.shape) {
-            drawing = { id: 'l' + (++sidSeq), by: app.myId || 'me', color: pen.color, size: pen.size, erase: false, shape: pen.shape, points: [p, p] };
-            strokes.push(drawing);
-            paintBoard();
-            return;
-        }
-        drawing = { id: 'l' + (++sidSeq), by: app.myId || 'me', color: pen.color, size: pen.erase ? 22 : pen.size, erase: pen.erase, points: [p] };
-        strokes.push(drawing);
-        redoStack.length = 0;
-        pendingPts = [];
-        c.setTransform(bv.dpr, 0, 0, bv.dpr, 0, 0);
-        drawDot(c, p, drawing, bv.w, bv.h);
-        broadcast({ t: 'ds', sid: drawing.id, by: app.name, s: { color: drawing.color, size: drawing.size, erase: drawing.erase, p: p } });
+        drawing = { id: 'l' + (++sidSeq), by: app.myId || 'me', color: pen.color, size: pen.erase ? 22 : (pen.highlight ? 18 : pen.size), erase: pen.erase, highlight: pen.highlight, shape: pen.shape, points: [p] };
+        if (pen.shape) drawing.points.push(p);
+        strokes.push(drawing); redoStack.length = 0; pendingPts = [];
+        if (!pen.shape) {
+            c.setTransform(bv.dpr, 0, 0, bv.dpr, 0, 0); drawDot(c, p, drawing, bv.w, bv.h);
+            broadcast({ t: 'ds', page: activePage, sid: drawing.id, by: app.name, s: { color: drawing.color, size: drawing.size, erase: drawing.erase, highlight: drawing.highlight, p: p } });
+        } else paintBoard();
     });
     canvas.addEventListener('pointermove', function (e) {
         if (!drawing) return;
@@ -2130,15 +2259,12 @@ body.is-room .pg { padding: 6px; }
     function endStroke() {
         if (!drawing) return;
         if (drawing.shape) {
-            broadcast({ t: 'de', s: { color: drawing.color, size: drawing.size, erase: false, shape: drawing.shape, points: drawing.points.slice() } });
-            drawing = null;
-            paintBoard();
-            return;
+            broadcast({ t: 'de', page: activePage, s: { id: drawing.id, by: drawing.by, color: drawing.color, size: drawing.size, highlight: drawing.highlight, shape: drawing.shape, points: drawing.points.slice() } });
+            drawing = null; paintBoard(); return;
         }
-        if (pendingPts.length) { broadcast({ t: 'dp', sid: drawing.id, pts: pendingPts }); pendingPts = []; }
-        broadcast({ t: 'de', s: { color: drawing.color, size: drawing.size, erase: drawing.erase, points: drawing.points } });
-        drawing = null;
-        paintBoard();
+        if (pendingPts.length) { broadcast({ t: 'dp', page: activePage, sid: drawing.id, pts: pendingPts }); pendingPts = []; }
+        broadcast({ t: 'de', page: activePage, s: { id: drawing.id, by: drawing.by, color: drawing.color, size: drawing.size, erase: drawing.erase, highlight: drawing.highlight, points: drawing.points } });
+        drawing = null; paintBoard();
     }
     canvas.addEventListener('pointerup', endStroke);
     canvas.addEventListener('pointercancel', endStroke);
@@ -2158,41 +2284,35 @@ body.is-room .pg { padding: 6px; }
         }
     }
     function onBoardMsg(msg) {
+        if (msg.t === 'board-pages') { applyBoardPages(msg.pages, msg.page); return; }
         var c = canvas.getContext('2d');
         if (msg.t === 'ds') {
             if (msg.by && msg.by !== app.name) { if (whoTimer) clearTimeout(whoTimer); setBoardWho(msg.by + ' بتكتب على السبورة'); }
-            fitBoard();
-            remoteLive[msg.sid] = { color: msg.s.color, size: msg.s.size, erase: !!msg.s.erase, points: [msg.s.p] };
+            if (msg.page != null && msg.page !== activePage) return;
+            fitBoard(); remoteLive[msg.sid] = { color: msg.s.color, size: msg.s.size, erase: !!msg.s.erase, highlight: !!msg.s.highlight, points: [msg.s.p] };
             if (c) { c.setTransform(bv.dpr, 0, 0, bv.dpr, 0, 0); drawDot(c, msg.s.p, remoteLive[msg.sid], bv.w, bv.h); }
             return;
         }
         if (msg.t === 'dp') {
-            var live = remoteLive[msg.sid];
-            if (!live || !c) return;
-            (msg.pts || []).forEach(function (p) {
-                var prev = live.points[live.points.length - 1];
-                live.points.push(p);
-                c.setTransform(bv.dpr, 0, 0, bv.dpr, 0, 0);
-                drawSeg(c, prev, p, live, bv.w, bv.h);
-            });
-            return;
+            if (msg.page != null && msg.page !== activePage) return;
+            var live = remoteLive[msg.sid]; if (!live || !c) return;
+            (msg.pts || []).forEach(function (p) { var prev = live.points[live.points.length - 1]; live.points.push(p); c.setTransform(bv.dpr, 0, 0, bv.dpr, 0, 0); drawSeg(c, prev, p, live, bv.w, bv.h); }); return;
         }
         if (msg.t === 'de') {
-            delete remoteLive[msg.sid];
-            if (msg.s && msg.s.points) { strokes.push(msg.s); redoStack.length = 0; }
-            paintBoard();
-            setBoardWho('');
-            return;
+            if (msg.page != null && msg.page !== activePage) return;
+            delete remoteLive[msg.sid]; if (msg.s && msg.s.points) { strokes.push(msg.s); rememberPage(); redoStack.length = 0; }
+            paintBoard(); setBoardWho(''); return;
         }
         if (msg.t === 'undo') {
-            var by = msg.by || '';
-            var i = -1;
+            if (msg.page != null && msg.page !== activePage) return;
+            var by = msg.by || '', i = -1;
             for (var k = strokes.length - 1; k >= 0; k--) { if (!by || strokes[k].by === by) { i = k; break; } }
-            if (i >= 0) strokes.splice(i, 1);
-            paintBoard();
-            return;
+            if (i >= 0) strokes.splice(i, 1); rememberPage(); paintBoard(); return;
         }
-        if (msg.t === 'clear') { strokes.length = 0; redoStack.length = 0; remoteLive = {}; paintBoard(); }
+        if (msg.t === 'clear') {
+            if (msg.page != null && msg.page !== activePage) return;
+            strokes.length = 0; redoStack.length = 0; remoteLive = {}; rememberPage(); paintBoard();
+        }
     }
 
     var btnUndo = $('#btnUndo'), btnClear = $('#btnClear'), btnRedo = $('#btnRedo');
@@ -2204,8 +2324,9 @@ body.is-room .pg { padding: 6px; }
     syncBoardButtons();
 
     function setTool(name) {
-        pen.shape = (name === 'circle' || name === 'diamond' || name === 'line') ? name : null;
+        pen.shape = ['rectangle','square','circle','diamond','triangle','line','arrow','grid','arc'].indexOf(name) >= 0 ? name : null;
         pen.erase = (name === 'erase');
+        pen.highlight = (name === 'highlight');
         $$('.cls-btool[data-tool]').forEach(function (b) { b.classList.toggle('is-on', b.dataset.tool === name); });
         if (btnErase) btnErase.classList.toggle('is-on', pen.erase);
         if (name !== 'erase') $$('.cls-sw').forEach(function (sw) { /* keep colour */ });
@@ -2245,7 +2366,18 @@ body.is-room .pg { padding: 6px; }
         paintBoard();
         broadcast({ t: 'de', s: s });
     });
-    btnClear.addEventListener('click', function () { strokes.length = 0; redoStack.length = 0; remoteLive = {}; paintBoard(); broadcast({ t: 'clear' }); });
+    btnClear.addEventListener('click', function () { strokes.length = 0; redoStack.length = 0; remoteLive = {}; rememberPage(); paintBoard(); broadcast({ t: 'clear', page: activePage }); });
+    $('#boardPrev').addEventListener('click', function () { switchBoardPage(activePage - 1, true); });
+    $('#boardNext').addEventListener('click', function () { switchBoardPage(activePage + 1, true); });
+    $('#boardAddPage').addEventListener('click', function () {
+        if (boardPages.length >= 20) { note('وصلتِ للحد الأقصى: 20 صفحة.'); return; }
+        rememberPage(); boardPages.push({ strokes: [], paper: activePaper }); switchBoardPage(boardPages.length - 1, true);
+    });
+    $('#boardPaper').addEventListener('change', function () {
+        activePaper = ['plain','lined','squared','coords'].indexOf(this.value) >= 0 ? this.value : 'plain'; rememberPage(); paintBoard();
+        broadcast({ t: 'board-pages', pages: pageSnapshot(), page: activePage });
+    });
+    $$('[data-praise]').forEach(function (b) { b.addEventListener('click', function () { playSound(b.dataset.praise); var hint = $('#teacherPraiseStatus'); if (hint) { hint.textContent = b.dataset.praise; hint.hidden = false; setTimeout(function () { hint.hidden = true; }, 1500); } }); });
     $('#btnSave').addEventListener('click', function () {
         var out = document.createElement('canvas');
         out.width = canvas.width; out.height = canvas.height;
@@ -2265,6 +2397,57 @@ body.is-room .pg { padding: 6px; }
     });
     window.addEventListener('resize', paintBoard);
     window.addEventListener('orientationchange', function () { setTimeout(paintBoard, 250); });
+
+
+    /* ---------- scientific calculator: a small parser, never eval ---------- */
+    var calcDisplay = $('#calcDisplay'), calcResult = $('#calcResult'), calcDegrees = true;
+    function solveCalc(text) {
+        var tokens = String(text).replace(/π/g, 'pi').replace(/√/g, 'sqrt').match(/(?:\d*\.\d+|\d+\.?\d*|[A-Za-z]+|[()+\-*/^])/g) || [];
+        var pos = 0;
+        function peek() { return tokens[pos]; }
+        function take() { return tokens[pos++]; }
+        function expr() { var v = term(); while (peek() === '+' || peek() === '-') { var op = take(), r = term(); v = op === '+' ? v + r : v - r; } return v; }
+        function term() { var v = power(); while (peek() === '*' || peek() === '/') { var op = take(), r = power(); v = op === '*' ? v * r : v / r; } return v; }
+        function power() { var v = unary(); if (peek() === '^') { take(); v = Math.pow(v, power()); } return v; }
+        function unary() { if (peek() === '+') { take(); return unary(); } if (peek() === '-') { take(); return -unary(); } return primary(); }
+        function primary() {
+            var t = take();
+            if (!t) throw new Error('التعبير ناقص');
+            if (t === '(') { var v = expr(); if (take() !== ')') throw new Error('ناقص قوس إغلاق'); return v; }
+            if (/^(?:\d*\.\d+|\d+\.?\d*)$/.test(t)) return Number(t);
+            if (t === 'pi') return Math.PI;
+            if (/^(sin|cos|tan|log|sqrt)$/.test(t)) {
+                if (take() !== '(') throw new Error('اكتبي قوس بعد الدالة');
+                var a = expr(); if (take() !== ')') throw new Error('ناقص قوس إغلاق');
+                if (t === 'sin') return Math.sin(calcDegrees ? a * Math.PI / 180 : a);
+                if (t === 'cos') return Math.cos(calcDegrees ? a * Math.PI / 180 : a);
+                if (t === 'tan') return Math.tan(calcDegrees ? a * Math.PI / 180 : a);
+                if (t === 'log') return Math.log10(a);
+                return Math.sqrt(a);
+            }
+            throw new Error('راجعي الأرقام والرموز');
+        }
+        if (!tokens.length) throw new Error('اكتبي تعبيرًا أولًا');
+        var answer = expr();
+        if (pos !== tokens.length || !Number.isFinite(answer)) throw new Error('التعبير غير صالح');
+        return answer;
+    }
+    $$('.cls-calc__keys [data-calc]').forEach(function (b) {
+        b.addEventListener('click', function () {
+            var v = b.dataset.calc;
+            if (v === '=') {
+                try { var result = solveCalc(calcDisplay.value); calcDisplay.value = String(Number(result.toPrecision(12))); calcResult.textContent = 'النتيجة: ' + calcDisplay.value; }
+                catch (e) { calcResult.textContent = e.message; }
+            } else {
+                if (v === 'pi') v = 'π';
+                calcDisplay.value += v;
+                calcDisplay.focus();
+            }
+        });
+    });
+    $('#calcClear').addEventListener('click', function () { calcDisplay.value = ''; calcResult.textContent = 'اكتبي تعبيرًا ثم اضغطي =.'; calcDisplay.focus(); });
+    $('#calcAngle').addEventListener('click', function () { calcDegrees = !calcDegrees; this.textContent = calcDegrees ? 'درجات' : 'راديان'; calcResult.textContent = calcDegrees ? 'الزوايا بالدرجات.' : 'الزوايا بالراديان.'; });
+    calcDisplay.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); var b = document.querySelector('[data-calc="="]'); if (b) b.click(); } });
 
     /* ---------- timer, synced from the teacher ---------- */
     var LESSON = 45 * 60, CIRC = 2 * Math.PI * 34;
@@ -2660,7 +2843,7 @@ body.is-room .pg { padding: 6px; }
             var ss = document.getElementById('shareScreen');
             if (ss) { ss.disabled = true; ss.classList.add('is-off'); }
             var sn = document.getElementById('shareNote');
-            if (sn) sn.textContent = 'مشاركة الشاشة مش موجودة في متصفح الموبايل والتابلت. البديل: السبورة (بتشتغل مع الطالبات في نفس اللحظة) أو صورة من الجهاز أو صورة ورقة بالكاميرا.';
+            if (sn) sn.textContent = 'مشاركة الشاشة غير متاحة من متصفح الموبايل أو التابلت. البديل: شاركي ملف PDF أو صورة داخل الحصة، أو استخدمي السبورة المشتركة.';
         }
         renderSelf();
         refreshPeople();
@@ -2677,49 +2860,52 @@ body.is-room .pg { padding: 6px; }
             b.setAttribute('aria-selected', on ? 'true' : 'false');
         });
         $$('[data-panel]').forEach(function (pn) { pn.hidden = pn.dataset.panel !== name; });
-        if (window.matchMedia && window.matchMedia('(max-width: 899px)').matches) {
-            var open = document.body.classList.contains('panel-open');
-            if (open && app.lastPanel === name) document.body.classList.remove('panel-open');
-            else document.body.classList.add('panel-open');
-            app.lastPanel = name;
-        }
+        var open = document.body.classList.contains('panel-open');
+        if (open && app.lastPanel === name) document.body.classList.remove('panel-open');
+        else document.body.classList.add('panel-open');
+        app.lastPanel = name;
     }
     var panelClose = $('#panelClose');
     if (panelClose) panelClose.addEventListener('click', function () { document.body.classList.remove('panel-open'); });
 
-    function present(data, from) {
+    function present(data, from, kind) {
         if (!data) return;
-        $('#presentImg').src = data;
+        var isPdf = kind === 'pdf' || String(data).indexOf('data:application/pdf') === 0;
+        $('#presentImg').hidden = isPdf;
+        $('#presentPdf').hidden = !isPdf;
+        if (isPdf) $('#presentPdf').src = data;
+        else $('#presentImg').src = data;
         $('#presentFrom').textContent = from ? ('من ' + from) : '';
         openSheet('present');
     }
-
     function onPickImage(ev) {
-        var f = ev.target.files && ev.target.files[0];
-        ev.target.value = '';
+        var f = ev.target.files && ev.target.files[0]; ev.target.value = '';
         if (!f) return;
-        var url = URL.createObjectURL(f);
-        var img = new Image();
+        if (f.type === 'application/pdf') {
+            if (f.size > 2 * 1024 * 1024) { note('ملف PDF أكبر من 2 ميجابايت. اختاري نسخة أصغر عشان توصل للطالبات.'); return; }
+            var reader = new FileReader();
+            reader.onload = function () { var data = String(reader.result || ''); present(data, app.name, 'pdf'); broadcast({ t: 'present', data: data, from: app.name, kind: 'pdf' }); };
+            reader.onerror = function () { note('ملف PDF مش اتقري. جربي ملف تاني.'); };
+            reader.readAsDataURL(f); return;
+        }
+        if (!f.type || f.type.indexOf('image/') !== 0) { note('اختاري ملف PDF أو صورة.'); return; }
+        var url = URL.createObjectURL(f), img = new Image();
         img.onload = function () {
             var max = 1280, w = img.width, h = img.height;
             if (Math.max(w, h) > max) { var k = max / Math.max(w, h); w = Math.round(w * k); h = Math.round(h * k); }
-            var c = document.createElement('canvas');
-            c.width = w; c.height = h;
+            var c = document.createElement('canvas'); c.width = w; c.height = h;
             var g = c.getContext('2d');
-            if (!g) { note('الصورة مش اتقريت.'); return; }
-            g.fillStyle = '#fff'; g.fillRect(0, 0, w, h);
-            g.drawImage(img, 0, 0, w, h);
-            var data = c.toDataURL('image/jpeg', 0.82);
-            URL.revokeObjectURL(url);
-            present(data, app.name);
-            broadcast({ t: 'present', data: data, from: app.name });
+            if (!g) { URL.revokeObjectURL(url); note('الصورة مش اتقريت.'); return; }
+            g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.drawImage(img, 0, 0, w, h);
+            var data = c.toDataURL('image/jpeg', 0.82); URL.revokeObjectURL(url);
+            present(data, app.name, 'image'); broadcast({ t: 'present', data: data, from: app.name, kind: 'image' });
         };
         img.onerror = function () { URL.revokeObjectURL(url); note('الصورة مش اتقريت. جربي صورة تانية.'); };
         img.src = url;
     }
 
     /* ---------- floating sheets ---------- */
-    var SHEETS = ['share', 'board', 'timer', 'record', 'present', 'join', 'pin'];
+    var SHEETS = ['share', 'board', 'timer', 'record', 'present', 'join', 'pin', 'calculator'];
     function openSheet(name) {
         SHEETS.forEach(function (n) {
             var m = document.getElementById('modal-' + n);
@@ -2735,6 +2921,7 @@ body.is-room .pg { padding: 6px; }
             if (m) m.hidden = true;
         });
         document.body.classList.remove('has-sheet');
+        if ($('#presentPdf')) $('#presentPdf').src = '';
     }
     $$('[data-open]').forEach(function (el) {
         el.addEventListener('click', function () { openSheet(el.dataset.open); });
@@ -2917,12 +3104,20 @@ body.is-room .pg { padding: 6px; }
         else reacquire();
     }
 
+    /* ---------- role-specific classroom hints and teacher tools ---------- */
+    function applyRoleOnlyUI() {
+        var nameHint = $('#chatNameHint'), praise = $('#teacherPraise');
+        if (nameHint) nameHint.hidden = app.role !== 'student';
+        if (praise) praise.hidden = app.role !== 'teacher';
+    }
+
     /* ---------- gate ---------- */
     function startHost(fixedCode) {
         if (app.role) return;
         gateError('');
         app.role = 'teacher';
         app.name = TEACHER_NAME;
+        applyRoleOnlyUI();
         closeSheets();
         status('بفتح الكاميرا والمايك…', 'wait');
         getUserStream().then(function (s) {
@@ -2966,6 +3161,7 @@ body.is-room .pg { padding: 6px; }
         if (code.length < 4) { gateError('اكتبي كود الحصة كامل.'); return; }
         app.role = 'student';
         app.name = name;
+        applyRoleOnlyUI();
         app.code = code;
         closeSheets();
         status('بندخل الحصة…', 'wait');
