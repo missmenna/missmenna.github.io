@@ -243,11 +243,31 @@
     PENS.forEach(p => {
       const b = document.createElement('button');
       b.className = 'pbtn' + (p.id === 'pen' ? ' on' : ''); b.dataset.pen = p.id; b.title = p.label;
-      b.innerHTML = svg(p.icon) + '<span>' + p.label + '</span>';
+      b.title = p.label;
+      const cv = document.createElement('canvas'); cv.className = 'pv';
+      b.appendChild(cv);
       b.onclick = () => { ink.setTool(p.id); setToolUI(p.id); if (innerWidth < 700) togglePanel(false); };
       wrap.appendChild(b);
     });
   }
+  function drawPreviews() {
+    const color = ink ? ink.S.color : '#111827';
+    $$('#penList .pbtn').forEach(btn => {
+      const id = btn.dataset.pen; const cv = btn.querySelector('canvas'); if (!cv) return;
+      const w = 74, h = 26, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = w * dpr; cv.height = h * dpr; cv.style.width = w + 'px'; cv.style.height = h + 'px';
+      const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+      if (id === 'dropper') {
+        g.fillStyle = color; g.beginPath(); g.arc(w / 2, h / 2, 7, 0, 7); g.fill();
+        g.strokeStyle = 'rgba(120,120,140,.5)'; g.lineWidth = 1; g.stroke(); return;
+      }
+      const pts = [];
+      if (id === 'ruler') { pts.push({ x: 5, y: h - 7, p: .5 }, { x: w - 5, y: 7, p: .5 }); }
+      else for (let i = 0; i <= 26; i++) { const t = i / 26; pts.push({ x: 5 + (w - 10) * t, y: h / 2 + Math.sin(t * Math.PI * 2) * 5.5, p: 0.45 + 0.25 * Math.sin(t * 3) }); }
+      InkRender.drawStroke(g, { tool: id === 'ruler' ? 'pen' : id, color, size: 2.1, pts });
+    });
+  }
+
   function buildShapeList() {
     const wrap = $('#shapeList'); if (!wrap) return;
     wrap.innerHTML = '';
@@ -266,7 +286,7 @@
       PALETTE.forEach((c, i) => {
         const d = document.createElement('button');
         d.className = 'tbdot' + (i === 0 ? ' on' : ''); d.style.background = c; d.title = c;
-        d.onclick = () => { ink.setColor(c); markSwatch(null, c); };
+        d.onclick = () => { ink.setColor(c); markSwatch(null, c); refreshPreviews(); };
         tb.appendChild(d);
       });
     }
@@ -274,7 +294,7 @@
     PALETTE.forEach((c, i) => {
       const b = document.createElement('button'); b.className = 'sw' + (i === 0 ? ' on' : '');
       b.style.background = c; b.dataset.color = c;
-      b.onclick = () => { ink.setColor(c); markSwatch(b); };
+      b.onclick = () => { ink.setColor(c); markSwatch(b); refreshPreviews(); };
       sw.appendChild(b);
     });
     const sz = $('#sizes') || $('#sizeList'); sz.innerHTML = '';
@@ -294,12 +314,81 @@
   };
   const markSize = b => { $$('.sz').forEach(x => x.classList.remove('on')); b.classList.add('on'); };
   const narrow = () => innerWidth < 700;
+  let dock = 'right', idleTimer = 0;
+  function applyDock() {
+    const p = $('#penPanel'), ed = $('#editor');
+    if (!p) return;
+    p.classList.remove('dock-right', 'dock-left', 'dock-bottom');
+    p.classList.add('dock-' + dock);
+    p.style.left = p.style.top = p.style.right = p.style.bottom = '';
+    ed.classList.remove('panel-right', 'panel-left', 'panel-bottom');
+    const stage = $('#stage');
+    if (stage) { stage.style.marginRight = ''; stage.style.marginLeft = ''; stage.style.marginBottom = ''; }
+    if (!p.classList.contains('hidden')) {
+      ed.classList.add('panel-' + dock);
+      if (stage) {
+        if (dock === 'bottom') stage.style.marginBottom = Math.min(p.offsetHeight + 16, innerHeight * 0.5) + 'px';
+        else if (dock === 'right') stage.style.marginRight = (p.offsetWidth + 18) + 'px';
+        else stage.style.marginLeft = (p.offsetWidth + 18) + 'px';
+      }
+    }
+    if (ink) setTimeout(() => ink.resize(), 240);
+  }
   function togglePanel(force) {
     const p = $('#penPanel');
     const show = force === undefined ? p.classList.contains('hidden') : force;
     p.classList.toggle('hidden', !show);
     $('#panelToggle').classList.toggle('on', show);
+    applyDock();
+    if (show) { refreshPreviews(); wakePanel(); }
+    else {
+      $('#editor').classList.remove('panel-right', 'panel-left', 'panel-bottom');
+      const st = $('#stage'); if (st) { st.style.marginRight = ''; st.style.marginLeft = ''; st.style.marginBottom = ''; }
+      if (ink) setTimeout(() => ink.resize(), 240);
+    }
   }
+  function wakePanel() {
+    const p = $('#penPanel'); if (!p) return;
+    p.classList.remove('dim');
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => { if (!$('#penPanel').classList.contains('hidden')) $('#penPanel').classList.add('dim'); }, 2600);
+  }
+  function makeDraggable() {
+    const p = $('#penPanel'), tabs = p.querySelector('.ptabs'), handle = p.querySelector('#panelHandle');
+    let st = null;
+    const dragStart = e => {
+      if (e.target.tagName === 'BUTTON') return;
+      const r = p.getBoundingClientRect();
+      st = { dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, h: r.height };
+      p.classList.add('dragging');
+      p.style.left = r.left + 'px'; p.style.top = r.top + 'px'; p.style.right = 'auto'; p.style.bottom = 'auto';
+      tabs.setPointerCapture(e.pointerId);
+    };
+    handle.addEventListener('pointerdown', dragStart);
+    tabs.addEventListener('pointerdown', dragStart);
+    tabs.addEventListener('pointermove', e => {
+      if (!st) return;
+      const x = Math.max(4, Math.min(innerWidth - st.w - 4, e.clientX - st.dx));
+      const y = Math.max(48, Math.min(innerHeight - st.h - 8, e.clientY - st.dy));
+      p.style.left = x + 'px'; p.style.top = y + 'px';
+    });
+    const end = () => {
+      if (!st) return;
+      st = null; p.classList.remove('dragging');
+      const r = p.getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      dock = cy > innerHeight * 0.62 ? 'bottom' : (cx > innerWidth / 2 ? 'right' : 'left');
+      try { localStorage.setItem('wq-dock', dock); } catch (err) { }
+      applyDock();
+    };
+    tabs.addEventListener('pointerup', end);
+    tabs.addEventListener('pointercancel', end);
+    p.addEventListener('pointerenter', wakePanel);
+    p.addEventListener('pointerdown', () => { if (p.classList.contains('dim')) wakePanel(); });
+    document.addEventListener('pointerdown', e => { if (!p.contains(e.target)) wakePanel(); }, true);
+  }
+
+  function refreshPreviews() { try { drawPreviews(); } catch (e) { } }
 
   function setToolUI(tool) {
     $$('.tool').forEach(b => b.classList.toggle('on', b.dataset.tool === tool));
@@ -419,6 +508,8 @@
     $('#expPng').onclick = exportPNG; $('#expPdfAll').onclick = exportPDF; $('#expPngAll').onclick = exportPNGAll;
     $('#expName').onchange = e => { state.nameOn = e.target.checked; $('#nameBtn').classList.toggle('on', state.nameOn); };
     $('#imgBtn').onclick = () => $('#imgInput').click();
+    try { dock = localStorage.getItem('wq-dock') || (narrow() ? 'bottom' : 'right'); } catch (e) { }
+    makeDraggable(); applyDock();
     $('#panelToggle').onclick = () => togglePanel();
     $('#panelClose').onclick = () => togglePanel(false);
     $$('.ptab').forEach(t => t.onclick = () => {
@@ -438,7 +529,7 @@
       const el = document.querySelector('.group[data-grp="' + grp + '"]');
       if (el) el.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
     });
-    $('#customColor').oninput = e => { ink.setColor(e.target.value); };
+    $('#customColor').oninput = e => { ink.setColor(e.target.value); refreshPreviews(); };
     initTheme();
     [$('#themeBtn'), $('#themeBtnLib')].forEach(b => { if (b) b.onclick = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', true); });
     const fsBtn = btn => btn && (btn.onclick = async () => {
@@ -490,6 +581,7 @@
 
   /* ---------- theme ---------- */
   function applyTheme(t) {
+    setTimeout(() => { if (typeof drawPreviews === 'function') { try { drawPreviews(); } catch (e) { } } }, 60);
     document.documentElement.dataset.theme = t;
     const icon = t === 'dark' ? 'sun' : 'moon';
     [$('#themeBtn'), $('#themeBtnLib')].forEach(b => { const u = b && b.querySelector('use'); if (u) u.setAttribute('href', '#i-' + icon); });
@@ -511,7 +603,7 @@
   /* ---------- boot ---------- */
   async function boot() {
     await DB.ready();
-    wire(); buildPalette(); buildPenList(); buildShapeList();
+    wire(); buildPalette(); buildPenList(); buildShapeList(); drawPreviews();
     $('#gridBtn').classList.add('on');
     await loadLibrary();
     window.__app = { state, ink: () => ink, openDoc, createBlank, importPdfs, exportPNG, exportPDF, exportPNGAll };
