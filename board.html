@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#FBF8FF">
+<title>سبورة العماد</title>
+<style>
+  :root{
+    --bg:#FBF8FF;
+    --purple:#6B4FA8;
+    --purple-soft:#EDE6FA;
+    --brick:#C75B39;
+    --ink:#2B2340;
+    --line:#DED3F2;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{
+    margin:0;padding:0;height:100%;
+    background:var(--bg);color:var(--ink);
+    font-family:"Cairo","Tajawal","Segoe UI",Tahoma,system-ui,-apple-system,"Noto Naskh Arabic",sans-serif;
+    overscroll-behavior:none;
+    touch-action:manipulation;
+    -webkit-user-select:none;user-select:none;
+  }
+  body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;}
+
+  header#top{
+    flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;
+    gap:8px;padding:6px 12px;background:var(--bg);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex;flex-direction:column;line-height:1.25;min-width:0;}
+  .brand .name{font-size:12px;font-weight:600;color:var(--purple);}
+  .brand .logo{font-size:11px;color:var(--ink);opacity:.7;}
+  header#top .hint{font-size:11px;color:var(--ink);opacity:.55;}
+
+  .banner{
+    flex:0 0 auto;display:flex;align-items:center;gap:8px;
+    margin:6px 10px 0;padding:7px 10px;
+    background:var(--purple-soft);border:1px solid var(--line);border-radius:12px;
+    font-size:12px;color:var(--ink);
+  }
+  .banner span{flex:1;min-width:0;line-height:1.4;}
+  .banner button{
+    flex:0 0 auto;border:0;background:var(--purple);color:#fff;
+    font:inherit;font-size:11px;padding:5px 10px;border-radius:999px;
+  }
+  .banner.hidden{display:none;}
+
+  main#stage{flex:1 1 auto;position:relative;min-height:0;margin:6px 8px 0;}
+  canvas#board{
+    display:block;width:100%;height:100%;
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    touch-action:none;
+  }
+
+  nav#tools{
+    flex:0 0 auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+    padding:8px 8px calc(8px + env(safe-area-inset-bottom));
+  }
+  .group{
+    display:flex;align-items:center;gap:4px;
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px;
+  }
+  .group .lbl{font-size:11px;color:var(--ink);opacity:.6;padding:0 4px;}
+  button.tool{
+    border:1px solid transparent;background:#fff;color:var(--ink);
+    font:inherit;font-size:12px;line-height:1;
+    min-height:44px;min-width:44px;padding:0 10px;border-radius:10px;
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;
+    transition:background .12s,border-color .12s;
+  }
+  button.tool:active{background:var(--purple-soft);}
+  button.tool.on{background:var(--purple-soft);border-color:var(--purple);color:var(--purple);font-weight:600;}
+  button.tool.wide{min-width:auto;}
+
+  .swatch{width:20px;height:20px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);}
+  .swatch.purple{background:var(--purple);}
+  .swatch.brick{background:var(--brick);}
+
+  .size-dot{background:var(--ink);border-radius:50%;display:block;}
+  button.tool[data-size="2.5"] .size-dot{width:5px;height:5px;}
+  button.tool[data-size="5"] .size-dot{width:9px;height:9px;}
+  button.tool[data-size="9"] .size-dot{width:14px;height:14px;}
+  button.tool.on .size-dot{background:var(--purple);}
+
+  .eraser-ico{
+    width:18px;height:14px;border:2px solid currentColor;border-radius:3px;
+    transform:rotate(-20deg);
+  }
+
+  /* تأكيد مسح الكل */
+  #confirm{
+    position:fixed;inset:0;background:rgba(43,35,64,.45);
+    display:none;align-items:center;justify-content:center;padding:20px;z-index:50;
+  }
+  #confirm.show{display:flex;}
+  #confirm .box{
+    background:#fff;border-radius:18px;padding:18px 18px 14px;max-width:320px;width:100%;
+    text-align:center;box-shadow:0 10px 30px rgba(43,35,64,.25);
+  }
+  #confirm p{margin:0 0 14px;font-size:14px;line-height:1.5;}
+  #confirm .row{display:flex;gap:8px;}
+  #confirm button{
+    flex:1;min-height:46px;border-radius:12px;font:inherit;font-size:13px;border:1px solid var(--line);
+    background:#fff;color:var(--ink);
+  }
+  #confirm button.danger{background:var(--brick);border-color:var(--brick);color:#fff;font-weight:600;}
+
+  body.immersive .banner{display:none;}
+  body.immersive header#top{padding:3px 12px;}
+  body.immersive main#stage{margin:6px;}
+
+  @media (max-width:420px){
+    button.tool{font-size:11px;padding:0 8px;min-width:40px;}
+    .group .lbl{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="brand">
+    <span class="name">ميس منة الله عماد</span>
+    <span class="logo">العماد × الرياضيات</span>
+  </div>
+  <span class="hint">سبورة سريعة</span>
+</header>
+
+<div class="banner" id="banner">
+  <span>سجّلي الشاشة من التابلت وانتي بتحلي، والصوت بيروح مع التسجيل</span>
+  <button id="bannerClose" type="button">إخفاء</button>
+</div>
+
+<main id="stage">
+  <canvas id="board"></canvas>
+</main>
+
+<nav id="tools">
+  <div class="group" role="group" aria-label="اللون">
+    <button class="tool on" type="button" data-color="#6B4FA8" aria-label="لون بنفسجي">
+      <span class="swatch purple"></span>
+    </button>
+    <button class="tool" type="button" data-color="#C75B39" aria-label="لون طوبي">
+      <span class="swatch brick"></span>
+    </button>
+  </div>
+
+  <div class="group" role="group" aria-label="حجم القلم">
+    <span class="lbl">القلم</span>
+    <button class="tool on" type="button" data-size="2.5" aria-label="قلم رفيع"><span class="size-dot"></span></button>
+    <button class="tool" type="button" data-size="5" aria-label="قلم وسط"><span class="size-dot"></span></button>
+    <button class="tool" type="button" data-size="9" aria-label="قلم تخين"><span class="size-dot"></span></button>
+  </div>
+
+  <div class="group">
+    <button class="tool wide" type="button" id="eraserBtn" aria-label="أستيك">
+      <span class="eraser-ico"></span> أستيك
+    </button>
+  </div>
+
+  <div class="group">
+    <button class="tool wide" type="button" id="undoBtn">تراجع</button>
+    <button class="tool wide" type="button" id="clearBtn">مسح الكل</button>
+    <button class="tool wide" type="button" id="zoomBtn">تكبير</button>
+  </div>
+</nav>
+
+<div id="confirm" role="dialog" aria-modal="true" aria-labelledby="confirmTxt">
+  <div class="box">
+    <p id="confirmTxt">هتمسحي السبورة كلها. متأكدة؟</p>
+    <div class="row">
+      <button type="button" class="danger" id="confirmYes">امسحي</button>
+      <button type="button" id="confirmNo">رجوع</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var canvas = document.getElementById('board');
+  var ctx = canvas.getContext('2d', { alpha: true });
+  var stage = document.getElementById('stage');
+  var banner = document.getElementById('banner');
+  var confirmBox = document.getElementById('confirm');
+
+  var PEN_COLORS = { purple:'#6B4FA8', brick:'#C75B39' };
+  var ERASER_SIZE = 26;
+  var STORE_KEY = 'al-emad-board-v1';
+
+  var state = {
+    tool: 'pen',          // pen | eraser
+    color: PEN_COLORS.purple,
+    size: 2.5,
+    strokes: [],          // {tool, color, size, pts:[{x,y}]}
+    current: null,
+    activePointer: null,
+    W: 0, H: 0, dpr: 1
+  };
+
+  /* ---------- sizing ---------- */
+  function resize(){
+    var rect = stage.getBoundingClientRect();
+    var w = Math.max(1, Math.round(rect.width));
+    var h = Math.max(1, Math.round(rect.height));
+    var dpr = Math.min(window.devicePixelRatio || 1, 3);
+    if (w === state.W && h === state.H && dpr === state.dpr) return;
+    state.W = w; state.H = h; state.dpr = dpr;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+    redraw();
+  }
+
+  /* ---------- drawing ---------- */
+  function applyStyle(c, s){
+    c.lineCap = 'round';
+    c.lineJoin = 'round';
+    c.lineWidth = s.size;
+    if (s.tool === 'eraser'){
+      c.globalCompositeOperation = 'destination-out';
+      c.strokeStyle = '#000';
+      c.fillStyle = '#000';
+    } else {
+      c.globalCompositeOperation = 'source-over';
+      c.strokeStyle = s.color;
+      c.fillStyle = s.color;
+    }
+  }
+  function dot(c, s, p){
+    applyStyle(c, s);
+    c.beginPath();
+    c.arc(p.x, p.y, Math.max(0.6, s.size / 2), 0, Math.PI * 2);
+    c.fill();
+  }
+  function segment(c, s, a, b){
+    applyStyle(c, s);
+    c.beginPath();
+    c.moveTo(a.x, a.y);
+    c.lineTo(b.x, b.y);
+    c.stroke();
+  }
+  function clearCanvas(){
+    ctx.save();
+    ctx.setTransform(1,0,0,1,0,0);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.restore();
+  }
+  function redraw(){
+    ctx.save();
+    ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.clearRect(0, 0, state.W, state.H);
+    ctx.restore();
+
+    ctx.save();
+    ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
+    for (var i = 0; i < state.strokes.length; i++) {
+      var s = state.strokes[i];
+      var pts = s.pts;
+      if (pts.length === 1) { dot(ctx, s, pts[0]); continue; }
+      for (var j = 1; j < pts.length; j++) segment(ctx, s, pts[j-1], pts[j]);
+    }
+    ctx.restore();
+  }
+
+  /* ---------- input ---------- */
+  function pos(e){
+    var r = canvas.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+
+  function startStroke(p){
+    state.current = {
+      tool: state.tool,
+      color: state.color,
+      size: state.tool === 'eraser' ? ERASER_SIZE : state.size,
+      pts: [p]
+    };
+    ctx.save();
+    ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
+    dot(ctx, state.current, p);
+    ctx.restore();
+  }
+
+  function extendStroke(p){
+    var s = state.current;
+    if (!s) return;
+    var last = s.pts[s.pts.length - 1];
+    var dx = p.x - last.x, dy = p.y - last.y;
+    if (dx*dx + dy*dy < 0.25) return;
+    s.pts.push(p);
+    ctx.save();
+    ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
+    segment(ctx, s, last, p);
+    ctx.restore();
+  }
+
+  function endStroke(){
+    if (state.current && state.current.pts.length) {
+      state.strokes.push(state.current);
+      save();
+    }
+    state.current = null;
+    state.activePointer = null;
+  }
+
+  canvas.addEventListener('pointerdown', function(e){
+    if (state.activePointer !== null) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    state.activePointer = e.pointerId;
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+    startStroke(pos(e));
+    e.preventDefault();
+  }, { passive: false });
+
+  canvas.addEventListener('pointermove', function(e){
+    if (state.activePointer === null || e.pointerId !== state.activePointer) return;
+    var evs = (e.getCoalescedEvents && e.getCoalescedEvents()) || [];
+    if (!evs.length) evs = [e];
+    for (var i = 0; i < evs.length; i++) extendStroke(pos(evs[i]));
+    e.preventDefault();
+  }, { passive: false });
+
+  function up(e){
+    if (state.activePointer === null || (e && e.pointerId !== state.activePointer)) return;
+    endStroke();
+  }
+  canvas.addEventListener('pointerup', up);
+  canvas.addEventListener('pointercancel', up);
+  canvas.addEventListener('lostpointercapture', up);
+  canvas.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+
+  /* ---------- persistence ---------- */
+  function save(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state.strokes)); } catch (err) {}
+  }
+  function load(){
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      var arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return;
+      state.strokes = arr.filter(function(s){
+        return s && Array.isArray(s.pts) && s.pts.length;
+      }).map(function(s){
+        return {
+          tool: s.tool === 'eraser' ? 'eraser' : 'pen',
+          color: s.color || PEN_COLORS.purple,
+          size: +s.size || 2.5,
+          pts: s.pts.map(function(p){ return { x: +p.x, y: +p.y }; })
+        };
+      });
+    } catch (err) { state.strokes = []; }
+  }
+
+  /* ---------- tools UI ---------- */
+  var colorBtns = document.querySelectorAll('[data-color]');
+  var sizeBtns = document.querySelectorAll('[data-size]');
+  var eraserBtn = document.getElementById('eraserBtn');
+  var undoBtn = document.getElementById('undoBtn');
+  var clearBtn = document.getElementById('clearBtn');
+  var zoomBtn = document.getElementById('zoomBtn');
+
+  function setTool(t){
+    state.tool = t;
+    eraserBtn.classList.toggle('on', t === 'eraser');
+  }
+
+  Array.prototype.forEach.call(colorBtns, function(b){
+    b.addEventListener('click', function(){
+      state.color = b.getAttribute('data-color');
+      Array.prototype.forEach.call(colorBtns, function(o){ o.classList.toggle('on', o === b); });
+      setTool('pen');
+    });
+  });
+
+  Array.prototype.forEach.call(sizeBtns, function(b){
+    b.addEventListener('click', function(){
+      state.size = parseFloat(b.getAttribute('data-size'));
+      Array.prototype.forEach.call(sizeBtns, function(o){ o.classList.toggle('on', o === b); });
+      setTool('pen');
+    });
+  });
+
+  eraserBtn.addEventListener('click', function(){
+    setTool(state.tool === 'eraser' ? 'pen' : 'eraser');
+  });
+
+  undoBtn.addEventListener('click', function(){
+    if (!state.strokes.length) return;
+    state.strokes.pop();
+    redraw();
+    save();
+  });
+
+  clearBtn.addEventListener('click', function(){ confirmBox.classList.add('show'); });
+  document.getElementById('confirmNo').addEventListener('click', function(){
+    confirmBox.classList.remove('show');
+  });
+  document.getElementById('confirmYes').addEventListener('click', function(){
+    state.strokes = [];
+    state.current = null;
+    clearCanvas();
+    save();
+    confirmBox.classList.remove('show');
+  });
+
+  function setZoom(on){
+    document.body.classList.toggle('immersive', on);
+    zoomBtn.textContent = on ? 'تصغير' : 'تكبير';
+    setTimeout(resize, 120);
+    setTimeout(resize, 450);
+  }
+
+  zoomBtn.addEventListener('click', function(){
+    var root = document.documentElement;
+    var want = !document.body.classList.contains('immersive');
+    setZoom(want);
+    try {
+      if (want) {
+        if (root.requestFullscreen) root.requestFullscreen().catch(function(){});
+        else if (root.webkitRequestFullscreen) root.webkitRequestFullscreen();
+      } else if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(function(){});
+      } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
+      }
+    } catch (err) {}
+  });
+
+  document.addEventListener('fullscreenchange', function(){
+    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+      if (document.body.classList.contains('immersive')) setZoom(false);
+    }
+    setTimeout(resize, 150);
+  });
+
+  var bannerClose = document.getElementById('bannerClose');
+  try { if (localStorage.getItem(STORE_KEY + ':banner') === 'off') banner.classList.add('hidden'); } catch (err) {}
+  bannerClose.addEventListener('click', function(){
+    banner.classList.add('hidden');
+    try { localStorage.setItem(STORE_KEY + ':banner', 'off'); } catch (err) {}
+    setTimeout(resize, 120);
+  });
+
+  window.addEventListener('resize', resize);
+  window.addEventListener('orientationchange', function(){ setTimeout(resize, 250); });
+
+  /* ---------- boot ---------- */
+  load();
+  resize();
+  if (window.ResizeObserver) {
+    new ResizeObserver(function(){ resize(); }).observe(stage);
+  }
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) resize(); });
+})();
+</script>
+</body>
+</html>
