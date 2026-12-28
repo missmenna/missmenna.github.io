@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-build="20261228e">
+<html lang="ar" dir="rtl" data-build="20261228f">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2650,7 +2650,9 @@ body:not(.is-room) #teacherPraiseDock, body.is-student #teacherPraiseDock { disp
         if (running) startTicker();
         paintTimer(); sendTimer();
     }
-    timerModeSelect.addEventListener('change', function () { syncTimerControls(); });
+    timerModeSelect.addEventListener('change', function () {
+        if (timerMinutesRow) timerMinutesRow.hidden = this.value !== 'down';
+    });
     $('#timerApply').addEventListener('click', applyTimerSettings);
     timerGo.addEventListener('click', function () {
         if (app.role !== 'teacher' || timerMode === 'up') return;
