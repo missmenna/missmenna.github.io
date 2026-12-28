@@ -1128,6 +1128,7 @@ body.is-room .pg { padding: 6px; }
                     <button type="button" class="cls-btool is-on" data-tool="pen" data-icon="pen" data-size="18" aria-label="قلم" title="قلم"></button>
                     <button type="button" class="cls-btool" data-tool="circle" data-icon="circle" data-size="18" aria-label="دايرة" title="دايرة"></button>
                     <button type="button" class="cls-btool" data-tool="diamond" data-icon="diamond" data-size="18" aria-label="معين" title="معين"></button>
+                    <button type="button" class="cls-btool" data-tool="line" data-icon="ruler" data-size="18" aria-label="مسطرة" title="مسطرة (خط مستقيم)"></button>
                     <span class="cls-bsep"></span>
                     <button type="button" class="cls-sw is-on" data-color="#7c5cf0" style="background:#7c5cf0" aria-label="لون بنفسجي"></button>
                     <button type="button" class="cls-sw" data-color="#e8443f" style="background:#e8443f" aria-label="لون أحمر"></button>
@@ -1250,6 +1251,7 @@ body.is-room .pg { padding: 6px; }
         pen: '<path d="M5.2 18.8h3.1L18.5 8.6a1.9 1.9 0 0 0-2.7-2.7L5.6 16.1z"/><path d="M14.9 7 17 9.1"/>',
         circle: '<circle cx="12" cy="12" r="7.2"/>',
         diamond: '<path d="M12 4.6 19.4 12 12 19.4 4.6 12z"/>',
+        ruler: '<path d="M4.2 15.6 15.6 4.2l4.2 4.2L8.4 19.8z"/><path d="M7.2 12.6l1.7 1.7M9.9 9.9l1.7 1.7M12.6 7.2l1.7 1.7"/>',
         redo: '<path d="M16.4 8.4 19.6 11.6l-3.2 3.2"/><path d="M19.6 11.6h-9.4a5.4 5.4 0 0 0 0 10.8"/>',
         eraser: '<path d="M4.8 16.4 12 9.2l4.8 4.8-4 4H7.2z"/><path d="M12 9.2l3.6-3.6 4.8 4.8-3.6 3.6"/><path d="M9.6 20h9.6"/>',
         image: '<rect x="3.8" y="5.4" width="16.4" height="13.2" rx="2"/><circle cx="8.4" cy="9.8" r="1.4"/><path d="M4.6 16.8 9.6 12l3 2.6 2.8-2.4 4 3.6"/>'
@@ -1960,6 +1962,9 @@ body.is-room .pg { padding: 6px; }
             c.globalCompositeOperation = 'source-over';
             c.strokeStyle = s.color; c.lineWidth = s.size; c.lineCap = 'round'; c.lineJoin = 'round';
             c.beginPath();
+            if (s.shape === 'line') {
+                c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); return;
+            }
             if (s.shape === 'circle') {
                 c.ellipse((x1 + x2) / 2, (y1 + y2) / 2, Math.max(1, Math.abs(x2 - x1) / 2), Math.max(1, Math.abs(y2 - y1) / 2), 0, 0, Math.PI * 2);
             } else {
@@ -2080,7 +2085,7 @@ body.is-room .pg { padding: 6px; }
     syncBoardButtons();
 
     function setTool(name) {
-        pen.shape = (name === 'circle' || name === 'diamond') ? name : null;
+        pen.shape = (name === 'circle' || name === 'diamond' || name === 'line') ? name : null;
         pen.erase = (name === 'erase');
         $$('.cls-btool[data-tool]').forEach(function (b) { b.classList.toggle('is-on', b.dataset.tool === name); });
         if (btnErase) btnErase.classList.toggle('is-on', pen.erase);
