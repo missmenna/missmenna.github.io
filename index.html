@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-build="20261228c">
+<html lang="ar" dir="rtl" data-build="20261228d">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -963,7 +963,8 @@ body.has-sheet { overflow: hidden; overscroll-behavior: none; }
 .cls-modal { position: fixed; inset: 0; z-index: 110; display: grid; place-items: stretch; padding: 0; overflow: hidden; background: #fff; }
 .cls-modal__panel { width: 100vw; height: 100dvh; max-width: none; max-height: 100dvh; min-height: 0; overflow: auto; border: 0; border-radius: 0; padding: calc(8px + env(safe-area-inset-top)) 10px calc(8px + env(safe-area-inset-bottom)); box-shadow: none; }
 .cls-modal__head { flex: 0 0 auto; min-height: 34px; }
-body.is-room.panel-open .cls-panel { position: fixed !important; z-index: 120 !important; inset: 0 !important; width: 100vw !important; max-width: none !important; height: 100dvh !important; min-height: 100dvh !important; padding: calc(8px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom)) !important; border-radius: 0 !important; transform: none !important; box-shadow: none !important; overflow: auto; }
+body.is-room.panel-open .cls-panel { box-sizing: border-box !important; position: fixed !important; z-index: 120 !important; inset: 0 !important; width: 100vw !important; max-width: none !important; height: 100dvh !important; min-height: 100dvh !important; padding: calc(8px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom)) !important; border-radius: 0 !important; transform: none !important; box-shadow: none !important; overflow: auto; }
+body.is-room.panel-open { overflow: hidden; overscroll-behavior: none; }
 body.is-room.panel-open .cls-panel__x { display: grid; }
 body.is-room.panel-open .cls-panel .cls-tabs { flex: 0 0 auto; }
 body.is-room.panel-open .cls-panel .cls-body[data-panel="chat"] { flex: 1 1 auto; min-height: 0; }
