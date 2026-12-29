@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-build="20261229b">
+<html lang="ar" dir="rtl" data-build="20261229c">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1052,7 +1052,7 @@ body:not(.role-student) #chatNameHint { display: none !important; }
 .cls-reaction-emoji { font-size: 32px; line-height: 1; }
 .cls-reaction-name { overflow: hidden; font-size: 12px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
 @keyframes almd-reaction-float { 0% { opacity: 0; transform: translateY(18px) scale(.72); } 12% { opacity: 1; transform: translateY(0) scale(1.08); } 70% { opacity: 1; } 100% { opacity: 0; transform: translateY(-220px) scale(1.02); } }
-.cls-praise-dock { position: fixed; z-index: 205; inset-inline-start: 4px; top: 50%; display: flex; flex-direction: column; align-items: stretch; gap: 5px; width: 38px; max-height: 70dvh; overflow: hidden; padding: 5px; border: 1px solid var(--c-line); border-radius: 12px; background: rgb(255 255 255 / .97); box-shadow: 0 8px 24px rgb(40 20 85 / .2); transform: translateY(-50%); transition: width .16s ease; }
+.cls-praise-dock { position: fixed; z-index: 205; inset-inline-start: 84px; top: 50%; display: flex; flex-direction: column; align-items: stretch; gap: 5px; width: 38px; max-height: 70dvh; overflow: hidden; padding: 5px; border: 1px solid var(--c-line); border-radius: 12px; background: rgb(255 255 255 / .97); box-shadow: 0 8px 24px rgb(40 20 85 / .2); transform: translateY(-50%); transition: width .16s ease; }
 .cls-praise-dock.is-open { width: min(132px, 42vw); }
 .cls-praise-dock__toggle { min-height: 34px; padding: 5px 4px; border: 0; border-radius: 8px; background: #efe9ff; color: #5b3fd0; font: inherit; font-size: 11px; font-weight: 600; line-height: 1.1; writing-mode: vertical-rl; cursor: pointer; touch-action: manipulation; }
 .cls-praise-dock.is-open .cls-praise-dock__toggle { writing-mode: horizontal-tb; }
@@ -1289,16 +1289,30 @@ body.is-room .hm-head { display: none; }
     color: #6a5d86; background: linear-gradient(160deg, #f6f1ff, #e9dcff);
 }
 
-/* recording panel: a small picture-in-picture card, not a sheet over the board */
+/* recording panel: small picture-in-picture in the corner, never over the board */
 .rec-panel {
-    inset-inline-start: 10px;
-    inset-block-end: calc(78px + env(safe-area-inset-bottom));
-    width: min(212px, 58vw);
-    padding: 8px 9px 9px;
-    border-radius: 16px;
-    font-size: 11px;
+    inset-inline-start: auto;
+    inset-inline-end: 10px;
+    inset-block-end: calc(74px + env(safe-area-inset-bottom));
+    width: min(158px, 42vw);
+    padding: 6px 7px 7px;
+    border-radius: 14px;
+    font-size: 10.5px;
+    z-index: 214;
 }
-.rec-panel[data-state="done"] { width: min(320px, calc(100vw - 20px)); }
+body.has-sheet .rec-panel { display: none; }
+body.has-sheet .cls-praise-dock { display: none !important; }
+.rec-panel[data-state="done"] { width: min(260px, calc(100vw - 20px)); }
+.rec-panel #recLive:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.rec-panel #recLive .cls-rec { grid-area: 1 / 1; justify-self: start; }
+.rec-panel #recLive .rec-preview { grid-area: 2 / 1; }
+.rec-panel #recLive > div { grid-area: 3 / 1; }
+.rec-panel #recLive .cls-tbtn { width: 100%; min-height: 30px; padding: 4px 8px; font-size: 10.5px; }
+.rec-panel .cls-rec__t { white-space: nowrap; }
+@media (min-width: 600px) {
+    /* على الشاشة الكبيرة البانل يفضل في ركن الفيديو، مش فوق المحادثة */
+    .rec-panel { inset-inline-end: auto; inset-inline-start: 84px; width: min(180px, 30vw); }
+}
 .rec-panel .mic-panel__head { margin-block-end: 4px; }
 .rec-panel .mic-panel__t { font-size: 11.5px; }
 .rec-panel .mic-panel__x { width: 24px; height: 24px; font-size: 10px; }
@@ -1324,11 +1338,16 @@ body.is-room .hm-head { display: none; }
     body.is-room .cls-app { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0; border-radius: 0; background: #fff; }
     body.is-room .cls-rail { display: none; }
     body.is-room .cls-main { gap: 5px; padding: 5px 5px 0; min-height: 0; }
-    body.is-room .cls-top { padding: 6px 8px; gap: 4px; flex-wrap: nowrap; align-items: center; }
-    body.is-room .cls-top__title { flex: 1 1 auto; min-width: 0; }
-    body.is-room .cls-h { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    body.is-room .cls-sub { font-size: 9px; }
-    body.is-room .cls-chips { flex: 0 0 auto; flex-wrap: nowrap; gap: 3px; }
+    body.is-room .cls-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; padding: 6px 8px; align-items: center; }
+    body.is-room .cls-top__title { display: flex; flex-wrap: nowrap; align-items: baseline; gap: 6px; min-width: 0; }
+    body.is-room .cls-h { flex: 0 1 auto; min-width: 0; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    body.is-room .cls-sub { flex: 1 1 auto; min-width: 0; font-size: 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    body.is-room .cls-chips { flex: 0 0 auto; flex-wrap: nowrap; gap: 3px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    body.is-room .cls-chips::-webkit-scrollbar { display: none; }
+    body.is-room .rec-panel[data-state="recording"] .mic-panel__head { display: none; }
+    body.is-room .cls-praise-dock { inset-inline-start: 6px; inset-inline-end: auto; top: auto; bottom: calc(70px + env(safe-area-inset-bottom)); transform: none; width: auto; min-width: 40px; padding: 4px; }
+    body.is-room .cls-praise-dock__toggle { writing-mode: horizontal-tb; padding: 5px 9px; }
+    body.is-room .cls-praise-dock.is-open { width: min(132px, 42vw); }
     body.is-room .cls-chip { font-size: 9px; padding: 3px 6px; gap: 2px; }
     body.is-room .cls-lesson-meta { margin: 0; font-size: 9px; text-align: center; }
     body.is-room .cls-tiles { flex: 1 1 auto; min-height: 0; grid-auto-rows: minmax(0, 1fr); align-content: stretch; gap: 4px; }
@@ -3415,6 +3434,15 @@ body.is-room .hm-head { display: none; }
     }
 
     /* what gets recorded is what the lesson looks like: the shared screen, or the board with faces on it */
+    /* الكاميرا المقفولة بتطلع فريم أسود — منسجلهاش، نسجل كارت العماد بدالها */
+    function videoLive(el) {
+        if (!el || !el.videoWidth || !el.videoHeight) return false;
+        if (el.hidden) return false;
+        var s = el.srcObject, t = s && s.getVideoTracks ? s.getVideoTracks()[0] : null;
+        if (t && t.enabled === false) return false;
+        return el.readyState >= 2;
+    }
+
     function stageVideoTrack() {
         if (app.sharing && shareTrack) return shareTrack;
         var camTrack = app.local ? app.local.getVideoTracks()[0] : null;
@@ -3426,20 +3454,20 @@ body.is-room .hm-head { display: none; }
         var paint = function () {
             var boardHas = strokes.length > 0 || Object.keys(remoteLive).length > 0;
             var others = connectedPeers().map(function (id) { return app.peers[id]; })
-                .filter(function (e) { return e.video && e.video.videoWidth; });
+                .filter(function (e) { return e && videoLive(e.video); });
             g.fillStyle = '#ffffff';
             g.fillRect(0, 0, cv.width, cv.height);
             var drew = false;
             if (boardHas) {
                 g.drawImage(canvas, 0, 0, cv.width, cv.height); drew = true;
-            } else if (selfVideo.videoWidth) {
+            } else if (videoLive(selfVideo) && app.cam) {
                 drawFit(g, selfVideo, 0, 0, cv.width, cv.height); drew = true;
             } else if (others[0]) {
                 drawFit(g, others[0].video, 0, 0, cv.width, cv.height); drew = true;
             }
             if (!drew) drawStageCard(g, cv);
             if (boardHas) {
-                if (selfVideo.videoWidth && app.cam) {
+                if (videoLive(selfVideo) && app.cam) {
                     var pw = 300, ph = 169, px = cv.width - pw - 20, py = cv.height - ph - 20;
                     g.fillStyle = 'rgba(255,255,255,0.92)';
                     g.fillRect(px - 4, py - 4, pw + 8, ph + 8);
