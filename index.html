@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-build="20261228j">
+<html lang="ar" dir="rtl" data-build="20261229a">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1004,6 +1004,33 @@ body.is-room.panel-open .cls-panel .cls-chatlog { flex: 1 1 auto; min-height: 0;
   .cls-modal { padding: 0; align-items: stretch; }
   .cls-modal__panel { width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0; }
   #modal-board .cls-boardtools { max-height: 30dvh; }
+}
+
+/* 20261229a: the board owns the whole phone screen, old browsers included */
+.cls-modal { height: 100vh; height: 100dvh; }
+#modal-board { height: 100vh; height: 100dvh; }
+#modal-board .cls-modal__panel { height: 100vh; height: 100dvh; max-height: 100vh; max-height: 100dvh; }
+#modal-board #tool-board { min-height: 0; }
+#modal-board .cls-pad { flex: 1 1 auto; min-height: 0; }
+#modal-board .cls-canvas--board { flex: 1 1 auto; height: 100%; min-height: 0; }
+/* the mic-check card never sits on top of an open sheet */
+body.has-sheet .mic-panel, body.has-sheet .rec-panel { display: none !important; }
+/* the name reminder belongs to students only */
+body:not(.role-student) #chatNameHint { display: none !important; }
+@media (max-width: 640px) {
+  #modal-board .cls-modal__panel { padding: calc(4px + env(safe-area-inset-top)) 6px calc(4px + env(safe-area-inset-bottom)); gap: 5px; }
+  #modal-board .cls-modal__head { min-height: 26px; }
+  #modal-board .cls-modal__title { font-size: 12.5px; }
+  #modal-board .cls-boardtools { max-height: 27dvh; gap: 2px; padding: 4px; }
+  #modal-board .cls-boardtools .cls-btool { min-width: 30px; height: 30px; padding: 0 5px; font-size: 10.5px; }
+  #modal-board .cls-boardtools .cls-sw { width: 20px; height: 20px; flex: 0 0 20px; }
+  #modal-board .cls-boardtools .cls-bsep { height: 20px; margin: 3px 1px; }
+  #modal-board .cls-pagebar { gap: 4px; padding: 2px 0; }
+  #modal-board .cls-pagebar button, #modal-board .cls-pagebar select { min-height: 28px; padding: 3px 7px; font-size: 11px; }
+  #modal-board #boardPageLabel { min-width: 56px; font-size: 11px; }
+  #modal-board .cls-boardfoot { padding-block-start: 2px; gap: 4px; }
+  #modal-board .cls-boardfoot .cls-tbtn { padding: 5px 8px; font-size: 11px; }
+  .mic-panel { inset-block-end: calc(70px + env(safe-area-inset-bottom)); padding: 10px 11px 11px; }
 }
 
 
@@ -3689,6 +3716,7 @@ body.is-room .hm-head { display: none; }
     }
     function openMicPanel() {
         if (!micPanel) return;
+        if (document.body.classList.contains('has-sheet')) closeSheets();
         micPanel.hidden = false;
         micFillDevices('');
         if (app.hasMedia) {
@@ -3820,6 +3848,7 @@ body.is-room .hm-head { display: none; }
     /* ---------- floating sheets ---------- */
     var SHEETS = ['share', 'board', 'timer', 'record', 'present', 'join', 'pin', 'calculator'];
     function openSheet(name) {
+        if (micPanel && !micPanel.hidden) closeMicPanel();
         SHEETS.forEach(function (n) {
             var m = document.getElementById('modal-' + n);
             if (m) m.hidden = n !== name;
@@ -4028,7 +4057,9 @@ body.is-room .hm-head { display: none; }
     /* ---------- role-specific classroom hints and teacher tools ---------- */
     function applyRoleOnlyUI() {
         var nameHint = $('#chatNameHint'), praise = $('#teacherPraiseDock'), reactions = $('#reactionControls'), timerOptions = $('#timerOptions');
-        if (nameHint) nameHint.hidden = app.role !== 'student';
+        var isStudent = app.role === 'student';
+        document.body.classList.toggle('role-student', isStudent);
+        if (nameHint) nameHint.hidden = !isStudent;
         if (praise) praise.hidden = app.role !== 'teacher';
         if (reactions) reactions.hidden = app.role !== 'student';
         if (timerOptions) timerOptions.hidden = app.role !== 'teacher';
