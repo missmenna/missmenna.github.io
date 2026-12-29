@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-build="20261229a">
+<html lang="ar" dir="rtl" data-build="20261229b">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1021,7 +1021,7 @@ body:not(.role-student) #chatNameHint { display: none !important; }
   #modal-board .cls-modal__panel { padding: calc(4px + env(safe-area-inset-top)) 6px calc(4px + env(safe-area-inset-bottom)); gap: 5px; }
   #modal-board .cls-modal__head { min-height: 26px; }
   #modal-board .cls-modal__title { font-size: 12.5px; }
-  #modal-board .cls-boardtools { max-height: 27dvh; gap: 2px; padding: 4px; }
+  #modal-board .cls-boardtools { max-height: none; overflow: visible; gap: 2px; padding: 4px; }
   #modal-board .cls-boardtools .cls-btool { min-width: 30px; height: 30px; padding: 0 5px; font-size: 10.5px; }
   #modal-board .cls-boardtools .cls-sw { width: 20px; height: 20px; flex: 0 0 20px; }
   #modal-board .cls-boardtools .cls-bsep { height: 20px; margin: 3px 1px; }
@@ -3854,7 +3854,7 @@ body.is-room .hm-head { display: none; }
             if (m) m.hidden = n !== name;
         });
         document.body.classList.add('has-sheet');
-        if (name === 'board') setTimeout(paintBoard, 60);
+        if (name === 'board') { var bt = document.querySelector('#modal-board .cls-boardtools'); if (bt) bt.scrollTop = 0; setTimeout(paintBoard, 60); }
         if (name === 'record' && recState === 'recording') recView();
     }
     function closeSheets() {
