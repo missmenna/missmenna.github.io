@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-build="20261229c">
+<html lang="ar" dir="rtl" data-build="20261229d">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1356,7 +1356,10 @@ body.has-sheet .cls-praise-dock { display: none !important; }
     body.is-room .cls-tiles[data-students="1"] .cls-tile,
     body.is-room .cls-tiles[data-students="1"] .cls-tile--teacher,
     body.is-room .cls-tiles[data-students="1"] .cls-tile:not(.cls-tile--teacher) { grid-column: 1 / -1; grid-row: auto; }
-    body.is-room .cls-barwrap { padding: 0 0 env(safe-area-inset-bottom); }
+    body.is-room .cls-barwrap { display: flex; flex-direction: column; padding: 0 0 env(safe-area-inset-bottom); }
+    body.is-room .cls-bar { order: 2; }
+    /* رسالة المايك لازم تتقرأ، مكانها فوق الشريط مش تحته */
+    body.is-room .cls-bar__note { order: 1; margin: 0 0 4px; padding: 5px 8px; font-size: 10px; }
     body.is-room .cls-bar { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; padding: 5px 4px; border-radius: 12px 12px 0 0; box-shadow: 0 -1px 3px rgb(76 53 120 / 0.07); }
     body.is-room .cls-btn { font-size: 8px; padding: 4px 0 3px; gap: 1px; }
     body.is-room .cls-btn--leave { grid-column: span 1; flex-direction: column; gap: 1px; padding: 4px 0 3px; }
